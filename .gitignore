@@ -1,0 +1,4 @@
+lib/hash.txt
+lib/backups/
+node_modules/
+.vercel/
