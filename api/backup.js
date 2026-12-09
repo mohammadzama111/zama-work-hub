@@ -22,3 +22,4 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Disposition', 'attachment; filename="' + name + '"');
   res.status(200).send(buf);
 };
+
