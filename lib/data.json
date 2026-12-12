@@ -1,6 +1,92 @@
 {
   "projects": [
     {
+      "slug": "site-apps",
+      "tag": "Android apps",
+      "name": "Android apps for my websites",
+      "blurb": "Real Android apps for five live websites: The Royal Cafe, Zama Studio, Zama Work Hub, the bio site and Zama Assistant. Each one has its own icon and splash, the site inside it, a back button that behaves, and an offline screen instead of a blank page.",
+      "badge": "Live",
+      "linksTitle": "Download",
+      "state": [
+        {
+          "label": "What is built",
+          "value": "Five apps, v1.0.0 (Zama Studio v1.0.1): com.zama.royalcafe, com.zama.studio, com.zama.workhub, com.zama.bio, com.zama.assistant. Built 12 Dec 2026."
+        },
+        {
+          "label": "Why not a shortcut",
+          "value": "Each app has its own launcher icon at every density, a branded splash with the site logo, no browser bar, back that walks the site history then asks for a second press to exit, a \"You are offline\" screen with Try again, downloads saved to the phone Downloads folder, and other sites (Google sign-in, WhatsApp, UPI) opening in the real browser."
+        },
+        {
+          "label": "Checked",
+          "value": "Every APK: package, label and launcher activity resolve; Android 5.0+; signed v1+v2+v3; no native libraries, so it runs on a 32-bit phone like the Infinix. The sites answer 200 to an Android WebView and fit a 360 px screen, except Zama Assistant, which is 416 px wide and needs a CSS fix on the site."
+        },
+        {
+          "label": "Still open",
+          "value": "Not installed on a real phone yet, no emulator was available here. One install by Mohammad Zama confirms the whole set."
+        }
+      ],
+      "links": [
+        {
+          "label": "The Royal Cafe app (APK)",
+          "href": "https://github.com/mohammadzama111/zama-apps/raw/refs/heads/main/royalcafe-1.0.0.apk"
+        },
+        {
+          "label": "Zama Studio app (APK)",
+          "href": "https://github.com/mohammadzama111/zama-apps/raw/refs/heads/main/studio-1.0.1.apk"
+        },
+        {
+          "label": "Zama Work Hub app (APK)",
+          "href": "https://github.com/mohammadzama111/zama-apps/raw/refs/heads/main/workhub-1.0.0.apk"
+        },
+        {
+          "label": "Bio site app (APK)",
+          "href": "https://github.com/mohammadzama111/zama-apps/raw/refs/heads/main/bio-1.0.0.apk"
+        },
+        {
+          "label": "Zama Assistant app (APK)",
+          "href": "https://github.com/mohammadzama111/zama-apps/raw/refs/heads/main/assistant-1.0.0.apk"
+        },
+        {
+          "label": "All APKs on GitHub",
+          "href": "https://github.com/mohammadzama111/zama-apps"
+        }
+      ],
+      "notes": [
+        "Street Empire, Jarvis, Zama Share and the Husaini Library already have their own apps, so they are not repeated here."
+      ],
+      "asks": [
+        {
+          "label": "Change an app",
+          "text": "Change this in the website apps: "
+        }
+      ],
+      "code": {
+        "intro": "Built from a small Java project (WebView shell, native splash, offline page), no third-party libraries.",
+        "links": [
+          {
+            "label": "APK repo",
+            "href": "https://github.com/mohammadzama111/zama-apps"
+          }
+        ],
+        "files": [],
+        "details": [
+          {
+            "label": "Signing",
+            "value": "One shared key for all five apps, so future updates install over the old version without uninstalling."
+          }
+        ]
+      },
+      "st": {
+        "k": "live",
+        "label": "Live",
+        "start": "12 Dec 2026",
+        "end": "",
+        "eta": "",
+        "pct": null,
+        "note": "Waiting on one real-phone install test."
+      }
+    },
+    {
       "slug": "zama-city",
       "tag": "Zama City",
       "name": "Zama City (old game)",
@@ -2250,7 +2336,7 @@
       "backup": "Not live"
     }
   ],
-  "updated": "9 Dec 2026",
+  "updated": "12 Dec 2026",
   "copies": {
     "title": "Two copies: everything safe in two places",
     "items": [
