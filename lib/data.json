@@ -23,6 +23,10 @@
         {
           "label": "Still open",
           "value": "Not installed on a real phone yet, no emulator was available here. One install by Mohammad Zama confirms the whole set."
+        },
+        {
+          "label": "Signing key",
+          "value": "All five APKs are signed with one shared key: keystore zama-apps-keystore.jks, alias zamaapps, certificate SHA-256 877f88c662641ddb8c6179055d03f668bd68393082775334e809ddcb0f103c63. Copies of the keystore, with its password, are in the Google Drive \"Zama Backups\" folder, and the password is also in the vault entry \"Zama Apps signing key (all five website APKs)\". Any future build must be signed with this key, or the phone refuses to update over the installed app and the app has to be uninstalled first."
         }
       ],
       "links": [
