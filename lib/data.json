@@ -572,6 +572,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Day's new books published (17 Dec, site163)",
+     "value": "The day's new books are on the shelf: 1,645 books, up from 1,583 this morning, published as site163 on both hosts, stamp 2026-12-17T04:35:30Z fc1ef8e7ba16. Built from the 10:04 database dump because the Supabase REST API is still down; 1,653 approved rows, minus 2 duplicate titles and 6 held rows. Checked on the live site: the four held rows are absent, nothing dropped off the shelf, and three of the newest titles return exactly one result each when typed into the site search. The library backend is still down for sign-in, uploads and favourites until the storage quota question is settled."
+    },
+    {
      "label": "Three caliph volumes off the shelf (17 Dec, site161)",
      "value": "Three books about the caliphs were still on the live shelf: a volume on Abu Bakr (mb3685) and two more on the three caliphs (mab_ccc9e3a2aa, mab_09dd3e114f). The owner's rule is no books about Umar, Abu Bakr, Usman or the Sunni caliphs, so all three came off the shelf the same morning. They stay in the table as pending with their rows intact and are recorded on the drop list, not deleted. Published as site161 on both hosts, stamp 2026-12-17T02:53:29Z 7b7b3e5b962b, shelf 1,583: the live catalogue has none of the three ids, their book pages return 404, and the shelf still serves every book from Hugging Face."
     },
@@ -2379,6 +2383,6 @@
  },
  "today": {
   "date": "17 Dec 2026",
-  "text": "Library: three books about the caliphs came off the shelf (site161, 1,583 books) and the 99 books that lived only in Supabase storage moved to Hugging Face, verified and published as site160; the shelf is 1,583 books and none of them depends on Supabase storage. The library backend is down because the Supabase organisation is over its free 1 GB storage quota; the restore path from the 16 Dec backup is prepared and not run."
+  "text": "Library: 1,583 to 1,645 books today - three caliph volumes came off the shelf, the 99 Supabase-hosted books moved to Hugging Face, and the day's new books went up as site163 on both hosts. The library backend is down because the Supabase organisation is over its free 1 GB storage quota; the fix is ready and waiting on the owner's decision about the duplicate storage objects."
  }
 }
