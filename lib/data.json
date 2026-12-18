@@ -582,7 +582,7 @@
     "end": "",
     "eta": "",
     "pct": null,
-    "note": "Public landing page live. Android download tab tak band rahega jab tak 1.3 uske phone par confirm nahi hota."
+    "note": "Public landing page live hai, aur site ZamaOS-1.5.apk deti hai (versionName 1.5, versionCode 6, 858,847 bytes). 17 Dec tak yahan likha tha ki download tab 1.3 ke phone par confirm hone tak band rahega - wo line purani ho chuki thi, isliye hata di."
    },
    "release": {
     "site": "1.5",
@@ -1745,7 +1745,7 @@
    "state": [
     {
      "label": "Kahani Ka Sabak setup (16 Dec)",
-     "value": "Naya naam: Kahani Ka Sabak. Ye wahi channel hai jo pehle THE_ANIMATION_TV tha, tumhare doosre Gmail ([owner email hidden]) par; handle wahi @themoralstory_ai hai. Public: https://www.youtube.com/@themoralstory_ai . Aaj set hua: flat 2D night-village banner jisme wordmark safe band me hai, 2D lantern profile picture, emoji ke saath Roman-Hindi description aur teen genre lines, 10 channel keywords, country India, aur upload defaults (Hindi language, private by default, tags pehle se bhare). Purane teen videos Private kar diye, delete nahi - isliye public page par abhi koi video nahi dikhta."
+     "value": "Naya naam: Kahani Ka Sabak. Ye wahi channel hai jo pehle THE_ANIMATION_TV tha, tumhare doosre Gmail (mohammadzama000@gmail.com) par; handle wahi @themoralstory_ai hai. Public: https://www.youtube.com/@themoralstory_ai . Aaj set hua: flat 2D night-village banner jisme wordmark safe band me hai, 2D lantern profile picture, emoji ke saath Roman-Hindi description aur teen genre lines, 10 channel keywords, country India, aur upload defaults (Hindi language, private by default, tags pehle se bhare). Purane teen videos Private kar diye, delete nahi - isliye public page par abhi koi video nahi dikhta."
     },
     {
      "label": "Slate aur timing (16 Dec)",
@@ -3086,7 +3086,7 @@
   }
  ],
  "WA_NUMBER": "16508702892",
- "closing": "16 Dec 2026 tak check kiya. Har project row apne numbers aur unki read date khud rakhti hai; rows hi sach hain, ye line sirf batati hai ki check kab hua.",
+ "closing": "18 Dec 2026 tak check kiya. Har project row apne numbers aur unki read date khud rakhti hai; rows hi sach hain, ye line sirf batati hai ki check kab hua.",
  "inventory": [
   {
    "name": "Zama City game",
