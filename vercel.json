@@ -24,6 +24,9 @@
   },
   "api/backup.js": {
    "includeFiles": "lib/{hash.txt,backups/**}"
+  },
+  "api/yaad.js": {
+   "includeFiles": "lib/hash.txt"
   }
  }
 }

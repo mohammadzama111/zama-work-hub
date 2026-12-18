@@ -6,11 +6,11 @@
 --live:#1f9d55;--prog:#d99a1c;--red:#d64545;--up:#3b7de0;--pause:#8a8178;--done:#14907c;--closed:#9a928a;--r:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px;overflow-wrap:anywhere}
 .hdr{position:sticky;top:0;z-index:10;background:rgba(250,246,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hdr .in{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center}
 .logo{font-weight:800;font-size:19px;letter-spacing:.2px;text-decoration:none;white-space:nowrap}.logo i{color:var(--gold);font-style:normal}
-.srch{flex:1;min-width:80px}.srch input{width:100%;margin:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:15px}
+.srch{flex:1;min-width:0}.srch input{width:100%;min-width:0;margin:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:15px}
 button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:11px 16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:.15s}
 button:hover,.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 .btn.p{background:linear-gradient(180deg,#a3294d,#7d1a38);color:#fff;border-color:#7d1a38;font-weight:700}
@@ -29,7 +29,7 @@ h2.sec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--
 .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .name{font-weight:700;font-size:19px;display:block;margin:10px 0 2px}.bl{color:var(--mu);font-size:14px;display:block}
 .bar{height:9px;background:#f0e6d3;border-radius:99px;overflow:hidden;margin:12px 0 4px;border:1px solid var(--line)}
-.bar.nb{background:repeating-linear-gradient(45deg,#f0e6d3,#f0e6d3 6px,#f7efe0 6px,#f7efe0 12px)}.today{margin:14px 0 4px;padding:12px 16px;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--prog);border-radius:12px;font-size:15px}.today b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));border-radius:99px}
+.bar.nb{background:repeating-linear-gradient(45deg,#f0e6d3,#f0e6d3 6px,#f7efe0 6px,#f7efe0 12px)}.today{margin:14px 0 4px;padding:12px 16px;white-space:pre-line;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--prog);border-radius:12px;font-size:15px}.today b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}.today .tg{font-weight:700;margin:12px 0 3px;font-size:13px;letter-spacing:.03em;text-transform:uppercase}.today ul{margin:0;padding-left:18px}.today li{margin:3px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));border-radius:99px}
 .meta{display:grid;gap:2px;font-size:13px;color:var(--mu);margin-top:8px}.meta b{color:var(--tx);font-weight:600}
 .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
 .row b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:3px}
@@ -46,66 +46,109 @@ ul{padding-left:20px}li{margin:6px 0}
 .leg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.chip{padding:7px 14px;min-height:0;border-radius:99px;font-size:14px}.chip.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700}
 #login{max-width:360px;margin:16vh auto 0;text-align:center}#login h1{font-size:32px}
-#login input{width:100%;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);margin:14px 0}
-.err{color:#c0392b;min-height:22px;font-size:14px}.foot{margin-top:40px;font-size:13px;color:var(--mu)}
+#login input{width:100%;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);margin:14px 0}.app{margin:26px auto 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;max-width:100%}.app strong{display:block;font-size:15px;color:var(--tx)}.appv{color:var(--mu);font-size:13px;margin:3px 0 10px;overflow-wrap:anywhere}.app a.btn{display:flex;width:100%;justify-content:center;box-sizing:border-box}.app small{display:block;margin-top:9px;color:var(--mu);font-size:11.5px;line-height:1.45}
+.ysrch{margin:14px 0}.ysrch input{width:100%;min-width:0;box-sizing:border-box;margin:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:16px}.err{color:#c0392b;min-height:22px;font-size:14px}.foot{margin-top:40px;font-size:13px;color:var(--mu)}
+@media(max-width:420px){.hdr .in{gap:6px;padding:10px 12px}.srch{display:none}.logo{font-size:15px}.hdr button{padding:9px 10px;font-size:14px}}
 @media(max-width:560px){.hero h1{font-size:25px}.logo{font-size:17px}.grid{grid-template-columns:1fr}}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0;font-size:12px}
+.rel div{background:color-mix(in srgb,var(--c,var(--gold)) 8%,transparent);border:1px solid var(--line);border-radius:9px;padding:5px 7px;min-width:0}
+.rel small{display:block;color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.rel b{font-weight:650;overflow-wrap:anywhere}
+.rel a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+.rel.bad div{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.rel.dim div{opacity:.7}
+.card .rel1{display:block;font-size:10.5px;margin-top:6px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .rel1.bad{color:var(--red);font-weight:650}
+.card .rel1.dim{opacity:.75}
 </style><link rel="icon" type="image/svg+xml" href="/icons/hub.svg"><link rel="icon" href="/icons/hub.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/hub-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/icons/hub-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#14123f"></head><body>
-<div id="app"><div id="login" class="wrap"><img src="/icons/hub-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 auto 12px"><h1>Zama <i style="color:#8b1e3f;font-style:normal">Work Hub</i></h1><div style="color:#7a6b60">Admin only</div>
-<form id="f"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p" style="width:100%;justify-content:center">Open</button><div class="err" id="err"></div></form></div></div>
+<div id="app"><div id="login" class="wrap"><img src="/icons/hub-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 auto 12px"><h1>Zama <i style="color:#8b1e3f;font-style:normal">Work Hub</i></h1><div style="color:#7a6b60">Sirf admin ke liye</div>
+<form id="f"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p" style="width:100%;justify-content:center">Kholo</button><div class="err" id="err"></div></form><div class="app"><strong>Zama Work Hub app</strong><div class="appv">version 1.0.0 &middot; <span id="apkSize">137 KB</span></div><a class="btn p" href="/apk/workhub-1.0.0.apk" download>Download APK</a><small>Android 5.0 or newer &middot; signed by Zama Apps</small></div><script>(async()=>{try{const r=await fetch("/apk/workhub-1.0.0.apk",{method:"HEAD",cache:"no-store"});const n=+(r.headers.get("content-length")||0);if(n>0){const kb=Math.round(n/1024);document.getElementById("apkSize").textContent=kb+" KB ("+n.toLocaleString("en-US")+" bytes)"}}catch(e){}})();</script></div></div>
 <script>
 let D=null,FILT='all',Q='';const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const K={live:['Live','var(--live)'],progress:['In progress','var(--prog)'],blocked:['Problem / stopped','var(--red)'],pending:['Not done','var(--red)'],upcoming:['Upcoming','var(--up)'],paused:['Paused','var(--pause)'],done:['Done','var(--done)'],closed:['Closed / deleted','var(--closed)']};
-const GROUPS=[['live','Live'],['progress','In progress'],['red','Not done / problem'],['upcoming','Upcoming'],['paused','Paused'],['done','Done']];
+const K={live:['Chal raha hai','var(--live)'],progress:['Kaam chal raha hai','var(--prog)'],blocked:['Problem / ruka hua','var(--red)'],pending:['Nahi hua','var(--red)'],upcoming:['Aage aane wala','var(--up)'],paused:['Ruka hua','var(--pause)'],done:['Ho gaya','var(--done)'],closed:['Band / delete','var(--closed)']};
+const GROUPS=[['live','Chal raha hai'],['progress','Kaam chal raha hai'],['red','Nahi hua / problem'],['upcoming','Aage aane wala'],['paused','Ruka hua'],['done','Ho gaya']];
 const grp=k=>k==='blocked'||k==='pending'?'red':(k==='closed'?'paused':k);
 const wa=(tag,t)=>'https://wa.me/'+D.WA_NUMBER+'?text='+encodeURIComponent('['+tag+'] '+t);
 async function load(pw){const r=await fetch('/api/hub',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok)return false;D=await r.json();sessionStorage.setItem('zwh',pw);return true}
 const st=p=>p.st||{k:'pending',label:p.badge||'',pct:null};
 const col=k=>(K[k]||K.pending)[1];
 function pill(p){const s=st(p);return `<span class="pill" style="--c:${col(s.k)}">${esc(s.label||K[s.k][0])}</span>`}
-function bar(s){return s.pct==null?`<div class="bar nb" style="--c:${col(s.k)}"></div><div class="note">No percent estimate yet</div>`:`<div class="bar" style="--c:${col(s.k)}"><i style="width:${Math.max(3,Math.min(100,s.pct))}%"></i></div><div class="note">${s.pct}% ${s.pct<100?'(estimate)':''}</div>`}
+function bar(s){return s.pct==null?`<div class="bar nb" style="--c:${col(s.k)}"></div><div class="note">Kitna bacha hai, abhi andaza nahi</div>`:`<div class="bar" style="--c:${col(s.k)}"><i style="width:${Math.max(3,Math.min(100,s.pct))}%"></i></div><div class="note">${s.pct}% ${s.pct<100?'(estimate)':''}</div>`}
 function meta(s){const r=[];if(s.start)r.push(`Started: <b>${esc(s.start)}</b>`);if(s.end)r.push(`Finished: <b>${esc(s.end)}</b>`);if(s.eta)r.push(`Expected: <b>${esc(s.eta)}</b>`);return r.length?`<div class="meta">${r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
-function card(p){const s=st(p);return `<a class="card" style="--c:${col(s.k)}" href="#/${p.slug}">${pill(p)}<span class="name">${esc(p.name)}</span><span class="bl">${esc(p.blurb)}</span>${bar(s)}${meta(s)}</a>`}
+function rel(p,c){const r=p.release;if(!r)return '';const cls=r.state==='mismatch'?' bad':(r.state==='none'?' dim':'');const site=r.site?esc(r.site):'koi site nahi';const apk=r.apk?esc(r.apk):'koi app nahi';const dl=r.apkUrl?`<a href="${esc(r.apkUrl)}" target="_blank" rel="noopener noreferrer">link kholo</a>`:'-';if(c)return `<span class="rel1${cls}">Site ${site} · APK ${apk}</span>`;return `<div class="rel${cls}"><div><small>Site</small><b>${site}</b></div><div><small>APK</small><b>${apk}</b></div><div><small>Download</small>${dl}</div></div>`}
+function card(p){const s=st(p);return `<a class="card" style="--c:${col(s.k)}" href="#/${p.slug}">${pill(p)}<span class="name">${esc(p.name)}</span><span class="bl">${esc(p.blurb)}</span>${rel(p,1)}${bar(s)}${meta(s)}</a>`}
 function match(p){const s=st(p);if(FILT!=='all'&&grp(s.k)!==FILT)return false;if(Q){const t=(p.name+' '+p.blurb+' '+p.tag).toLowerCase();if(!t.includes(Q))return false}return true}
 function home(){const P=D.projects;const cnt={};P.forEach(p=>{const g=grp(st(p).k);cnt[g]=(cnt[g]||0)+1});
 const L=P.filter(match);
-const tiles=`<div class="tiles"><button class="tile ${FILT==='all'?'on':''}" onclick="setF('all')"><b>${P.length}</b><span>All projects</span></button>${GROUPS.map(([g,n])=>`<button class="tile ${FILT===g?'on':''}" style="border-top:4px solid ${g==='red'?'var(--red)':'var(--'+(g==='progress'?'prog':g)+')'}" onclick="setF('${g}')"><b>${cnt[g]||0}</b><span>${n}</span></button>`).join('')}</div>`;
+const tiles=`<div class="tiles"><button class="tile ${FILT==='all'?'on':''}" onclick="setF('all')"><b>${P.length}</b><span>Saare projects</span></button>${GROUPS.map(([g,n])=>`<button class="tile ${FILT===g?'on':''}" style="border-top:4px solid ${g==='red'?'var(--red)':'var(--'+(g==='progress'?'prog':g)+')'}" onclick="setF('${g}')"><b>${cnt[g]||0}</b><span>${n}</span></button>`).join('')}</div>`;
 const running=P.filter(p=>st(p).k==='progress');
 const sec=(g,n)=>{const a=L.filter(p=>grp(st(p).k)===g);return a.length?`<h2 class="sec">${n} (${a.length})</h2><div class="grid">${a.map(card).join('')}</div>`:''};
-return `<div class="wrap"><div class="hero"><h1>All your work, in one place</h1><p>${D.updated?'Last updated: '+esc(D.updated)+'. ':''}Colours: <span style="color:var(--live)">green = live</span>, <span style="color:var(--prog)">cream/amber = in progress</span>, <span style="color:var(--red)">red = not done or problem</span>, <span style="color:var(--up)">blue = upcoming</span>.</p></div>
-${D.today&&D.today.text?`<div class="today"><b>What happened today${D.today.date?' ('+esc(D.today.date)+')':''}</b>${esc(D.today.text)}</div>`:''}
+return `<div class="wrap"><div class="hero"><h1>Aapka saara kaam, ek jagah</h1><p>${D.updated?'Aakhri baar update: '+esc(D.updated)+'. ':''}Rang: <span style="color:var(--live)">hara = live</span>, <span style="color:var(--prog)">cream/amber = kaam chal raha hai</span>, <span style="color:var(--red)">laal = nahi hua ya problem</span>, <span style="color:var(--up)">neela = aage aane wala hai</span>.</p></div>
+${D.today&&(D.today.sections||D.today.text)?`<div class="today"><b>Aaj kya hua${D.today.date?' ('+esc(D.today.date)+')':''}</b>${D.today.sections?D.today.sections.map(x=>`<div class="tg">${esc(x.title)}</div><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join(''):esc(D.today.text)}</div>`:''}
 ${tiles}
-${FILT==='all'&&!Q&&running.length?`<h2 class="sec">What is running now and how far along</h2><div class="grid">${running.map(card).join('')}</div>`:''}
+<h2 class="sec">Yaad</h2><div class="grid"><a class="card" style="--c:#8b1e3f" href="#/yaad"><span class="pill" style="--c:#8b1e3f">Naya</span><span class="name">Yaad</span><span class="bl">Jo tumne bola hai - project ke hisaab se, tareekh ke saath</span></a></div>
+${FILT==='all'&&!Q&&running.length?`<h2 class="sec">Abhi kya chal raha hai aur kitna bacha hai</h2><div class="grid">${running.map(card).join('')}</div>`:''}
 ${FILT==='all'&&!Q?'':''}
 ${GROUPS.map(([g,n])=>(FILT==='all'&&!Q&&g==='progress')?'':sec(g,n)).join('')}
-${L.length?'':'<div class="row">Nothing found.</div>'}
+${L.length?'':'<div class="row">Kuch nahi mila.</div>'}
 ${D.copies?`<h2 class="sec">${esc(D.copies.title)}</h2>${D.copies.items.map(l=>`<div class="lk"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(l.href)}">${esc(l.label)}</a><span class="note">${esc(l.note)}</span></div>`).join('')}<ul>${D.copies.left.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
-${D.inventory?`<h2 class="sec">Where the code and backups are</h2>${D.inventory.map(i=>`<div class="row"><b>${esc(i.name)}</b>${i.live?`<a href="${esc(i.live)}" target="_blank" rel="noopener noreferrer">${esc(i.live)}</a><br>`:''}${esc(i.host)}. Source: ${esc(i.source)}. Backup: ${esc(i.backup)}</div>`).join('')}`:''}
-<div class="warn"><b>One WhatsApp chat.</b> Every page's message button opens the same chat. The message starts with the project name, like [Zama City]. Sending is up to you.</div>
+${D.inventory?`<h2 class="sec">Code aur backup kahan hain</h2>${D.inventory.map(i=>`<div class="row"><b>${esc(i.name)}</b>${i.live?`<a href="${esc(i.live)}" target="_blank" rel="noopener noreferrer">${esc(i.live)}</a><br>`:''}${esc(i.host)}. Source: ${esc(i.source)}. Backup: ${esc(i.backup)}</div>`).join('')}`:''}
+<div class="warn"><b>Ek hi WhatsApp chat.</b> Har page ka message button usi chat ko kholta hai. Message project ke naam se shuru hota hai, jaise [Zama City]. Bhejna aapke haath me hai.</div>
 <div class="foot">${esc(D.closing||'')}</div></div>`}
 function setF(g){FILT=FILT===g?'all':g;route()}
-function codeSec(c){return `<h2 class="sec">Source code and backup</h2><div class="note">${esc(c.intro||'')}</div>
+function codeSec(c){return `<h2 class="sec">Source code aur backup</h2><div class="note">${esc(c.intro||'')}</div>
 ${(c.links||[]).map(l=>`<div class="lk"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(l.href)}">${esc(l.label)}</a>${l.note?`<span class="note">${esc(l.note)}</span>`:''}</div>`).join('')}
 ${(c.files||[]).map(f=>`<div class="lk"><button class="btn g" onclick="dl('${esc(f.file)}')">Download: ${esc(f.label)}</button><span class="note">${esc(f.note||'')} (${esc(f.file)})</span></div>`).join('')}
 ${(c.details||[]).map(s=>`<div class="row"><b>${esc(s.label)}</b>${esc(s.value)}</div>`).join('')}`}
-async function dl(n){const r=await fetch('/api/backup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:sessionStorage.getItem('zwh'),name:n})});if(!r.ok){alert('Download failed');return}const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-function proj(p){const s=st(p);return `<div class="wrap"><a class="back" href="#/">&larr; All projects</a>
+async function dl(n){const r=await fetch('/api/backup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:sessionStorage.getItem('zwh'),name:n})});if(!r.ok){alert('Download nahi hua');return}const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function proj(p){const s=st(p);return `<div class="wrap"><a class="back" href="#/">&larr; Saare projects</a>
 <div class="panel" style="--c:${col(s.k)}">${pill(p)}<h1>${esc(p.name)}</h1><p>${esc(p.blurb)}</p>
-${s.pct!=null?`<div style="margin-top:14px"><span class="big">${s.pct}%</span> <span class="note">${s.pct<100?'done (estimate)':'complete'}</span></div>${bar(s).split('<div class="note">')[0]}`:''}
-${s.note?`<p style="margin-top:12px;color:var(--tx)">${esc(s.note)}</p>`:''}
-<div class="tl"><div><small>Started</small><span>${esc(s.start||'Not set')}</span></div><div><small>Finished</small><span>${esc(s.end||(s.k==='live'||s.k==='progress'?'Still running':'Not yet'))}</span></div><div><small>Expected finish (estimate)</small><span>${esc(s.eta||'Not set')}</span></div></div></div>
+${s.pct!=null?`<div style="margin-top:14px"><span class="big">${s.pct}%</span> <span class="note">${s.pct<100?'poora (andaza)':'poora'}</span></div>${bar(s).split('<div class="note">')[0]}`:''}
+${s.note?`<p style="margin-top:12px;color:var(--tx)">${esc(s.note)}</p>`:''}${rel(p)}${(p.release&&p.release.note)?`<div class="note" style="margin-top:6px">${esc(p.release.note)}</div>`:''}
+<div class="tl"><div><small>Shuru</small><span>${esc(s.start||'Set nahi')}</span></div><div><small>Khatam</small><span>${esc(s.end||(s.k==='live'||s.k==='progress'?'Abhi chal raha hai':'Abhi nahi'))}</span></div><div><small>Kab tak khatam (andaza)</small><span>${esc(s.eta||'Set nahi')}</span></div></div></div>
 ${p.caution?`<div class="warn"><b>${esc(p.caution.title)}</b><br>${esc(p.caution.text)}</div>`:''}
-<h2 class="sec">Current state</h2>${p.state.map(x=>`<div class="row"><b>${esc(x.label)}</b>${esc(x.value)}</div>`).join('')}
+<h2 class="sec">Abhi ki halat</h2>${p.state.map(x=>`<div class="row"><b>${esc(x.label)}</b>${esc(x.value)}</div>`).join('')}
 ${(p.links||[]).length?`<h2 class="sec">${esc(p.linksTitle)}</h2><div class="lk">${p.links.map(l=>`<a class="btn g" target="_blank" rel="noopener noreferrer" href="${esc(l.href)}">${esc(l.label)} &#8599;</a>${l.note?`<span class="note">${esc(l.note)}</span>`:''}`).join('')}</div>`:''}
 ${p.code?codeSec(p.code):''}
-<h2 class="sec">Things to keep in mind</h2><ul>${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
-<h2 class="sec">Message about this project</h2><div class="lk">${p.asks.map(a=>`<a class="btn p" target="_blank" rel="noopener noreferrer" href="${wa(p.tag,a.text)}">${esc(a.label)}</a>`).join('')}</div>
-<div class="note">WhatsApp opens with the message already written. Sending is up to you.</div><div class="foot">${esc(D.closing||'')}</div></div>`}
-function shell(inner,showSearch){return `<div class="hdr"><div class="in"><a class="logo" href="#/" style="display:flex;align-items:center;gap:8px"><img src="/icons/hub-48.png" alt="" width="28" height="28" style="border-radius:7px">Zama <i>Work Hub</i></a><div class="srch"><input id="q" placeholder="Search projects..." value="${esc(Q)}" oninput="Q=this.value.toLowerCase();route(true)"></div><button onclick="logout()">Logout</button></div></div>${inner}`}
-function route(keep){if(!D)return;const sl=(location.hash||'#/').slice(2);const p=D.projects.find(x=>x.slug===sl);const f=keep&&document.activeElement&&document.activeElement.id==='q';
+<h2 class="sec">Dhyan rakhne ki baatein</h2><ul>${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+<h2 class="sec">Is project ke baare me message</h2><div class="lk">${p.asks.map(a=>`<a class="btn p" target="_blank" rel="noopener noreferrer" href="${wa(p.tag,a.text)}">${esc(a.label)}</a>`).join('')}</div>
+<div class="note">WhatsApp me message pehle se likha khulta hai. Bhejna aapke haath me hai.</div><div class="foot">${esc(p.closing||D.closing||'')}</div></div>`}
+const YT={idea:['Idea','#3b7de0'],plan:['Plan','#d99a1c'],sudhaar:['Sudhaar','#c2761f'],kami:['Kami','#d64545'],feature:['Feature','#1f9d55'],behtari:['Behtari','#14907c'],requirement:['Rule','#8b1e3f'],note:['Baat','#8a8178']};
+let Y=null,YQ='';
+function ydate(iso){const d=new Date(String(iso||''));if(isNaN(d))return String(iso||'').slice(0,16).replace('T',' ');
+const dd=d.getDate();const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];let h=d.getHours();const ap=h>=12?'pm':'am';h=h%12||12;return dd+' '+mo+', '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
+async function loadYaad(){if(Y)return true;const pw=sessionStorage.getItem('zwh');if(!pw)return false;
+try{const r=await fetch('/api/yaad',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok)return false;const j=await r.json();Y=(j&&j.entries)||[];return true}catch(e){return false}}
+function yname(slug){const p=D.projects.find(x=>x.slug===slug);return p?p.name:slug}
+function yrow(e){const t=YT[e.type]||YT.note;const src=e.source==='app'?'tumne likha':'agent ne likha';
+return `<div class="row" style="border-left:5px solid ${t[1]}"><b><span style="color:${t[1]}">${esc(t[0])}</span> &middot; ${esc(ydate(e.at))} &middot; ${esc(src)}</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(e.text)}</div></div>`}
+function ylist(){const all=Y||[];const q=YQ.trim().toLowerCase();
+const rows=all.filter(e=>!q||String(e.text).toLowerCase().includes(q)||String(e.ref||'').toLowerCase().includes(q));
+const slugs=[];rows.forEach(e=>{const k=e.project||'';if(k&&slugs.indexOf(k)<0)slugs.push(k)});
+slugs.sort((a,b)=>yname(a).localeCompare(yname(b)));
+let h='';
+if(!q&&!rows.length)h+=`<div class="row">Abhi kisi project me kuch save nahi hua.</div>`;
+slugs.forEach(slug=>{const list=rows.filter(e=>e.project===slug);
+h+=`<h2 class="sec">${esc(yname(slug))} (${list.length})</h2>`+list.map(yrow).join('')});
+if(q&&!rows.length)h+=`<div class="row">Kuch nahi mila.</div>`;
+if(!q){const empty=D.projects.filter(p=>!all.some(e=>e.project===p.slug));
+if(empty.length)h+=`<h2 class="sec">Abhi khaali</h2><div class="row"><div class="note">In projects me abhi kuch save nahi hua: ${empty.map(p=>esc(p.name)).join(', ')}.</div></div>`}
+return h}
+function yfill(){const el=document.getElementById('ylist');if(el)el.innerHTML=ylist()}
+function yaadPage(){const total=(Y||[]).length;
+return `<div class="wrap"><a class="back" href="#/">&larr; Saare projects</a>
+<div class="hero"><h1>Yaad</h1><p>${total?`${total} baatein save hain - jo tumne bola, project ke hisaab se.`:'Abhi kuch save nahi hua.'}</p></div>
+<div class="ysrch"><input id="yq" type="search" placeholder="Yaad me dhundo..." value="${esc(YQ)}" oninput="YQ=this.value;yfill()"></div>
+<div id="ylist">${ylist()}</div>
+<div class="foot">${esc(D.closing||'')}</div></div>`}
+function shell(inner,showSearch){return `<div class="hdr"><div class="in"><a class="logo" href="#/" style="display:flex;align-items:center;gap:8px"><img src="/icons/hub-48.png" alt="" width="28" height="28" style="border-radius:7px">Zama <i>Work Hub</i></a>${showSearch===false?'':`<div class="srch"><input id="q" placeholder="Project dhundo..." value="${esc(Q)}" oninput="Q=this.value.toLowerCase();route(true)"></div>`}<button onclick="location.hash='#/yaad'">Yaad</button><button onclick="logout()">Logout</button></div></div>${inner}`}
+function route(keep){if(!D)return;const sl=(location.hash||'#/').slice(2);
+if(sl==='yaad'){const yf=keep&&document.activeElement&&document.activeElement.id==='yq';if(Y==null){$('#app').innerHTML=shell('<div class="wrap"><div class="row">Yaad khul raha hai...</div></div>',false);loadYaad().then(()=>route(keep));return}$('#app').innerHTML=shell(yaadPage(),false);if(yf){const e=$('#yq');e.focus();e.setSelectionRange(YQ.length,YQ.length)}else if(!keep)scrollTo(0,0);return}
+const p=D.projects.find(x=>x.slug===sl);const f=keep&&document.activeElement&&document.activeElement.id==='q';
 $('#app').innerHTML=shell(p?proj(p):home());if(f){const e=$('#q');e.focus();e.setSelectionRange(Q.length,Q.length)}else if(!keep)scrollTo(0,0)}
 function logout(){sessionStorage.removeItem('zwh');D=null;location.hash='';location.reload()}
-$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';const ok=await load($('#pw').value);if(ok)route();else{$('#err').textContent='Wrong password';$('#pw').value=''}};
+$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';const ok=await load($('#pw').value);if(ok)route();else{$('#err').textContent='Password galat hai';$('#pw').value=''}};
 addEventListener('hashchange',()=>route());
 (async()=>{const s=sessionStorage.getItem('zwh');if(s&&await load(s))route()})();
 </script></body></html>
