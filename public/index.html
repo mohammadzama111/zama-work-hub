@@ -121,7 +121,7 @@ const dd=d.getDate();const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','
 async function loadYaad(){if(Y)return true;const pw=sessionStorage.getItem('zwh');if(!pw)return false;
 try{const r=await fetch('/api/yaad',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok)return false;const j=await r.json();Y=(j&&j.entries)||[];return true}catch(e){return false}}
 function yname(slug){const p=D.projects.find(x=>x.slug===slug);return p?p.name:slug}
-function yrow(e){const t=YT[e.type]||YT.note;const src=e.source==='app'?'tumne likha':'agent ne likha';
+function yrow(e){const t=YT[e.type]||YT.note;const mine=(e.source==='app'||e.source==='zama'||e.source==='user');const src=mine?'tumne likha':'agent ne likha';
 return `<div class="row" style="border-left:5px solid ${t[1]}"><b><span style="color:${t[1]}">${esc(t[0])}</span> &middot; ${esc(ydate(e.at))} &middot; ${esc(src)}</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(e.text)}</div></div>`}
 function ylist(){const all=Y||[];const q=YQ.trim().toLowerCase();
 const rows=all.filter(e=>!q||String(e.text).toLowerCase().includes(q)||String(e.ref||'').toLowerCase().includes(q));
@@ -136,9 +136,10 @@ if(!q){const empty=D.projects.filter(p=>!all.some(e=>e.project===p.slug));
 if(empty.length)h+=`<h2 class="sec">Abhi khaali</h2><div class="row"><div class="note">In projects me abhi kuch save nahi hua: ${empty.map(p=>esc(p.name)).join(', ')}.</div></div>`}
 return h}
 function yfill(){const el=document.getElementById('ylist');if(el)el.innerHTML=ylist()}
-function yaadPage(){const total=(Y||[]).length;
+function yaadPage(){const all=Y||[];const total=all.length;const mine=all.filter(e=>(e.source==='app'||e.source==='zama'||e.source==='user')).length;
+const sub=!total?'Abhi kuch save nahi hua.':(mine===total?`${total} baatein save hain - sab tumhari, project ke hisaab se.`:`${total} baatein save hain - ${mine} tumhari, ${total-mine} agent ne likhi.`);
 return `<div class="wrap"><a class="back" href="#/">&larr; Saare projects</a>
-<div class="hero"><h1>Yaad</h1><p>${total?`${total} baatein save hain - jo tumne bola, project ke hisaab se.`:'Abhi kuch save nahi hua.'}</p></div>
+<div class="hero"><h1>Yaad</h1><p>${sub}</p></div>
 <div class="ysrch"><input id="yq" type="search" placeholder="Yaad me dhundo..." value="${esc(YQ)}" oninput="YQ=this.value;yfill()"></div>
 <div id="ylist">${ylist()}</div>
 <div class="foot">${esc(D.closing||'')}</div></div>`}
