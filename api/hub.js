@@ -19,6 +19,22 @@ function tooMany(ip) {
   return b.n > MAX_ATTEMPTS;
 }
 
+// The repo copy of lib/data.json carries {{OWNER_EMAIL}} where the owner address would be. It is
+// filled in here from a Vercel env var, so the committed file and the live copy are the same file
+// and no email address is ever committed. If the var is missing the page says so instead of
+// silently printing a wrong or empty address.
+const OWNER_EMAIL = process.env.OWNER_EMAIL || '[owner email hidden]';
+function fillOwner(o) {
+  if (typeof o === 'string') return o.split('{{OWNER_EMAIL}}').join(OWNER_EMAIL);
+  if (Array.isArray(o)) return o.map(fillOwner);
+  if (o && typeof o === 'object') {
+    const r = {};
+    for (const k of Object.keys(o)) r[k] = fillOwner(o[k]);
+    return r;
+  }
+  return o;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -38,5 +54,6 @@ module.exports = async (req, res) => {
   const ok = got.length === want.length && crypto.timingSafeEqual(got, want);
   if (!ok) { await new Promise(r => setTimeout(r, 900)); res.status(401).json({ ok: false }); return; }
   buckets.delete(ip);
-  res.status(200).json({ ok: true, ...data, updated: data.updated || null });
+  res.status(200).json(fillOwner({ ok: true, ...data, updated: data.updated || null }));
 };
+

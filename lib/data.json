@@ -1745,7 +1745,7 @@
    "state": [
     {
      "label": "Kahani Ka Sabak setup (16 Dec)",
-     "value": "Naya naam: Kahani Ka Sabak. Ye wahi channel hai jo pehle THE_ANIMATION_TV tha, tumhare doosre Gmail (mohammadzama000@gmail.com) par; handle wahi @themoralstory_ai hai. Public: https://www.youtube.com/@themoralstory_ai . Aaj set hua: flat 2D night-village banner jisme wordmark safe band me hai, 2D lantern profile picture, emoji ke saath Roman-Hindi description aur teen genre lines, 10 channel keywords, country India, aur upload defaults (Hindi language, private by default, tags pehle se bhare). Purane teen videos Private kar diye, delete nahi - isliye public page par abhi koi video nahi dikhta."
+     "value": "Naya naam: Kahani Ka Sabak. Ye wahi channel hai jo pehle THE_ANIMATION_TV tha, tumhare doosre Gmail ({{OWNER_EMAIL}}) par; handle wahi @themoralstory_ai hai. Public: https://www.youtube.com/@themoralstory_ai . Aaj set hua: flat 2D night-village banner jisme wordmark safe band me hai, 2D lantern profile picture, emoji ke saath Roman-Hindi description aur teen genre lines, 10 channel keywords, country India, aur upload defaults (Hindi language, private by default, tags pehle se bhare). Purane teen videos Private kar diye, delete nahi - isliye public page par abhi koi video nahi dikhta."
     },
     {
      "label": "Slate aur timing (16 Dec)",
