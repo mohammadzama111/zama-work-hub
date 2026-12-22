@@ -2764,8 +2764,12 @@
      "value": "Aaj raat ka deploy nahi hua, aur ye slip hai - delay nahi. Vercel par deploy token banane ki koshish me unki hi API ne teen baar 403 diya (POST /api/v2/user/tokens, 173-244 ms), jabki usi account par teen ghante pehle wahi kaam ho chuka tha (seo-badmaash-tag-20261221 aur seo-spice-noindex-20261221 bane the). Token ke bina CLI deploy nahi hota, isliye retry band kar diya - account provider ka signal hai, aur retry se account flag ho sakta hai. Staged file taiyar hai: 357 rows, stamp zama-work-hub 2026-12-21T16:21:44Z 01341bba7137, checks saaf. Ye kal 21:30 ke slot me jaayegi. Kal ka tareeqa: pehle dekho ki account koi verification maang raha hai (naya login, confirmation, kuch bhi jo 3 ghante pehle nahi tha) - agar haan to wahi jawab hai aur wo user ka kaam hai, workaround nahi; agar kuch nahi badla to ek hi koshish, aur 403 par turant band karke usi raat report."
     },
     {
-     "label": "Deploy limit: platform vs apna niyam (22 Dec)",
-     "value": "Vercel Hobby ke apne limits page (22 Dec ko padha) ke mutabiq: Deployments Created per Day 100, aur API rate limit api-deployments-free-per-day 100 per 86,400 second (owner level) - yaani rolling 24 ghante, mahina nahi. Per hour 100 aur per 5 minute 60 bhi hain. Concurrency 1 hai, isliye ek waqt par ek hi build chalta hai. Asli baat: ye limit kabhi binding nahi thi - 22 Dec ko account ne 20 se kam deploy kiye the, library ke aath 4 ghante me. Jo cheez sites ko rokti thi wo hamara apna niyam tha: ek site, ek deploy, ek din me. 22 Dec ko Main ne ustad-e-sheri aur street-empire-game ke liye wo niyam waive kiya (build green hone par push kar sakte hain); baaki sab par niyam wahi hai. Sabak: platform ceiling ko wajah batakar kisi site ko rokna galat hai - asli wajah apna niyam likhna chahiye."
+     "label": "Ek project ne 64 deploy le liye (22 Dec)",
+     "value": "22 Dec ko aadhi raat se 3:05 PM tak poore account ne 90 deployments banaye. Hisaab: street-empire-game 64, zama-shia-book-library 14, ustad-e-sheri 4, jarvis 3, zamacity 3, rishta-biodata 1, zamaos 1, aur zama-work-hub 0. Yaani ek project ne account ke 100 me se 64 le liye, aur baaki sites - hub sameth - poore din intezaar karti rahin. Aage se har project ka kharcha yahan likha jayega, taaki ye chupchap dobara na ho aur kisi ko dobara na dhoondhna pade."
+    },
+    {
+     "label": "Deploy limit: poore account ka 100 per 24 ghante (22 Dec, 3:05 PM naapa)",
+     "value": "Vercel Hobby ka asli limit, Vercel ke apne limits page se (vercel.com/docs/limits, 22 Dec ko padha): api-deployments-free-per-day = 100 deployments per 86,400 second, aur scope owner hai - yaani poore account ka ek hi budget, per project nahi. Iske upar do chhoti ceilings bhi hain: 100 per ghanta aur 60 per 5 minute. Deploy hook ka apna cap 60 per ghanta per project hai. 22 Dec 3:05 PM par naapa: pichhle 24 ghante me 105 deployments bane the, yaani cap se 5 zyada - isliye us waqt koi build nahi ho raha tha. 100th-newest 21 Dec 4:51 PM ka tha, jo 22 Dec 4:51 PM par window se nikal gaya. Slot kab khulte hain (naapa hua, anuman nahi): 22 Dec 5:05 PM - 1, 7:05 PM - 3, 8:05 PM - 9, 10:05 PM - 10, 23 Dec 8:05 AM - 18, 10:05 AM - 20, 11:05 AM - 87, 3:05 PM - 100. Window rolling hai - aadhi raat par reset nahi hota, har deployment apne 24 ghante poore hone par ek slot chhodta hai. Yahan pehle likha tha ki 'ye limit kabhi binding nahi thi' - wo galat tha. 22 Dec ko yahi limit asli rukawat thi."
     },
     {
      "label": "Sab hosts ek pass me (21 Dec, 7:22 PM)",
@@ -2780,8 +2784,8 @@
      "value": "Jo data file abhi stage hui hai wo staged copy hai - live nahi. Live page wahi dikhata hai jo aakhri deploy me gaya tha (20 Dec 16:22:25Z). Change list 19 Dec ke deployed snapshot se milakar banayi jati hai, isliye har naya row, har release field aur today block deploy se pehle ek-ek check hote hain. Koi file apne naam se ye nahi kehti ki wo live hai; live sirf version.txt ka stamp batata hai."
     },
     {
-     "label": "Repo live se peeche (21 Dec)",
-     "value": "Live 2026-12-20T16:22:25Z 1911f4969c11. Repo zama-work-hub ka last push 8 Dec hai. Iska current state pehle se Drive me hai: zama-work-hub-source-2026-12-20.zip (id 1uiWWMYR2TbT67XcX7bOi4oUNcfBP4oY_), MANIFEST ke saath."
+     "label": "Repo ab live se aage hai (22 Dec, 3:05 PM)",
+     "value": "Live abhi bhi 2026-12-20T16:22:25Z 1911f4969c11 par hai. Repo aage badh gaya: 22 Dec ko teen commit gaye - cf11b22 (naya endpoint /api/app, 22 Dec ka data, lib/hash.txt private repo me), 21adbb1, e0ea665. Vercel project ab is repo se juda hai aur production branch main hai, lekin inme se kisi ka build nahi bana: Vercel ka check kehta hai 'GitHub couldn't verify an account for the commit', kyunki commit ka author kisi GitHub account se juda nahi tha. Ye quota wali rukawat nahi thi - do alag deewarein hain. Author ab account ke noreply address par set hai."
     },
     {
      "label": "Links check (18 Dec, 8:54 PM)",
@@ -3522,37 +3526,29 @@
   ]
  },
  "today": {
-  "date": "21 Dec 2026",
+  "date": "22 Dec 2026",
   "sections": [
+   {
+    "title": "Deploy wall",
+    "items": [
+     "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
+     "Sabse zyada kharcha ek hi project ka: street-empire-game 64 deployments. Library 14, ustad-e-sheri 4, jarvis 3, zamacity 3, hub 0.",
+     "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87."
+    ]
+   },
+   {
+    "title": "Hub",
+    "items": [
+     "Hub ka naya endpoint /api/app taiyar hai (POST only, wahi password, JSON data, galat password par 401, 8/min ke baad 429).",
+     "Hub ab GitHub repo se juda hai, production branch main. Push karne par deploy hota hai - lekin pehle commit ka author verify nahi hua tha, wo theek kar diya.",
+     "Live version abhi bhi 20 Dec ka hai: 2026-12-20T16:22:25Z 1911f4969c11."
+    ]
+   },
    {
     "title": "Library",
     "items": [
-     "Aaj teen build: site300, site305, site320 - ab dono hosts site320 (2026-12-21T07:38:40Z 736993da2cc2) par hain.",
-     "Shelf 1,906 aur sitemap 1,922 har build me wahi rahe. 1:20 PM par dono hosts cache-buster ke saath padhe."
-    ]
-   },
-   {
-    "title": "Zama OS",
-    "items": [
-     "Pata chala zamaos.vercel.app ka koi source repo hi nahi hai - page 5,116 bytes ka ek HTML hai jo APK aur GitHub Pages wale app par bhejta hai.",
-     "Aaj usko deployment se capture kiya: zamaos-recovered-20261221.zip Drive me, README me saaf likha hai ki ye recovered copy hai, original source nahi.",
-     "App khud WebView shell hai aur uske andar ka site hissa zama-tools repo se byte-for-byte same hai - matlab web app kho nahi gaya, sirf landing page aur shell."
-    ]
-   },
-   {
-    "title": "Repos live se peeche",
-    "items": [
-     "Har live site ka repo hai, par zyadatar live se peeche: library repo 16 Dec, jarvis 11 Dec, studio 8 Dec, hub 8 Dec, assistant 4 Dec, zamacity ka main 17 Nov jabki kaam v6-rebuild par.",
-     "Peeche repo wahi backup hai jo galat cheez restore karta hai. Push kisi agent ke paas hai jo GitHub key rakhta hai; list backups card par hai."
-    ]
-   },
-   {
-    "title": "Baaki",
-    "items": [
-     "Cafe 11 Dec ko chhoda gaya - site abhi bhi khuli hai par live kaam nahi.",
-     "Kahani Ka Sabak live hai: 2 videos, 4 subscribers, roz 6:30 PM.",
-     "Street Empire itch page 1:20 PM par wahi 11 rows, description v0.2.16.",
-     "Drive me 'zama-os-app-1.3-source.zip' source nahi tha - unpacked APK tha; naam badal kar NOT-SOURCE kar diya."
+     "Dono hosts site360 par: 2026-12-22T07:00:15Z 1fe084e8dd36 (1:13 PM par padha).",
+     "Shelf 1,987 (books.html), sitemap 2,003. APK 783,963 B, 22 Dec 07:00:55 GMT."
     ]
    }
   ]
