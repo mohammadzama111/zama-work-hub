@@ -666,8 +666,12 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts (22 Dec, 1:13 PM)",
-     "value": "EdgeOne: site360 (2026-12-22T07:00:15Z 1fe084e8dd36) - canonical, shelf 1,987 (books.html par 'All Shia books (1987)'), sitemap 2,003 (loc ginti, dono hosts par ek hi). Vercel: site360, wahi stamp aur wahi hash - noindexed fallback. Kal 6:30 PM ke site341 (shelf 1,919, sitemap 1,935) ke baad aaj ek build aur 68 nayi kitabein. APK husaini-library.apk 200, 783,963 B (size wahi), Last-Modified 22 Dec 07:00:55 GMT - build ke saath dobara chadha."
+     "label": "Hosts (22 Dec, 4:15 PM)",
+     "value": "EdgeOne: site380 (2026-12-22T10:33:23Z 76d28f0b3f0d) - canonical, shelf 1,987 (books.html par 'All Shia books (1987)'), sitemap 2,010 (loc ginti). Vercel: site380, wahi stamp aur wahi hash - noindexed fallback, canonical EdgeOne hai. APK husaini-library.apk 783,963 B, dono hosts par (Last-Modified 22 Dec 10:34 GMT EdgeOne, 10:45 GMT Vercel). Sab 22 Dec 4:15 PM par cache-buster ke saath padha. Pehle 1:13 PM par site360 aur sitemap 2,003 tha."
+    },
+    {
+     "label": "Reading log retention aur admin list (22 Dec)",
+     "value": "22 Dec ko library ke apne database me do function bane: public.purge_old_reading_log() - read_events, searches aur visits se 12 mahine se purane rows delete karta hai, aur public.admin_pending() - pending book requests aur broken reports sirf admin ko deta hai, baaki sab ko 'not an admin' error. Dry run me 12 mahine se purana koi row nahi mila (0), kyunki database ka sabse purana row 6 Dec 2026 ka hai. Roz 03:17 UTC (08:47 IST) ka purge ek GitHub Actions workflow chalata hai (.github/workflows/retention.yml, repo zama-shia-book-library); 22 Dec ko haath se ek run hua aur green raha (run 51025007076), pehla apne-aap run 23 Dec 08:47 IST hai. 12 mahine wala wada privacy page par tab likhna hai jab wo pehla apne-aap run green ho jaye - abhi nahi."
     },
     {
      "label": "Signing key: kaunsa key app sign karta hai (22 Dec)",
