@@ -27,6 +27,12 @@
   },
   "api/yaad.js": {
    "includeFiles": "lib/hash.txt"
+  },
+  "api/ship.js": {
+   "includeFiles": "lib/hash.txt"
+  },
+  "api/app.js": {
+   "includeFiles": "lib/{data.json,hash.txt},public/version.txt"
   }
  }
 }

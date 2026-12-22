@@ -121,7 +121,7 @@ const dd=d.getDate();const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','
 async function loadYaad(){if(Y)return true;const pw=sessionStorage.getItem('zwh');if(!pw)return false;
 try{const r=await fetch('/api/yaad',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok)return false;const j=await r.json();Y=(j&&j.entries)||[];return true}catch(e){return false}}
 function yname(slug){const p=D.projects.find(x=>x.slug===slug);return p?p.name:slug}
-function yrow(e){const t=YT[e.type]||YT.note;const mine=(e.source==='app'||e.source==='zama'||e.source==='user');const src=mine?'tumne likha':'agent ne likha';
+function yrow(e){const t=YT[e.type]||YT.note;const mine=(e.source==='app'||e.source==='zama'||e.source==='user');const src=mine?'tumne likha':'agent ne darj kiya';
 return `<div class="row" style="border-left:5px solid ${t[1]}"><b><span style="color:${t[1]}">${esc(t[0])}</span> &middot; ${esc(ydate(e.at))} &middot; ${esc(src)}</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(e.text)}</div></div>`}
 function ylist(){const all=Y||[];const q=YQ.trim().toLowerCase();
 const rows=all.filter(e=>!q||String(e.text).toLowerCase().includes(q)||String(e.ref||'').toLowerCase().includes(q));

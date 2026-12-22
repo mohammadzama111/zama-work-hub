@@ -9,6 +9,10 @@
    "linksTitle": "Game and status",
    "state": [
     {
+     "label": "Repo aur live branch (21 Dec)",
+     "value": "Live web build zamacity-perf3pre 2026-12-06T12:47:28Z 748c72639e2c. Repo ka default branch main last push 17 Nov, jabki game ka asli kaam v6-rebuild branch par hai (410d68a, 20 Dec). Yaani jo branch restore karega wo site wala branch nahi hai - deploy ka branch pehle confirm karna hoga."
+    },
+    {
      "label": "Visitor tracking (6 Dec)",
      "value": "Game me visitor tracking jodi ja rahi hai, jaise baaki sites par hai (library, cafe, bio, game)."
     },
@@ -157,6 +161,46 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Itch page 1:20 PM (21 Dec)",
+     "value": "Page par 11 upload rows, description v0.2.16, embed upload 21654662 - wahi jo 20 Dec shaam ko tha. Aaj page ne pehle rate-limit diya tha, 1:20 PM par khula."
+    },
+    {
+     "label": "Itch page 4:16 PM, 11 rows (20 Dec)",
+     "value": "Page par 11 upload rows (ids 21641140 se 21654639 tak): 0.2.14 ke 4, 0.2.15 ke 4, 0.2.16 ke 3 - teenon 0.2.16 APK hain, koi web zip row nahi. 0.2.16 ka web build maujood hai par embed ke roop me: page ke iframe ka src html-classic.itch.zone/html/21654662/web/index.html hai, aur 21654662 page ke download list me nahi aata. Isi wajah se ginti alag lag sakti hai: page ki file list 11 rows dikhati hai, jabki uploads ki poori list (API) 21654662 bhi ginti hai. Maine page do baar padha, dono baar 11. 1:04 PM par page par sirf 3 rows thi, sab v0.2.14 - yaani 0.2.15 aur 0.2.16 aaj hi chadhe. 7:26 PM par dobara padha - wahi 11 rows, wahi embed id 21654662, description abhi bhi v0.2.16."
+    },
+    {
+     "label": "Registry 0.2.16 par (20 Dec, 4:17 PM)",
+     "value": "Registry row ab '0.2.16 (itch)' hai - /api/ship se likha, event ev-88ddb62f, tool updated_at 2026-12-20T16:17:03+05:30, aur read.tools se wapas padha. Pehle 0.2.14 par thi; 1:04 PM wali 0.2.14 entry us waqt sach thi, ab supersede ho gayi."
+    },
+    {
+     "label": "Source kahan hai (20 Dec, 1:14 PM)",
+     "value": "Source GitHub par hai, par default branch par nahi: repo mohammadzama111/zamacity, branch v6-rebuild, path recovery/street-empire-0.1.209/. Game agent ne remote se verify kiya - git ls-remote par v6-rebuild 410d68a (aaj ka 0.2.15 commit), aur us branch ka ls-tree project.godot, scripts, assets, export_presets.cfg dikhata hai. Sirf git me hona kaafi nahi tha, isliye build proof bhi hai: us branch ka fresh clone (1.2 GB, 1,668 files, project.godot 0.2.15, menu.gd BUILD_STAMP 2026-12-20b) se Android APK bana, exit 0. Yaani build machine ke bina bhi buildable tree milta hai. Dhyan: branch 0.2.15 par kaam kar rahi hai jabki release abhi 0.2.14 hai - dono ek nahi hain. Main khud ise verify nahi kar sakta: repo private hai aur mere paas sirf read-only metadata/search hai, isliye backup ke liye game agent ka bundle ya token chahiye."
+    },
+    {
+     "label": "Teen khuli dikkatein (20 Dec, 1:14 PM)",
+     "value": "1) Clone se bana APK 230 MB hai jabki release 159 MB - source rebuild hota hai par release artefact wahi nahi banta, wajah abhi sabit nahi hui. 2) export_presets.cfg me keystore ka release password plaintext me hai aur keystore jaan-boojh kar repo se bahar rakha gaya hai - matlab tree build hota hai par us file ke bina sign nahi hota, aur commit kiya hua password apne aap me dikkat hai. 3) GitHub code search sirf repo ke DEFAULT branch ko index karta hai; zamacity ka default main hai, isliye v6-rebuild par kuch bhi default-branch search me kabhi nahi milega. Teeno par kaam chal raha hai - ye khule hain, band nahi. 4) Drive me game ka koi kaam ka backup nahi hai: 19 Dec ka code-only tarball assets ke bina hai, aur 287 MB ka archive website ka copy hai - dono test kiye, dono se game rebuild nahi hota. Bundle aane tak ye khula gap hai."
+    },
+    {
+     "label": "Itch page saaf kiya (20 Dec, 7:28 AM)",
+     "value": "Page par 9 APK buttons the, jinme 0.2.13 aur 0.2.14 wale bina version label ke the - upar 0.2.12 wale 'Version 0.2.12' ke saath. Ab 0.2.14 ke teen rows par naam se hi version dikhta hai: 'Street Empire v0.2.14 - universal (Android)', '- armv7 (32-bit Android)', '- arm64 (64-bit Android)'. Purane 0.2.12 aur 0.2.13 ke chhah APK hide kiye (delete nahi - wapas laaye ja sakte hain), se-188.apk pehle se hidden tha, aur dono purane web zip bhi hide kiye: street-empire-html.zip (0.2.12 build, jispar 'Version 0.2.12' label tha) aur street-empire-0.2.13-web.zip. Browser wala game embed jaisa tha waisa hai aur description text bhi nahi chhua. Live page par ab sirf teen download rows hain, teenon v0.2.14 - kuch bhi doosri cheez nahi samjha ja sakta. Rows par sirf MB me size dikhta hai (151-175 MB) - na byte count, na checksum. Wo gap hai, abhi theek nahi kiya."
+    },
+    {
+     "label": "0.2.12 itch par live (19 Dec, 4:11 PM)",
+     "value": "Itch page 19 Dec 10:38 UTC par 0.2.12 par aa gaya - teen file: street-empire-0.2.12-armv7.apk (152 MB), -arm64.apk (151 MB), -universal.apk (175 MB), teenon par Version 0.2.12. Yaani 0.2.7 se aage nikal gaya, aur site aur app ab match karte hain. Sirf page ka apna description text purana hai: usme abhi bhi \"The Android build is v0.2.11\" likha hai. In teen files ke hash maine nahi padhe - page size aur version deta hai, hash nahi."
+    },
+    {
+     "label": "Public builds: 0.2.7 (19 Dec)",
+     "value": "Do files public hain, dono ek hi source tree (HEAD 0a6f0a0) se: street-empire-universal-test2-2026-12-18.apk - 268,705,886 bytes, sha256 a828884d14cd30dae80a490d8a852c940a01eaf10bb1c76ddba01069a2c80cbb, dono ABI (armeabi-v7a + arm64-v8a), versionName 0.2.7-universal, versionCode 6 - yahi file virtual device par 107 second chali thi; street-empire-armv7-release-2026-12-18.apk - 244,228,174 bytes, sha256 e1b7f1ee3cbe5946d761f10d31a794402f0794de37eab2981ad370282913e9bd, sirf armeabi-v7a, versionName 0.2.6-test, versionCode 6 - 32-bit phone ke liye, aur 19 Dec subah asli 32-bit hardware par install hokar menu tak chali. Teesri file street-empire-universal-test-2026-12-18.apk (151,051,104 bytes, sha256 3aecf288...) bhi wahin hai. Teeno par ek hi signing certificate aur versionCode 6 hai, isliye koi bhi kisi ke upar bina uninstall aur bina data loss ke install hota hai."
+    },
+    {
+     "label": "Build note ka correction (19 Dec)",
+     "value": "Dataset ki apni notes file (NOTES-builds-2026-12-18.md) kehti hai ki jo file device par chali thi wo universal-test2 thi, aur armv7 release us waqt khud launch nahi hui thi - dono ek hi source se bani thi, farq sirf packaged ABI aur menu ka build stamp (2026-12-18a / 2026-12-18b) tha. Us notes me pehle likha tha ki armv7 hi chali thi; wo galat tha aur wahin theek kar diya gaya. 19 Dec subah armv7 asli 32-bit phone par install hokar menu tak pahunchi - ye report se hai, humne khud wo phone nahi dekha."
+    },
+    {
+     "label": "Crash fix: wajah aur build (19 Dec tak)",
+     "value": "Har build ek hafte se PLAY dabate hi crash ho raha tha. Wajah: export preset me 251-file exclude_filter reh gaya tha jo un textures ko hata raha tha jinhe models reference karte hain - device par har model load fail hota tha aur render thread null par girta tha. Fix ke baad universal build virtual device par PLAY dabaya, 107 second duniya me bina crash ke (zero SIGSEGV, zero loader error). Aage ke liye tools/verify_apk.py package ko gate karta hai aur build.sh galat package ko build nahi kehta."
+    },
+    {
      "label": "Loading fix (16 Dec)",
      "value": "Loading fix code me likha aur test hua, lekin kisi build me nahi hai jo tumhare paas ho - agle build ke saath jayega. City ab menu khula rehte hue banti hai, isliye tap se khelne tak ka waqt desktop naap par lagbhag 2,970 ms se 2-3 ms ho gaya. Dono test batches pass hain."
     },
@@ -219,12 +263,12 @@
    ],
    "links": [
     {
-     "label": "itch.io page (v0.1.207)",
+     "label": "itch.io page (build stamp nahi dikhata)",
      "href": "https://zamacity.itch.io/street-empire"
     }
    ],
    "notes": [
-    "The itch page's own description text is behind the files: it still says \"This build is v0.1.195\" and \"Not yet tested on a physical phone\", while the uploaded APKs are v0.1.207. Worth correcting on the page so the store text matches the build.",
+    "Itch page ka description text ab files ke saath aa gaya hai: wahan \"The Android build is v0.2.12\" likhta hai, jo teenon files se match karta hai. Purana \"Not yet tested on a physical phone\" wala vaada bhi hata diya gaya. Page ka text ab sahi hai.",
     "The game design document (GDD) is to be upgraded every day, and what is already built is to be kept improving (your order, 4 Dec).",
     "A list of new unique ideas was given: City Mood, Gully Cricket Anywhere, Jugaad Garage, Friend App (apps inside the game phone), Festival Days and more.",
     "The old Zama City page is separate. The new game does not touch the old save.",
@@ -269,20 +313,20 @@
    },
    "st": {
     "k": "progress",
-    "label": "Phase 1, itch par v0.1.209 live (13 Dec)",
+    "label": "Phase 1, itch par v0.2.16 live (20 Dec)",
     "start": "2 Dec 2026",
     "end": "",
     "eta": "",
     "pct": 80,
-    "note": "Sabse naya public build itch page par v0.1.207 hai, teen APKs. Asli phone par abhi test nahi hua; Medical Store ki kati hui likhawat aur aath maloom runtime errors abhi khule hain. Page par browser build purana 10 Dec export hai."
+    "note": "20 Dec: itch par v0.2.16 live hai - universal 175 MB, armv7 152 MB, arm64 151 MB; web build embed me chalta hai (upload 21654662). Registry row 0.2.16 (itch) hai (ev-88ddb62f). Source zamacity repo ki v6-rebuild branch me hai aur clone se build hota hai. Khuli dikkatein: clone ka APK 230 MB vs release 159 MB, export_presets.cfg me keystore password plaintext, aur 0.2.16 ka alag web zip download row nahi. Uske phone par kaunsa build hai, ye hum nahi jaante."
    },
    "release": {
-    "site": "v0.1.209 (itch)",
+    "site": "0.2.16 (itch, 20 Dec 4:16 PM)",
     "siteUrl": "https://zamacity.itch.io/street-empire",
-    "apk": "itch page se",
+    "apk": "0.2.16 (universal + armv7 + arm64)",
     "apkUrl": "https://zamacity.itch.io/street-empire",
-    "state": "unknown",
-    "note": "Itch ke download links ke andar ka APK version yahan se padha nahi ja sakta. Site number page se padha hai (is site par version.json nahi hai), isliye wo peeche ho sakta hai."
+    "state": "match",
+    "note": "Itch page 20 Dec 4:16 PM par 11 rows: 0.2.14 ke 4 (web zip 123 MB + universal 175 MB, armv7 152 MB, arm64 151 MB - naam me version), 0.2.15 ke 4 (teen APK + web zip), aur 0.2.16 ke 3 APK (universal, armv7, arm64). 0.2.16 ka web build page ke embed me chalta hai - upload 21654662, iframe src html-classic.itch.zone/html/21654662/web/index.html - par wo alag download row me nahi hai. Page ka description kehta hai 'The Android build is v0.2.16'. Registry row bhi ab 0.2.16 (itch) hai (ev-88ddb62f, 16:17:03+05:30). Site, APK aur download link teenon match karte hain. Rows par sirf MB me size dikhta hai - na byte count, na checksum. Hum nahi jaante uske phone par kaunsa build hai."
    }
   },
   {
@@ -293,6 +337,18 @@
    "badge": "Ruka hua",
    "linksTitle": "Links to open",
    "state": [
+    {
+     "label": "Bundle aa gaya (21 Dec)",
+     "value": "zama-assistant-app-2026-12-20.bundle Drive me (332,618 B, sha256 b78f7d2e...), clone se 49 files, 27 commits, fsck clean. Live build 11 Dec ka hai, repo 4 Dec par - yaani repo live se peeche hai, bundle usi peeche state ka hai."
+    },
+    {
+     "label": "Repo live se peeche (21 Dec)",
+     "value": "Live build 2026-12-11T05:55:09Z 6739c88fbde8. Repo zama-assistant-app ka last push 4 Dec hai - 7 din ka farak. Kaam paused hai, isliye ye gap abhi kam nuksan karta hai."
+    },
+    {
+     "label": "Backup audit (19 Dec)",
+     "value": "Sabse naya code zip 4 Dec ka hai (zama-assistant-source-full-4dec.zip, 3,132,744 bytes), jabki site ka build stamp 2026-12-11T05:55:09Z hai. Yaani 4 Dec ke baad site par jo bhi gaya wo kisi backup me nahi. Nightly repos-code me is repo ka koi entry bhi nahi."
+    },
     {
      "label": "Charon awaaz (16 Dec)",
      "value": "Zama Assistant ko aaj Charon awaaz mili. Iske alawa usme kuch nahi badla."
@@ -525,6 +581,14 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Landing page ka koi source nahi tha (21 Dec)",
+     "value": "zamaos.vercel.app ek chhota landing page hai (5,116 bytes, sirf HTML, koi alag CSS/JS nahi) jo ZamaOS-1.5.apk aur GitHub Pages wale app par bhejta hai. Iska koi repo nahi hai - zamaos, zama-os, zama-os-app, zama-os-site, zamaos-site sab 404. Aaj ise deployment se capture kiya: zamaos-recovered-20261221.zip, Drive id 1Tj_dkqy-vpZRSu3BKJVr8olSgkTRUyNB, index.html sha256 16a18e39..., APK sha256 0d09ae01.... README me saaf likha hai ki ye recovered copy hai, original source nahi. App khud WebView shell hai: APK ke andar assets/site/auto.js zama-tools repo ke auto.js se byte-for-byte same hai, isliye web hissa repo se wapas ban sakta hai. Drive me jo 'zama-os-app-1.3-source.zip' tha wo source nahi, unpacked APK tha; ab uska naam 'NOT-SOURCE - unpacked APK 1.3 (build output, not a Gradle project)' hai."
+    },
+    {
+     "label": "Repo snapshot (20 Dec)",
+     "value": "GitHub repo zama-tools ka snapshot Drive me: repo-zama-tools-20261220.tar.gz, 514,999 bytes, tar sha256 a9c80cffd356. Restore check: tools-b.js tarball se wapas nikaali aur sha256 disk wali file se match hui. HEAD 80bb46c."
+    },
+    {
      "label": "App 1.5 par (17 Dec, 5:03 PM)",
      "value": "Site ka download button ZamaOS-1.5.apk deta hai - khol kar padha: package com.zama.os, versionName 1.5, versionCode 6, 858,847 bytes, sha256 0d09ae01f87b3f3ea2011d4a51f5cf4ffaf8e6cca40032c4ab0ed2ffda4ea050. Hub par 16 Dec tak 1.4 likha tha kyunki wo number page se padha gaya tha, file se nahi; ab file se hai."
     },
@@ -602,6 +666,58 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Hosts (22 Dec, 1:13 PM)",
+     "value": "EdgeOne: site360 (2026-12-22T07:00:15Z 1fe084e8dd36) - canonical, shelf 1,987 (books.html par 'All Shia books (1987)'), sitemap 2,003 (loc ginti, dono hosts par ek hi). Vercel: site360, wahi stamp aur wahi hash - noindexed fallback. Kal 6:30 PM ke site341 (shelf 1,919, sitemap 1,935) ke baad aaj ek build aur 68 nayi kitabein. APK husaini-library.apk 200, 783,963 B (size wahi), Last-Modified 22 Dec 07:00:55 GMT - build ke saath dobara chadha."
+    },
+    {
+     "label": "Signing key: kaunsa key app sign karta hai (22 Dec)",
+     "value": "Jo app install hai aur jo bhi APK publish hua hai, dono purani key se signed hain: husaini-library-signing-key.jks, 2,698 B, certificate SHA-256 62:F5:9E:07:...:C8:8C (22 Dec ko vault password se keytool se khol kar aur APK ke META-INF/HUSAINI.RSA se dono jagah same nikla). 16 Dec ko nayi key bani thi (20261216.jks, 2,577 B, 4C:47:82:...:7F:07) par wo kabhi use nahi hui - retired hai, aur usse sign karna naya app bana deta hai jise pehle uninstall karna padta. Dono ke passwords vault me hain: 'Husaini Library APK signing key' (purani) aur 'Husaini Library APK signing key (new, 16 Dec 2026)'. Drive me koi password nahi - 16 Dec wala README 22 Dec ko wahi file id 1h2l36Z... par rewrite kiya, ab usme password nahi."
+    },
+    {
+     "label": "Hosts (21 Dec, 7:23 PM)",
+     "value": "EdgeOne: site341 (2026-12-21T13:00:23Z 60f396f2e504) - canonical, shelf 1,919 (books.html par 'All Shia books (1919)'), sitemap 1,935 (loc ginti, dono hosts par ek hi). Vercel: site341, wahi stamp aur wahi hash - noindexed fallback, canonical EdgeOne par. Dono hosts 7:23 PM par cache-buster ke saath padhe. 4:17 PM par site335 (shelf 1,918, sitemap 1,934) tha - din me ek build aur ek kitab ka farq. APK link husaini-library.apk 200, 783,963 B, sha256 e6847c63..., Last-Modified 21 Dec 13:01:04 GMT - site341 ke saath hi."
+    },
+    {
+     "label": "Hosts (21 Dec, 4:17 PM)",
+     "value": "EdgeOne: site335 (2026-12-21T10:35:08Z f18bc3ae6a00) - canonical, shelf 1,918, sitemap 1,934. Vercel: site335, wahi stamp aur wahi hash - noindexed fallback, canonical EdgeOne par. Dono hosts 4:17 PM par cache-buster ke saath padhe. Aaj library chaar build aage badhi: site300, site305 (04:55Z), site320 (07:38Z), site335 (10:35Z). Shelf 1,846 se 1,918 hua (72 nayi kitabein), sitemap 1,862 se 1,934."
+    },
+    {
+     "label": "Repo live se peeche (21 Dec)",
+     "value": "Live site320 (2026-12-21T07:38:40Z) par hai, aur repo zama-shia-book-library ka last push 16 Dec dikhta hai. Main ye nahi bata sakta ki repo peeche hai ya push ka rasta toota hai - dono ho sakta hai. Jo pata hai: library apne publish script se push karke live stamp check karti hai, isliye ya wo push ruk gaya hai, ya repo ki updated date branch push par nahi badalti. Jis agent ke paas key hai wahi clone karke bata sakta hai."
+    },
+    {
+     "label": "18 Dec patch ka nateeja (21 Dec)",
+     "value": "18 Dec ka library-site229 patch (do category intro + 1,264 meta 160 se chhote + chaar check scripts) live par pahunch chuka hai: duas-ziyarat aur tafseer-quran dono par intro maujood hai, aur metas 154/155 characters ke hain. Par live intro ka text patch wale text se alag hai - baad ke builds ne use dobara likha, isliye patch ki files ab purani hain aur unhe dobara lagana naye kaam ko peeche dhakel dega. Scripts repo me hain ya nahi, ye main nahi bata sakta: GitHub code search is repo ko index hi nahi karta (publish.sh bhi 0 deta hai), isliye 0 ka matlab 'nahi hai' nahi. Jis agent ke paas clone hai wahi git ls-files scripts/ se bata sakta hai."
+    },
+    {
+     "label": "Hosts (20 Dec, 9:46 PM)",
+     "value": "EdgeOne: site300 (2026-12-20T15:23:24Z 1cf3ae722537) - canonical, shelf 1,846, sitemap 1,862. Vercel: site300, wahi stamp aur wahi hash - mirror ab EdgeOne ke saath barabar hai, noindexed fallback, canonical EdgeOne par. Dono hosts 9:46 PM par cache-buster ke saath padhe gaye; /how-it-works.html dono par 200. Aaj library ke teen build aaye - site298 05:44:19Z, site299 07:21:23Z, site300 15:23:24Z (category section links + downloads-field TypeError fix) - purane stamps history me hain, chhupaye nahi gaye."
+    },
+    {
+     "label": "Row check (20 Dec)",
+     "value": "Hosts row badalte waqt filter ne teen purane dated hosts rows (15 Dec 5:06 PM, 15 Dec 4:24 PM, 14 Dec 11:40 AM) bhi pakad liye the aur hata diye the. Row check ne ek number kam pakda; teenon rows deployed copy se wapas daale gaye, yaad se nahi. Ab number losses 0 hain. Isi tarah ka check har edit ke baad chalta hai: purane rows ka koi number gum na ho."
+    },
+    {
+     "label": "Library content (20 Dec, 11:14 AM)",
+     "value": "20 Dec 11:14 AM tak: shelf 1,760 se 1,846 (aaj 86 nayi kitabein), sitemap 1,775 se 1,862. Homepage par barah kitabein featured hain - title apni script me, neeche Roman caption (transliteration, author, aur ek line ki kitab kya hai), har ek apni page se judi hui. Naya page /how-it-works.html live hai: shelf kya hai, browser me kaise padhein, PDF kaise download karein, aur offline Android app. 1,846 me se 1,720 described hain - ye worker ka build count hai; nayi rows page par verify hui hain par poora tally dobara nahi gina gaya."
+    },
+    {
+     "label": "Hosts aur count (19 Dec, 4:11 PM)",
+     "value": "Dono hosts site262 2026-12-19T10:31:14Z 4fc5394f5a70 par hain. 4:11 PM par cache-buster ke saath dono par gina: 1,758 kitabein - kal ke 1,713 ke baad 45 nayi, dono hosts par wahi number."
+    },
+    {
+     "label": "Hosts aur count (18 Dec, 7:26 PM)",
+     "value": "Dono hosts ab site224 2026-12-18T10:31:57Z b55d7a34c31b par hain. 7:26 PM par cache-buster ke saath dono hosts par gina: 1,713 kitabein, dono par wahi number - din me build teen baar badla, count wahi raha."
+    },
+    {
+     "label": "Hosts aur count (18 Dec, 4:11 PM)",
+     "value": "Dono hosts ab site223 2026-12-18T10:29:59Z 0b491bfa0176 par hain - 1:12 PM wale site193 ke baad naya build. 4:11 PM par cache-buster ke saath dono hosts par gina: 1,713 kitabein, dono par wahi number. Build badla, count wahi raha."
+    },
+    {
+     "label": "Hosts aur count (18 Dec, 1:12 PM)",
+     "value": "Dono hosts site193 2026-12-18T03:58:38Z 116e03543238 par hain (17 Dec 7:26 PM wale site171 ke baad naya build). 1:12 PM par cache-buster ke saath dono hosts par gina: 1,713 kitabein, dono par wahi number - 1,645 ke baad 68 nayi."
+    },
+    {
      "label": "Hosts aur count (17 Dec, 7:26 PM)",
      "value": "Dono hosts ab site171 2026-12-17T13:01:17Z 74de93e29d4d par hain - 4:11 PM wale site163 ke baad aaj teesra build. 7:26 PM par cache-buster ke saath dono hosts par gina: 1,645 kitabein, dono par wahi number. Build badla, count wahi raha."
     },
@@ -626,8 +742,8 @@
      "value": "Main site par generated 404 page live hai. Galat pate par 404 deta hai, aur page par: \"Page not found\", English aur Urdu me line, search, \"Browse all 1490 books\" (1,490), /new.html ka \"See the newest arrivals\" link, aur har category ke counts - History 736, Aqaid 269, Fiqh 95, Akhlaq 90, Tafseer & Quran 78, Duas & Ziyarat 70, Darsi 53, Urdu 43, Science 32, Ahkam & Masail 14, Arabic 10. Ye nayi kitabein nahi hain aur is deploy se Google indexing nahi badhi."
     },
     {
-     "label": "Sitemap me lastmod (15 Dec, 5:06 PM)",
-     "value": "Sitemap me 1,505 URLs hain aur unme se 1,504 par lastmod hai, tareekh 2026-12-15 tak. Ye page modification dates hain - nayi kitabein ya nayi indexing nahi."
+     "label": "Sitemap (15 Dec, 5:06 PM; 20 Dec resubmit)",
+     "value": "Sitemap me 1,505 URLs hain aur unme se 1,504 par lastmod hai, tareekh 2026-12-15 tak. Ye page modification dates hain - nayi kitabein ya nayi indexing nahi. Sitemap resubmitted 20 Dec, Status Success, 1,862 pages."
     },
     {
      "label": "Hosts (15 Dec, 5:06 PM)",
@@ -1145,7 +1261,7 @@
    },
    "st": {
     "k": "live",
-    "label": "Chal raha hai (16 Dec, 1:12 PM)",
+    "label": "Chal raha hai (21 Dec, 1:20 PM)",
     "start": "28 Nov 2026",
     "end": "",
     "eta": "Kitabein upload hone par poora",
@@ -1154,12 +1270,12 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site171 (version.txt)",
+    "site": "site335 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
     "state": "site-only",
-    "note": "Library ki apni app alag card par hai (Library app). Site ka build stamp site ke apne version.txt se padha: site171 2026-12-17T13:01:17Z 74de93e29d4d, aur dono hosts ek hi build par hain."
+    "note": "Library ki apni app alag card par hai (Library app). Site ka build stamp site ke apne version.txt se: site335 2026-12-21T10:35:08Z f18bc3ae6a00, EdgeOne aur Vercel dono par wahi, 21 Dec 4:17 PM par padha. Shelf 1,918, sitemap 1,934."
    }
   },
   {
@@ -1170,6 +1286,18 @@
    "badge": "Chal raha hai, asli UPI/cash payments (5 Dec, test stage)",
    "linksTitle": "Links to open",
    "state": [
+    {
+     "label": "Bundle aa gaya (21 Dec)",
+     "value": "the-spice-table-restaurant-2026-12-20.bundle Drive me hai (112,748 B, sha256 ed8d14b8...), aur maine usi file se clone karke check kiya: 25 files, 3 commits, fsck clean. Repo live se 8 Dec tak peeche hai, par ab poora history backup me hai."
+    },
+    {
+     "label": "Cafe chhoda (21 Dec note)",
+     "value": "11 Dec 2026 ko tumne cafe ka kaam chhoda. Site abhi bhi 200 deti hai aur test mode me chalti hai - page zinda hai, par ye live kaam nahi hai. Repo the-spice-table-restaurant ka last push 8 Dec hai."
+    },
+    {
+     "label": "Backup audit (19 Dec)",
+     "value": "Nightly backup me is site ka sirf royal-cafe-staging branch jaata hai. 18 Dec ke tarball ka app.js 131,098 bytes hai, live site ka 141,960 - yaani live code backup me nahi hai. Staging ko main me merge karna mana hai, isliye ye gap apne aap nahi bharega: live site ka apna snapshot chahiye."
+    },
     {
      "label": "New features live (7 Dec, 9:43 to 9:50 AM)",
      "value": "Three features are live on the-spice-table-theta.vercel.app: a PDF bill, an owner daily-earnings report, and a today's special / offer banner. Steps: 9:43 AM the Supabase function api got two new fields (specialTitle, specialText). 9:46 AM deploy dpl_8Pxd8h8zSR4brHG2JQn1h4v9kiLC (PDF bill, daily earnings, special banner). 9:49 AM deploy dpl_3VzVUCzw9WKbwmjHZ55szm8e5Pbi (banner refresh fix). 9:50 AM deploy dpl_H84sWzHsr1q4Q3XJqer5rHCKMQV1 (banner layout fix). Not yet tested on the live site: the PDF button and the owner Settings inputs for the special. Table QR ordering and live order status (Ordered, Cooking, Ready, Served) already exist on the live cafe, per the cafe agent's audit."
@@ -1238,8 +1366,8 @@
     "UPI payee id is card par sirf isliye hai ki Hub password ke peeche hai. Agar ye gate kabhi hat jaye ya Hub public ho, to ye row sabse pehle hatani hai."
    ],
    "caution": {
-    "title": "The website is real, but still in test stage",
-    "text": "\"Demo\" does not mean a fake website. The website is running, but it is not yet ready for real daily orders and payments. We will tell you here and in chat as soon as it is ready."
+    "title": "Live code kisi backup me nahi hai",
+    "text": "Nightly backup me sirf royal-cafe-staging branch jaata hai, aur wo live site se alag hai (app.js 131,098 vs 141,960 bytes). Yaani live restaurant ka code abhi kisi snapshot me nahi. Agar ye host kabhi chala gaya to live code wapas nahi aayega. Site paused hai, isliye aaj kaam nahi - par ye baat card par rehni chahiye jab tak live ka snapshot nahi banta."
    },
    "asks": [
     {
@@ -1295,8 +1423,8 @@
     ]
    },
    "st": {
-    "k": "live",
-    "label": "Live, naya design (4 Dec)",
+    "k": "paused",
+    "label": "Chhoda gaya (11 Dec)",
     "start": "27 Nov 2026",
     "end": "",
     "eta": "Asli menu, photos, payment: tumhare data par depend, koi date set nahi",
@@ -1320,6 +1448,14 @@
    "badge": "Chal raha hai, roz ka kaam (YouTube, Instagram, Facebook)",
    "linksTitle": "Channels",
    "state": [
+    {
+     "label": "Bundle aa gaya (21 Dec)",
+     "value": "ahkam-seekho-2026-12-20.bundle Drive me (3,404,630 B, sha256 1fbef945...), clone se 104 files, 1 commit, fsck clean."
+    },
+    {
+     "label": "Channel numbers (21 Dec)",
+     "value": "YouTube par 37 videos aur 48 subscribers (channel page se padha). Roz do videos: subah 8:50 aur shaam 6:30. Har baat Ayatullah Sistani ke hawale se, sources ke saath."
+    },
     {
      "label": "Imam Ali Naqi Short public (13 Dec, 1:00 PM)",
      "value": "Imam Ali Naqi (a.s.) ka Short aaj 1 PM par public hua: https://youtube.com/shorts/dePMfeT3Tqo . Link 1:14 PM par khol kar check kiya; page par title hai \"Imam Ali Naqi (a.s.) ko Samarra me nazarband kyun kiya gaya?\", lambai 1:45, aur page ke apne metadata me publish date 2026-12-12 hai."
@@ -1479,6 +1615,10 @@
    "badge": "Chal raha hai, Instagram band, baaki platforms chal rahe",
    "linksTitle": "Profiles",
    "state": [
+    {
+     "label": "Bundle aa gaya (21 Dec)",
+     "value": "zama-designs-2026-12-20.bundle Drive me (3,122,319 B, sha256 d74c899c...), clone se 18 files, 1 commit, fsck clean."
+    },
     {
      "label": "Ye kya hai",
      "value": "Tumhara freelance design brand: YouTube thumbnails, reels/video editing, posters, banners, cards. Hindi aur English."
@@ -1748,6 +1888,10 @@
      "value": "Naya naam: Kahani Ka Sabak. Ye wahi channel hai jo pehle THE_ANIMATION_TV tha, tumhare doosre Gmail ({{OWNER_EMAIL}}) par; handle wahi @themoralstory_ai hai. Public: https://www.youtube.com/@themoralstory_ai . Aaj set hua: flat 2D night-village banner jisme wordmark safe band me hai, 2D lantern profile picture, emoji ke saath Roman-Hindi description aur teen genre lines, 10 channel keywords, country India, aur upload defaults (Hindi language, private by default, tags pehle se bhare). Purane teen videos Private kar diye, delete nahi - isliye public page par abhi koi video nahi dikhta."
     },
     {
+     "label": "Channel live (21 Dec)",
+     "value": "YouTube par 2 videos aur 4 subscribers (21 Dec par channel page se padha). Latest 46 second ki kahani: youtube.com/watch?v=NaD2qYZwpm4 . Roz shaam 6:30 baje ek kahani, comments band (Made for Kids)."
+    },
+    {
      "label": "Slate aur timing (16 Dec)",
      "value": "Moral, horror, mystery aur suspense - 40 se 60 second ki 2D animated kahaniyan, roz ek, 6:30 PM IST par. Comments band hain kyunki channel Made for Kids declare hai; wo faisla tumhara hai aur abhi khula hai."
     },
@@ -1792,8 +1936,8 @@
     }
    ],
    "st": {
-    "k": "progress",
-    "label": "Setup ho gaya, video abhi nahi (16 Dec)",
+    "k": "live",
+    "label": "Live, roz ek kahani (6:30 PM)",
     "start": "13 Nov 2026 (pehli baar zikr)",
     "end": "",
     "eta": "Roz 6:30 PM IST, ek story",
@@ -1819,7 +1963,7 @@
    "state": [
     {
      "label": "Bane",
-     "value": "Lesson 1 intro, Lesson 2 Your First Code (print), Lesson 3 Variables."
+     "value": "Ye bane hue hain: Lesson 1 intro, Lesson 2 Your First Code (print), Lesson 3 Variables."
     },
     {
      "label": "Aage",
@@ -2152,6 +2296,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Repo snapshot (20 Dec)",
+     "value": "GitHub repo mohammadzama111.github.io ka snapshot: repo-mohammadzama111.github.io-20261220.tar.gz, 685,039 bytes, tar sha256 4c747ddc6d8a, restore pastel.html match. HEAD 95237e2."
+    },
+    {
      "label": "Zama Designs card closed (12 Dec)",
      "value": "The Zama Designs card now says the Instagram account was permanently disabled on 4 Dec 2026 and no new orders are taken. The disabled handle was removed from the page, the Follow grid and the structured data. The intro now says seven projects, six still running."
     },
@@ -2169,11 +2317,11 @@
     },
     {
      "label": "Search",
-     "value": "Google indexing was requested, Search Console verified. Not in search results yet, no guarantee."
+     "value": "Google indexing maangi gayi thi aur Search Console verify hua. Abhi search results me nahi hai, aur koi guarantee nahi."
     },
     {
      "label": "Not included",
-     "value": "Home address, parents' names, private or admin sites."
+     "value": "Ghar ka pata, maa-baap ke naam, aur private ya admin sites - ye shamil nahi hain."
     },
     {
      "label": "Google Maps",
@@ -2249,6 +2397,14 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Repo live se peeche (21 Dec)",
+     "value": "Live site 230 par, APK 3.4 (versionCode 2, 89,807,721 bytes, sha256 3be61c3e...). Repo jarvis ka last push 11 Dec hai - yaani 10 din ka kaam sirf live deployment me hai, repo me nahi."
+    },
+    {
+     "label": "APK 3.4 aur match (18 Dec, 1:12 PM)",
+     "value": "Jarvis ka APK ab 3.4 hai (versionCode 2) aur version.json apkMatchesSite true kehta hai. File khud khol kar dekhi: package app.jarvis.pro, versionName 3.4, 89,807,721 bytes, sha256 3be61c3e55f4e99c8043a8caf1f6c169ae3b19de3598d58e8641c0d428ef3113 - version.json ke hash se match. Package ka naam 3.2 wale app.jarvis.assistant se badal gaya hai, isliye ye naya app install karega, purane ke upar update nahi. APK site ka live web build load karta hai (apkBuild 230, apkLoadsLiveSite true), isliye site badalne par phone par naya APK ki zaroorat nahi."
+    },
+    {
      "label": "Site v230 (17 Dec, 4:11 PM)",
      "value": "Jarvis ka version.json ab site 230 kehta hai (16 Dec ko 227 tha). APK wahi 3.2 hai - versionCode 23, 93,758,775 bytes, wahi sha256 - aur apkMatchesSite abhi bhi false. Usi file ka apkNote abhi bhi 227 likhta hai, isliye file apne aap se match nahi karti. 228 se 230 me kya badla, ye kisi bhi file me likha nahi mila."
     },
@@ -2283,8 +2439,8 @@
      "href": "https://jarvis-sigma-lac.vercel.app"
     },
     {
-     "label": "APK 89.4 MB (Hugging Face)",
-     "href": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/jarvis-3.2-universal.apk"
+     "label": "APK 89.8 MB (Hugging Face)",
+     "href": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/jarvis-3.4-universal.apk"
     }
    ],
    "notes": [
@@ -2312,10 +2468,10 @@
    "release": {
     "site": "v230 (version.json)",
     "siteUrl": "https://jarvis-sigma-lac.vercel.app",
-    "apk": "3.2",
-    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/jarvis-3.2-universal.apk",
-    "state": "mismatch",
-    "note": "Site ka apna version.json kehta hai: site 230, APK 3.2 (versionCode 23, wahi sha256), apkMatchesSite false - yaani app site se peeche hai. Dhyan do: usi file ka apkNote abhi bhi 'the site is 227' likhta hai, isliye file khud apne aap se match nahi karti."
+    "apk": "3.4",
+    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/jarvis-3.4-universal.apk",
+    "state": "match",
+    "note": "version.json kehta hai site 230 aur APK 3.4, aur apkMatchesSite ab true hai - APK wahi web build le jata hai jo site deti hai. APK khol kar padha: package app.jarvis.pro, versionName 3.4, versionCode 2, 89,807,721 bytes, sha256 3be61c3e...3113. Dhyan do: package 3.2 wale app.jarvis.assistant se alag hai, isliye 3.4 naya app ban kar install hoga, purane ke upar update nahi."
    }
   },
   {
@@ -2326,6 +2482,10 @@
    "badge": "Chal raha hai (4 Dec 2026)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "No repository exists (20 Dec, 1:06 PM)",
+     "value": "Is project ka koi GitHub repo hi nahi hai, isliye snapshot lene ke liye kuch nahi hai. Ye gap nahi hai, ye sach hai. Jo cheez maujood hai wahi backup hai - live page ya APK."
+    },
     {
      "label": "Pehla scan",
      "value": "4 Dec 2026 ko: tumhari 7 sites chal rahi hain, koi khatra ya khuli private file nahi mili."
@@ -2383,6 +2543,82 @@
    "badge": "Do copies ban gayi (4 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Zama-backups ka 21 Dec bundle (22 Dec, 1:13 PM)",
+     "value": "zama-backups-main-2026-12-21.bundle aath part me: 147,354,010 B, sha256 151f76cd... Sirf main branch - 40 commits, 972 files, HEAD 291a7c0 (20 Dec 08:25, channel-masters inventory v10 wala commit). Bundle se clone karke fsck chalaya, 0 problem. Matlab 20 Dec ke all-refs bundle (89 commits, teen branch) ke baad main par koi naya commit nahi aaya - 21 Dec ka bundle sirf main ka hai."
+    },
+    {
+     "label": "Zamacity v6-rebuild: history covered (22 Dec, 1:31 PM)",
+     "value": "22 Dec ko bundle aa gaya, aur maine use Drive ki copies se khud check kiya - producer ke numbers par bharosa nahi kiya: 34 part ke hash 34/34 OK, join karke 706,578,632 B aur sha256 e812c5e8..., usi joined bundle se clone --mirror, fsck 0 problem, aur v6-rebuild head 98851e50db376d81872cff1f3fcf8bf7869d35ac. Yaani is repo ki git history ab Drive me hai. 18 refs (9 head + 9 tag, sab producer ki list se match), v6-rebuild par 509 commits, us head par 1,671 files, tag v0.2.17 ffcfe074. 20 Dec ka tar set (34 part, 711,341,867 B, sha256 c109105d...) bhi rakha hai - wo tree backup hai aur ye history backup; dono alag tarah ki copy hain, duplicate nahi. APK build proof game agent ka hai - maine kuch build nahi kiya. Meri verification note Drive me hai: zamacity-v6-rebuild-20261222-VERIFIED-BY-HUB.md."
+    },
+    {
+     "label": "Bundles Drive me the (21 Dec, 1:23 PM)",
+     "value": "Main ne kaha tha paanch private repo ke bundle 20 Dec raat ko chadhe the. Maine folder khud list kiya - the, aur maine har ek se restore karke check kiya: the-spice-table-restaurant-2026-12-20.bundle (112,748 B, sha256 ed8d14b8..., created 20 Dec 9:59:51 PM) clone se 25 files, 3 commits, fsck clean. ahkam-seekho-2026-12-20.bundle (3,404,630 B, sha256 1fbef945..., 9:59:53 PM) 104 files, 1 commit, fsck clean. zama-designs-2026-12-20.bundle (3,122,319 B, sha256 d74c899c..., 9:59:54 PM) 18 files, 1 commit, fsck clean. zama-assistant-app-2026-12-20.bundle (332,618 B, sha256 b78f7d2e..., 9:59:56 PM) 49 files, 27 commits, fsck clean. zama-backups-2026-12-20.bundle 19 part me (397,607,451 B, sha256 e2faf5fc...) - jode, clone kiya: 972 files, 89 commits, teen branch (main, backup, zama-share), fsck clean. Mera 1 PM wala 'paanch bundle nahi aaye' galat tha: maine search me 20 Dec 18:00 ka cutoff lagaya tha aur Drive use UTC samajhta hai, isliye 21:59 IST (16:29 UTC) wale bundle cutoff se pehle pad gaye."
+    },
+    {
+     "label": "GitHub token zama-share (22 Dec)",
+     "value": "22 Dec ko zama-share ke ek push aur CI ke liye GitHub fine-grained token banaya: sirf mohammadzama111/zama-share, Contents aur Workflows read-write, Metadata read-only, 7 din ki expiry (29 Dec 2026). Token vault me hai: 'GitHub token zama-share (22 Dec, short-lived)'. Test: zama-share 200, zama-backups 404 - yaani sirf usi repo tak. Push hone ke baad revoke kiya jaayega; token ka value kahin card me nahi."
+    },
+    {
+     "label": "Backup ka niyam (21 Dec se)",
+     "value": "Bundles ab har Saturday (hafte me ek baar) bante hain, roz nahi. Rozana sirf wo cheezein jaati hain jo GitHub wapas nahi de sakta: database dumps, keystores, ledgers, manifests aur tree archives. zama-backups repo ab sirf main branch ka hai; 20 Dec ka all-refs bundle (main, backup, zama-share - 89 commits, 972 files) uska poora copy hai. Ye niyam hai, kisi ne ise manzoori di ho aisa nahi likha."
+    },
+    {
+     "label": "Drive par re-upload replace nahi karta (21 Dec)",
+     "value": "Drive me wahi naam se dobara upload karne par purani file replace nahi hoti - nayi file ban jaati hai. known_duplicates.json 21 Dec ko 6:20 se 6:22 ke beech teen baar upload hua aur folder me teen copies ban gayin; build galat copy padh raha tha. Ab teenon ka content ek hi hai, jagah par update kiya gaya. Sabak: folder read karte waqt naam par bharosa nahi - id se padho aur digest milao."
+    },
+    {
+     "label": "Trash khaali (21 Dec, 1:29 PM)",
+     "value": "Trash me 27 files, 172,450,637 B the; ab khaali hai (0 files, 0 B). Pehle usme se 9 keystore aur password wali files active folder me nikaali gayin ('restored-from-trash-20261221', id 1TyFsoZ8me72MioARep5vNct4-aMtf4U1), kholi nahi gayin. Street Empire v0.1.194 armv7 APK (101,095,804 B, sha256 a7f980fa...) trash se nikaal kar active folder 'releases-archive' (id 1lwpIdDHYQOI-DwXqaIR_wMbBZRP_7_Si) me part ke roop me rakha gaya, MANIFEST ke saath - kyunki Drive ek baar me 26 MB se bada file nahi leta. Gate: Drive se paanchon part wapas download karke jode - 101,095,804 B, wahi sha256, 542 entries. Uske baad trash khaali kiya. Free space: 1,600,013,956 B (pehle 1,528,660,252 B tha; beech me 101 MB ka APK bhi chadha)."
+    },
+    {
+     "label": "Trash ka hisaab - har item kahan gaya (21 Dec, 4:20 PM)",
+     "value": "Trash khaali karne se pehle usme 27 files thi. Nau nikaal li gayin: folder 'restored-from-trash-20261221' (1TyFsoZ8me72MioARep5vNct4-aMtf4U1) me 5 zama-apps-keystore-README.txt aur 4 password txt, 4,268 B - kholi nahi gayin. Baaki 18 delete hui: 5 APK part (unka reassembled APK 'releases-archive' folder 1lwpIdDHYQOI-DwXqaIR_wMbBZRP_7_Si me MANIFEST ke saath pada hai), library ke 3 file (18 Dec patch - uska nateeja live hai aur scripts repo me), 3 Ahkam master (channel folder me wahi naam aur size wale live duplicate hain) aur 7 OCR trial. 19 Dec ko trash me 22 Ahkam master variant the; unme se 19 (17 alag render) 20 Dec ko 'Restored from trash' folder (1ozP8pl7LfGP3OPMctmgsldL7Lf1M8JZV) me nikaal diye gaye the, isliye 21 Dec ko trash me sirf wahi 3 bache the."
+    },
+    {
+     "label": "Delete ka niyam: jo reproduce ho sake wahi jaata hai (21 Dec)",
+     "value": "Niyam 'diff hain to phenk do' nahi hai - niyam ye hai ki jo cheez reproduce ho sakti hai wahi discard hoti hai. library-site229.diff aur uska tar isliye gaye ki unka nateeja live hai aur chaar check scripts repo me HEAD b513814a par hain (40 files scripts/ ke andar); agar wo patch kahin aur na hota to rakha jaata. Street Empire 0.1.194 ke paanch part isliye gaye ki build ek hi file ke roop me, apne sha256 ke saath, releases-archive me maujood hai - 20,971,520 B ke tukde sirf transport ki baat hai, data ki nahi. OCR trials aur teen duplicate Ahkam master isliye gaye ki pehle check hua: wo leftovers the aur unke live twin wahi naam, wahi byte size ke saath maujood the."
+    },
+    {
+     "label": "Sabak: trash me pada build (21 Dec)",
+     "value": "Street Empire v0.1.194 jo kabhi release nahi hui, uska sirf ek copy Google Drive ke trash me pada tha - aur trash ka apna purge date hota hai. Yaani backup rule ka asli test ye hai: 'ye file trash me kyun padi hai' ka jawab ho, warna expiry chupchap uda deti hai. Ab wo build active folder me hai, apne hash ke saath."
+    },
+    {
+     "label": "Paanch repo ke pehle bundle aa gaye (21 Dec, 9:40 PM)",
+     "value": "21 Dec 9:39-9:43 PM par paanchon bundle Drive me chadhe, aur har ek ko sirf bundle se restore karke check kiya (clone --mirror, fsck 0 problem): zama-work-hub-2026-12-21.bundle 402,810 B, sha256 a60c394e..., 13 commits, 21 files, HEAD 6b3ef11; zama-share-2026-12-21.bundle 2,551,310 B, sha256 3cbc2749..., 9 commits, 2 files, HEAD 34caccd; husaini-library-ingest-2026-12-21.bundle 373,826 B, sha256 69ea2ef9..., 108 commits, 50 files, HEAD b72ef5d; zama-studio-2026-12-21.bundle 293,663 B, sha256 ede87be0..., 46 commits, 18 files, HEAD 3815969; jarvis-2026-12-21.bundle teen part me 42,490,074 B, sha256 dede174f..., 196 commits, 250 files, 11 branches, HEAD d337cbd. Ye in paanch repos ka pehla bundle hai - poora git history pehle kisi backup me nahi tha. Weekly rule ke bajaye Main ke exception se aaj raat bheje gaye. jarvis-redesign khaali repo hai (zero refs, koi commit nahi), usme kho dene layak kuch nahi."
+    },
+    {
+     "label": "Drive ki jagah (21 Dec, 4:20 PM)",
+     "value": "Drive: total 16,106,127,360 B, use 14,506,113,404 B, free 1,600,013,956 B (1.49 GiB), trash 0 B - ye 4:20 PM ka seedha read hai. Trash khaali karne se pehle free 1,528,660,252 B thi (1:23 PM)."
+    },
+    {
+     "label": "Repo gap: live vs repo (21 Dec, 1:20 PM)",
+     "value": "Har live site ka repo hai, par zyadatar repo live se peeche hain - peeche repo wahi backup hai jo galat cheez restore karta hai. Library: live site320 (07:38:40Z), repo zama-shia-book-library last push 16 Dec. Jarvis: live site 230, repo jarvis last push 11 Dec. Zamacity: live web zamacity-perf3pre 2026-12-06T12:47:28Z 748c72639e2c, default branch main last push 17 Nov, jabki game ka kaam v6-rebuild branch par hai (410d68a, 20 Dec). Zama Studio: live 2026-12-20T09:38:11Z, repo last push 8 Dec. Work Hub: live 2026-12-20T16:22:25Z, repo last push 8 Dec - iske liye current state ka zip pehle se Drive me hai (zama-work-hub-source-2026-12-20.zip). Zama Assistant: live 2026-12-11T05:55:09Z, repo last push 4 Dec. Restaurant: dropped, repo 8 Dec. Push kisi agent ke paas hai jo GitHub key rakhta hai - mere paas sirf read access hai, isliye maine list banayi hai, push nahi kiya."
+    },
+    {
+     "label": "Misnamed file theek kiya (21 Dec)",
+     "value": "Drive file zama-os-app-1.3-source.zip source nahi tha - wo unpacked APK hai (AndroidManifest.xml, classes.dex, resources.arsc, META-INF/ZAMAOS.RSA, assets/shell.html, assets/site). Naam badal kar 'NOT-SOURCE - unpacked APK 1.3 (build output, not a Gradle project)' kar diya, taaki koi ise maintainable code na samjhe."
+    },
+    {
+     "label": "Zamacity Drive copies test kiye (20 Dec, 9:57 PM)",
+     "value": "Drive me zamacity ke do archive the; dono ko aaj download karke khola. code-zamacity-v6-rebuild-20261219.tar.gz (783,966 B, sha256 52b42c81...) khulta hai, project.godot aur 27 scene hain, par 2.0 MB ka hai - ek bhi .glb/.png/.ogg/.import nahi, .git nahi; project.godot version 0.2.12 kehta hai. Yaani ye sirf script+scene hai, isse game dobara nahi banta. repo-zamacity-20261219.tar.gz part00-part13 (287,836,624 B, sha256 262fa58d...) - chaaron hisse jode, gzip -t pass, 422 files; isme .git nahi, project.godot nahi, 254 MB apk/ aur 14 MB web assets hain. Matlab wo zamacity ki WEBSITE ka copy hai, Godot game ka nahi. Build hone wala game tree (1.2 GB, 1,668 files, assets ke saath) sirf private repo ki v6-rebuild branch me hai."
+    },
+    {
+     "label": "Search trap (20 Dec, 1:14 PM)",
+     "value": "GitHub code search sirf default branch index karta hai. Zamacity ka default main hai, aur Street Empire ka source v6-rebuild par hai - isliye project.godot ki search 0 aayi jabki code maujood hai. Aage kisi bhi repo me kuch dhoondna ho to branch ka naam pehle lo, ya git ls-remote se branches dekho; sirf search ke 0 par 'nahi hai' mat likho."
+    },
+    {
+     "label": "Repo snapshots (20 Dec, 1:05 PM)",
+     "value": "Aaj chhah public repos ka snapshot Drive me chadha, har ek restore check ke saath (file tarball se wapas nikaal kar sha256 milaya): zama-tools (zama-os site, 514,999 B, tar a9c80cffd356, restore tools-b.js match), zama-apps (171 B, tar ab60ea58685a, restore .gitignore match), zama-agents (8,568 B, tar 6eeddfec3dd5, restore LICENSE match), husaini-library-ocr (9,996 B, tar 1336cac2dcdc, restore README.md match), mohammadzama111.github.io (bio-site, 685,039 B, tar 4c747ddc6d8a, restore pastel.html match), zama-idea (18,623 B, tar 08b037b83694, restore report.md match). zama-apps me sirf .gitignore hai - wo release host hai, source nahi."
+    },
+    {
+     "label": "Backup audit (19 Dec, 1:14 PM)",
+     "value": "Drive folder me 18 Dec ka nightly (repos-code-2026-12-18) 29 cheezein rakhta hai: Jarvis ke 7 repo/branch, zamacity ke 6 (perf-site, perf-bundle, v6-rebuild, teen QA branch, royal-cafe-staging), library ke 2 (edgeone-live aur site55), work-hub ke 2 (repo aur hub-log branch), aur studio, zama-share, idea, husaini-library-ingest, zama-backups. Per-site zip purane hain - zyadatar 4 se 11 Dec ke. Sirf Work Hub ka apna zip 18 Dec ka hai. Content milaya, sirf naam nahi: studio ke repo ka public/index.html live site se bilkul same nikla (dono 25,321 bytes, ek hi sha256) - wo backup sach me live code hai. zamacity ka sw.js live se 3 byte ka farq hai, baaki same - build stamp jaisa farq. Library ka source nightly me hai, lekin live index.html 58 KB bada hai aur usme inline data hai jo tarball me nahi - isliye source maujood hai, par ye sabit nahi hota ki usi se live build banta hai. Restaurant ka nightly sirf royal-cafe-staging branch ka hai, aur uska app.js live site se 10.8 KB chhota hai - yaani live restaurant ka code kisi backup me nahi hai."
+    },
+    {
+     "label": "Jin ka koi nightly backup nahi (19 Dec)",
+     "value": "Ye projects nightly repos-code me nahi hain, aur unka purana zip hi sabse naya artifact hai: zama-assistant (sirf zama-assistant-source-full-4dec.zip, 4 Dec ka, jabki site ka build 11 Dec ka hai), bio-site (bio-site-2026-12-11.zip), zama-os (koi artifact nahi mila), status-site (koi artifact nahi mila), site-apps (sirf GitHub repo zama-apps, koi snapshot nahi), street-empire ka source (APKs Hugging Face par safe hain, code kisi snapshot me nahi), work-hub-old, zama-agents, security-watcher aur reel-maker-studio (koi artifact nahi mila). Jin projects ka code hi nahi - YouTube channels (ahkam-seekho, moral-reels, islam-ki-tareekh), Instagram/Threads, PDF sets, AI bots jo doosron ke platform par chalte hain - unka code backup nahi ho sakta, unka content alag se rakha jaata hai."
+    },
     {
      "label": "Double backup system (6 Dec se)",
      "value": "Aaj se backups double system ki tarah chalte hain: Google Drive plus ek Instinct ledger. Hub ki Drive aur GitHub copies pehle ki tarah chalti rahengi."
@@ -2463,6 +2699,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "No repository exists (20 Dec, 1:06 PM)",
+     "value": "Is project ka koi GitHub repo hi nahi hai, isliye snapshot lene ke liye kuch nahi hai. Ye gap nahi hai, ye sach hai. Jo cheez maujood hai wahi backup hai - live page ya APK."
+    },
+    {
      "label": "Ye kya tha",
      "value": "Script se typography reel, AI script writer, hooks, text to voice, poster, admin panel aur Request Box. reelmakerstudio.vercel.app live thi."
     },
@@ -2519,6 +2759,34 @@
    "badge": "Chal raha hai, password ke peeche",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "21 Dec ka deploy slip ho gaya (21 Dec, 9:57 PM)",
+     "value": "Aaj raat ka deploy nahi hua, aur ye slip hai - delay nahi. Vercel par deploy token banane ki koshish me unki hi API ne teen baar 403 diya (POST /api/v2/user/tokens, 173-244 ms), jabki usi account par teen ghante pehle wahi kaam ho chuka tha (seo-badmaash-tag-20261221 aur seo-spice-noindex-20261221 bane the). Token ke bina CLI deploy nahi hota, isliye retry band kar diya - account provider ka signal hai, aur retry se account flag ho sakta hai. Staged file taiyar hai: 357 rows, stamp zama-work-hub 2026-12-21T16:21:44Z 01341bba7137, checks saaf. Ye kal 21:30 ke slot me jaayegi. Kal ka tareeqa: pehle dekho ki account koi verification maang raha hai (naya login, confirmation, kuch bhi jo 3 ghante pehle nahi tha) - agar haan to wahi jawab hai aur wo user ka kaam hai, workaround nahi; agar kuch nahi badla to ek hi koshish, aur 403 par turant band karke usi raat report."
+    },
+    {
+     "label": "Deploy limit: platform vs apna niyam (22 Dec)",
+     "value": "Vercel Hobby ke apne limits page (22 Dec ko padha) ke mutabiq: Deployments Created per Day 100, aur API rate limit api-deployments-free-per-day 100 per 86,400 second (owner level) - yaani rolling 24 ghante, mahina nahi. Per hour 100 aur per 5 minute 60 bhi hain. Concurrency 1 hai, isliye ek waqt par ek hi build chalta hai. Asli baat: ye limit kabhi binding nahi thi - 22 Dec ko account ne 20 se kam deploy kiye the, library ke aath 4 ghante me. Jo cheez sites ko rokti thi wo hamara apna niyam tha: ek site, ek deploy, ek din me. 22 Dec ko Main ne ustad-e-sheri aur street-empire-game ke liye wo niyam waive kiya (build green hone par push kar sakte hain); baaki sab par niyam wahi hai. Sabak: platform ceiling ko wajah batakar kisi site ko rokna galat hai - asli wajah apna niyam likhna chahiye."
+    },
+    {
+     "label": "Sab hosts ek pass me (21 Dec, 7:22 PM)",
+     "value": "Ek pass me sab hosts, 7:22 PM par cache-buster ke saath: library site341 (2026-12-21T13:00:23Z 60f396f2e504, dono hosts); studio 2026-12-21T10:59:25Z a4dfbdf7d8dd; hub 2026-12-20T16:22:25Z 1911f4969c11 (aaj raat ke deploy ke baad badlega); zamacity-perf3pre 2026-12-06T12:47:28Z 748c72639e2c; assistant 2026-12-11T05:55:09Z 6739c88fbde8; jarvis version.json 3.4, versionCode 2, APK 89,807,721 B; zamaos page 200; zama-gateway 404; restaurant page 200 par version.txt nahi; bio-site par bhi version.txt nahi. Chaar APK link bhi check kiye, sab 200: assistant 3,008,212 B, zamacity-v2 13,251,340 B, ZamaOS-1.5 858,847 B, workhub-1.0.0 140,295 B."
+    },
+    {
+     "label": "version.txt ka hash commit sha nahi (21 Dec)",
+     "value": "zama-studio ke version.txt ka hash a4dfbdf7d8dd kisi commit ke roop me resolve nahi hota, aur us hash aur cc415628e15d ki GitHub compare khaali deti hai - jabki aaj ka asli commit cc41562 hai. Yaani version.txt deploy ya build identifier se stamp hota hai, commit se nahi. Date wala hissa bharosemand hai, hash nahi - isliye kisi deploy ko commit se milane ke liye is hash ka istemal nahi karna."
+    },
+    {
+     "label": "Staging aur deployed file (21 Dec)",
+     "value": "Jo data file abhi stage hui hai wo staged copy hai - live nahi. Live page wahi dikhata hai jo aakhri deploy me gaya tha (20 Dec 16:22:25Z). Change list 19 Dec ke deployed snapshot se milakar banayi jati hai, isliye har naya row, har release field aur today block deploy se pehle ek-ek check hote hain. Koi file apne naam se ye nahi kehti ki wo live hai; live sirf version.txt ka stamp batata hai."
+    },
+    {
+     "label": "Repo live se peeche (21 Dec)",
+     "value": "Live 2026-12-20T16:22:25Z 1911f4969c11. Repo zama-work-hub ka last push 8 Dec hai. Iska current state pehle se Drive me hai: zama-work-hub-source-2026-12-20.zip (id 1uiWWMYR2TbT67XcX7bOi4oUNcfBP4oY_), MANIFEST ke saath."
+    },
+    {
+     "label": "Links check (18 Dec, 8:54 PM)",
+     "value": "Hub ke 34 projects me 65 unique link khud khol kar dekhe. 61 theek khule. 4 band dikhe aur teen ki wajah saaf hai: Facebook page aur WhatsApp help page bot ko 400 dete hain (browser me khulte hain), gateway link bina key ke 401 deta hai (wahi sahi hai), aur zama-backups repo GitHub par sirf login ke baad dikhta hai - repo maujood hai aur uske andar ka README padha ja raha hai. Isi check me teen purane link theek kiye: Jarvis ka download link 3.2 par tha jab APK 3.4 hai, itch page ka label v0.1.207 kehta tha jab page par 0.1.209 hai, aur library app ka label 698 KB kehta tha jab file 783 KB ki hai."
+    },
     {
      "label": "Apna app (16 Dec)",
      "value": "Work Hub ka apk ab site par hi hai: /apk/workhub-1.0.0.apk. APK khol kar padha - package com.zama.workhub, versionName 1.0.0, versionCode 1, minSdk 21 (Android 5.0), targetSdk 34, 140,295 bytes, sha256 c4d1c932...b49c2, v1+v2+v3 signed. Login screen par version aur size dikhte hain, aur size download se live padha jata hai taaki page aur file alag na ho jayein."
@@ -2585,17 +2853,17 @@
     "label": "Naya design chal raha hai",
     "start": "2 Dec 2026",
     "end": "",
-    "eta": "4 Dec 2026 (aaj)",
+    "eta": "Aage ka kaam jaari",
     "pct": 70,
     "note": "Yehi page. Rang, progress aur time wala naya look."
    },
    "release": {
-    "site": "build 2026-12-16 (version.txt)",
+    "site": "build 2026-12-17 (version.txt)",
     "siteUrl": "https://zama-work-hub.vercel.app",
     "apk": "1.0.0",
     "apkUrl": "https://zama-work-hub.vercel.app/apk/workhub-1.0.0.apk",
     "state": "match",
-    "note": "Apna app live hai: workhub-1.0.0.apk, package com.zama.workhub, versionCode 1, 140,295 bytes (137 KB), Android 5.0+ (minSdk 21), zama-apps key se signed. Download site ke apne domain se aata hai, koi Drive link nahi. APK ke andar ka number aur file ka size dono padh kar likhe gaye hain."
+    "note": "Apna app live hai. Site ka build stamp version.txt se: zama-work-hub 2026-12-17T16:02:26Z 9e66c699605f. APK 1.0.0 site ke apne /apk/ path par hai; app webview me live site kholta hai."
    }
   },
   {
@@ -2664,6 +2932,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "No repository exists (20 Dec, 1:06 PM)",
+     "value": "Is project ka koi GitHub repo hi nahi hai, isliye snapshot lene ke liye kuch nahi hai. Ye gap nahi hai, ye sach hai. Jo cheez maujood hai wahi backup hai - live page ya APK."
+    },
+    {
      "label": "Live",
      "value": "Private page jisme live / built-not-live / not-built ka split aur har update ki details hain. Har release ke saath badhta hai."
     }
@@ -2711,6 +2983,30 @@
    },
    "state": [
     {
+     "label": "Site stamp (21 Dec, 7:23 PM)",
+     "value": "version.txt ab zama-studio 2026-12-21T13:58:32Z a4dfbdf7d8dd kehta hai (7:23 PM par 10:59:25Z tha, 7:28 PM par stamp badla par hash wahi raha - yaani hash build identifier hai, commit nahi) (20 Dec wale efd3b4563d9d ke baad naya deploy). Aaj ka deploy sirf data ka tha: commit cc415628e15d 'Studio data refresh', ek hi file lib/studio-data.json, 74 line jodi aur 58 hataayi - sab data (generatedAt stamp, works ke check timings, teen recent-entry rows). Koi HTML, JS, CSS, APK ya app source nahi badla. APK 1.1.0 jaan-boojh kar wahi hai: studio app ek native shell hai jo site load karta hai, isliye data refresh app users tak agle kholne par pahunch jaata hai bina naye APK ke. Shell ka source 18 Dec ko APK sign hone ke baad se nahi badla, isliye 54,133 B aur sha256 2f3627f0... hi aaj ki sahi file hai - site se download karke naapa. Release teen line me: site 2026-12-21T10:59:25Z; APK 1.1.0, 54,133 B, sha256 2f3627f0...; link /apk/zama-studio-1.1.0.apk 200. Teenon apas me match karte hain."
+    },
+    {
+     "label": "Repo live se peeche (21 Dec)",
+     "value": "Live build 2026-12-20T09:38:11Z efd3b4563d9d, APK 1.1.0 versionCode 3. Repo zama-studio ka last push 8 Dec hai - 20 Dec ka rebuild repo me nahi hai."
+    },
+    {
+     "label": "Naya build (20 Dec, 4:16 PM)",
+     "value": "Site dobara deploy hua: version.txt ab zama-studio 2026-12-20T09:38:11Z efd3b4563d9d kehta hai (pehle 19 Dec 11:23:45Z a911d34de3bf). Version 1.1.0 hi hai aur /apk/zama-studio-1.1.0.apk wahi file deta hai - download karke hash milaya: 54,133 bytes, sha256 2f3627f0... , versionCode 3. Matlab release triple match hai, sirf build naya hai."
+    },
+    {
+     "label": "APK 1.1.0 live, site aur HF par ek hi file (19 Dec, 7:10 PM)",
+     "value": "Site ka download link ab /apk/zama-studio-1.1.0.apk deta hai. File dono jagah se download ki - site se aur Hugging Face se - dono byte-for-byte ek hi hain: 54,133 bytes, sha256 2f3627f0effca998f3fa3ae1b62ba2b8626216fa18ce96e5072649e940ab1fe2, package com.zama.studio, versionName 1.1.0, versionCode 3. Yaani 1.1.0 ek hi hai, do nahi. Virtual device par khulta hai; password ke peeche wali list abhi kisi ne nahi dekhi."
+    },
+    {
+     "label": "1.1.0 pehla publish (18 Dec, 9:37 PM - baad me badla)",
+     "value": "18 Dec raat ko HF ke studio-builds path par 1.1.0 ki jo file thi, us waqt usse padha: 54,133 bytes, sha256 c859dcd389349ae0f8a67040b9ecd6649ef816794d2b6682f2e0d47d9f6a95e4, package com.zama.studio, versionCode 2. Baad me usi path par final 1.1.0 aa gayi (versionCode 3, sha256 2f3627f0), aur ab site aur HF dono par wahi final file hai - upar wali row dekho. Ye row us waqt ki reading hai, aaj ki haalat nahi."
+    },
+    {
+     "label": "Naya build aur APK 1.0.1 (18 Dec, 7:26 PM)",
+     "value": "Aaj naya build aaya: version.txt kehta hai zama-studio 2026-12-18T09:55:48Z ee01a4c6aa06. Site /apk/studio-1.0.1.apk bhi deti hai - file khol kar padha: package com.zama.studio, versionName 1.0.1, versionCode 2, 103,431 bytes, sha256 9e3d90aa1ca30363e179325e0843eeaeabe6075d5484abd1d06727e581fe6cfa. APK ke andar sirf https://zama-studio.vercel.app/ load hota hai, isliye ye live site hi dikhata hai. Page password ke peeche hai, isliye andar kya badla wo yahan se padha nahi ja sakta."
+    },
+    {
      "label": "Naya build (17 Dec, 3:45 PM)",
      "value": "Studio ka version.txt aaj 2026-12-17T10:15:42Z 3c7e2512e623 par hai; 16 Dec wala build 2026-12-15T... par tha. Page password ke peeche hai aur build ke andar kya badla, wo bahar se padha nahi ja sakta - isliye yahan sirf itna likha hai ki naya build gaya, ye nahi ki kya naya hai."
     },
@@ -2730,12 +3026,12 @@
     }
    ],
    "release": {
-    "site": "build 2026-12-17 (version.txt)",
+    "site": "build 2026-12-20T09:38:11Z (version.txt)",
     "siteUrl": "https://zama-studio.vercel.app",
-    "apk": null,
-    "apkUrl": null,
-    "state": "site-only",
-    "note": "Koi apna app nahi. Site ka build stamp site ke apne version.txt se padha: zama-studio 2026-12-17T10:15:42Z 3c7e2512e623 - 16 Dec wale build ke baad naya build. Page password ke peeche hai, isliye andar kya badla wo yahan se padha nahi ja sakta."
+    "apk": "1.1.0 (versionCode 3)",
+    "apkUrl": "https://zama-studio.vercel.app/apk/zama-studio-1.1.0.apk",
+    "state": "match",
+    "note": "Site ka naya build stamp: zama-studio 2026-12-20T09:38:11Z efd3b4563d9d (20 Dec 4:16 PM par padha). Version wahi 1.1.0 hai aur download button abhi bhi /apk/zama-studio-1.1.0.apk deta hai. APK file badli nahi - 54,133 bytes, sha256 2f3627f0effca998f3fa3ae1b62ba2b8626216fa18ce96e5072649e940ab1fe2, versionCode 3. Site, APK aur link teenon match karte hain; sirf site ka build naya hai."
    }
   },
   {
@@ -2752,6 +3048,10 @@
     "note": "8 Dec se public repo."
    },
    "state": [
+    {
+     "label": "Repo snapshot (20 Dec)",
+     "value": "GitHub repo zama-agents ka snapshot: repo-zama-agents-20261220.tar.gz, 8,568 bytes, tar sha256 6eeddfec3dd5, restore LICENSE match. HEAD 3b7b3a0."
+    },
     {
      "label": "Ye kya hai",
      "value": "Game, site, library aur reels ke peeche ke agent personas, ek public repo me rakhe hue."
@@ -2788,7 +3088,7 @@
    "state": [
     {
      "label": "Where it is",
-     "value": "Design screens only (10 Dec). No link to share yet."
+     "value": "Sirf design screens hain (10 Dec). Share karne ke liye abhi koi link nahi."
     }
    ],
    "links": [],
@@ -2830,7 +3130,7 @@
      "href": "https://zama-shai-book-library.edgeone.app/app.html"
     },
     {
-     "label": "APK 698 KB",
+     "label": "APK 783 KB",
      "href": "https://zama-shai-book-library.edgeone.app/husaini-library.apk"
     }
    ],
@@ -2858,8 +3158,12 @@
    },
    "state": [
     {
+     "label": "No repository exists (20 Dec, 1:06 PM)",
+     "value": "Is project ka koi GitHub repo hi nahi hai, isliye snapshot lene ke liye kuch nahi hai. Ye gap nahi hai, ye sach hai. Jo cheez maujood hai wahi backup hai - live page ya APK."
+    },
+    {
      "label": "What it is",
-     "value": "Older shortcut page, one per work, with a message button."
+     "value": "Purana shortcut page - har kaam ke liye ek, message button ke saath."
     },
     {
      "label": "Checked (12 Dec 2026)",
@@ -2887,7 +3191,7 @@
    "blurb": "Doosra YouTube channel: Nabi Ibrahim, Nabi Yunus, Ashab-e-Kahf.",
    "st": {
     "k": "live",
-    "label": "Live, link nahi mila",
+    "label": "Live (YouTube)",
     "start": "",
     "end": "",
     "eta": "",
@@ -2895,6 +3199,10 @@
     "note": "10 Dec tak 8 videos (4 unlisted). Link abhi nahi mila."
    },
    "state": [
+    {
+     "label": "Channel numbers (21 Dec)",
+     "value": "YouTube par 10 videos aur 48 subscribers (channel page se padha). Roz ek video raat 8:30 baje, 2D animation me, aasan Urdu me, series ke roop me."
+    },
     {
      "label": "Ye kahan hai (15 Dec)",
      "value": "YouTube channel chal raha hai, 10 Dec tak 8 videos, 4 unlisted. Channel ka link ab mil gaya: https://www.youtube.com/@islam_ki_tareekh - 15 Dec ko isi channel ka Short khul kar check kiya."
@@ -3011,6 +3319,10 @@
    "linksTitle": "Download",
    "state": [
     {
+     "label": "Repo snapshot (20 Dec)",
+     "value": "GitHub repo zama-apps ka snapshot: repo-zama-apps-20261220.tar.gz, 171 bytes, tar sha256 ab60ea58685a, restore .gitignore match. Dhyan do: is repo me source nahi hai - sirf .gitignore; royal-cafe ka APK release asset ke roop me hai, code kisi repo me nahi."
+    },
+    {
      "label": "Kya bana",
      "value": "Paanch apps, v1.0.0 (Zama Studio v1.0.1): com.zama.royalcafe, com.zama.studio, com.zama.workhub, com.zama.bio, com.zama.assistant. 12 Dec 2026 ko bane."
     },
@@ -3086,7 +3398,7 @@
   }
  ],
  "WA_NUMBER": "16508702892",
- "closing": "18 Dec 2026 tak check kiya. Har project row apne numbers aur unki read date khud rakhti hai; rows hi sach hain, ye line sirf batati hai ki check kab hua.",
+ "closing": "19 Dec 2026 tak check kiya. Har project row apne numbers aur unki read date khud rakhti hai; rows hi sach hain, ye line sirf batati hai ki check kab hua.",
  "inventory": [
   {
    "name": "Zama City game",
@@ -3180,7 +3492,7 @@
    "backup": "Not live"
   }
  ],
- "updated": "17 Dec 2026",
+ "updated": "22 Dec 2026",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [
@@ -3210,38 +3522,37 @@
   ]
  },
  "today": {
-  "date": "17 Dec 2026",
+  "date": "21 Dec 2026",
   "sections": [
    {
-    "title": "Aaj ka saar",
+    "title": "Library",
     "items": [
-     "17 Dec 4:11 PM tak jo khud naapa: library me 59 nayi kitabein, Jarvis ka site number 230, aur Zama Studio par naya build. Teeno neeche apne kaam me."
-    ]
-   },
-   {
-    "title": "Husaini Library",
-    "items": [
-     "Dono hosts site163 2026-12-17T04:35:30Z fc1ef8e7ba16 par hain, aur dono par 1,645 kitabein - 1,586 ke baad 59 nayi.",
-     "Dono hosts din me aage badhe: site163 (4:35 AM build) se site171 (1:01 PM build) tak; 7:26 PM par dono par 1,645 kitabein, count wahi."
-    ]
-   },
-   {
-    "title": "Jarvis",
-    "items": [
-     "Site v230 par hai (version.json se padha; 16 Dec ko 227 tha). APK wahi 3.2 hai aur apkMatchesSite abhi bhi false.",
-     "version.json ka apna apkNote abhi bhi 227 likhta hai, isliye file apne aap se match nahi karti - ye galti unki file me hai, hub me nahi."
-    ]
-   },
-   {
-    "title": "Zama Studio",
-    "items": [
-     "Aaj naya build gaya: version.txt 2026-12-17T10:15:42Z 3c7e2512e623. Page password ke peeche hai, isliye andar kya badla wo yahan se padha nahi ja sakta."
+     "Aaj teen build: site300, site305, site320 - ab dono hosts site320 (2026-12-21T07:38:40Z 736993da2cc2) par hain.",
+     "Shelf 1,906 aur sitemap 1,922 har build me wahi rahe. 1:20 PM par dono hosts cache-buster ke saath padhe."
     ]
    },
    {
     "title": "Zama OS",
     "items": [
-     "Site ab ZamaOS-1.5.apk deti hai (versionName 1.5, versionCode 6, 858,847 bytes). Hub par 1.4 likha tha - wo number page se padha gaya tha, file se nahi. Ab file se 1.5 hai."
+     "Pata chala zamaos.vercel.app ka koi source repo hi nahi hai - page 5,116 bytes ka ek HTML hai jo APK aur GitHub Pages wale app par bhejta hai.",
+     "Aaj usko deployment se capture kiya: zamaos-recovered-20261221.zip Drive me, README me saaf likha hai ki ye recovered copy hai, original source nahi.",
+     "App khud WebView shell hai aur uske andar ka site hissa zama-tools repo se byte-for-byte same hai - matlab web app kho nahi gaya, sirf landing page aur shell."
+    ]
+   },
+   {
+    "title": "Repos live se peeche",
+    "items": [
+     "Har live site ka repo hai, par zyadatar live se peeche: library repo 16 Dec, jarvis 11 Dec, studio 8 Dec, hub 8 Dec, assistant 4 Dec, zamacity ka main 17 Nov jabki kaam v6-rebuild par.",
+     "Peeche repo wahi backup hai jo galat cheez restore karta hai. Push kisi agent ke paas hai jo GitHub key rakhta hai; list backups card par hai."
+    ]
+   },
+   {
+    "title": "Baaki",
+    "items": [
+     "Cafe 11 Dec ko chhoda gaya - site abhi bhi khuli hai par live kaam nahi.",
+     "Kahani Ka Sabak live hai: 2 videos, 4 subscribers, roz 6:30 PM.",
+     "Street Empire itch page 1:20 PM par wahi 11 rows, description v0.2.16.",
+     "Drive me 'zama-os-app-1.3-source.zip' source nahi tha - unpacked APK tha; naam badal kar NOT-SOURCE kar diya."
     ]
    }
   ]
