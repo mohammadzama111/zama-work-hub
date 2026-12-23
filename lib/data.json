@@ -1,4 +1,14 @@
 {
+ "rules": {
+  "title": "Vercel deploy rule - har agent ke liye (23 Dec 2026)",
+  "items": [
+   "Vercel us deployment ko block kar deta hai jiske commit ka author email kisi GitHub account se juda na ho. Block hone par site purana code serve karti rehti hai aur push phir bhi green dikhta hai, isliye galti dikhti nahi. Deployment page par yahi shabd aate hain: \"The deployment was blocked because the commit author email (X) is not valid.\"",
+   "Sirf numeric noreply form chalta hai: 143675301+mohammadzama111@users.noreply.github.com. Ye 23 Dec ko block hue: agent@instinct, agent@instinct.com, backup@zama.local, ci@users.noreply.github.com, aur khud ka gmail address bhi.",
+   "Fix, har repo me push se pehle do line: git config user.name \"mohammadzama111\" aur git config user.email \"143675301+mohammadzama111@users.noreply.github.com\".",
+   "23 Dec ke 72 ghante me 7 blocked deployments mile: zamacity 1772ef0, 3087ef4, 28cbf54, e27ba64 (author agent@instinct), zamacity aafb06f (backup@zama.local), ustad-e-sheri cbdc10e (agent@instinct.com), zama-share 74b50fb (ci@users.noreply.github.com). 19 Dec ko zamacity d4900d3 gmail address se block hua.",
+   "version.txt sirf teen hosts par asli stamp hai: zama-studio, zama-shia-book-library, zama-work-hub. zamacity ka version.txt 6 Dec ka static file hai, deploy ke saath nahi badalta, usse check mat karo. Baaki hosts par version.txt hai hi nahi (404), wahan deployment page ka commit field hi sach hai."
+  ]
+ },
  "projects": [
   {
    "slug": "zama-city",

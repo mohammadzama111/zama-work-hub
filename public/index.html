@@ -86,6 +86,7 @@ const running=P.filter(p=>st(p).k==='progress');
 const sec=(g,n)=>{const a=L.filter(p=>grp(st(p).k)===g);return a.length?`<h2 class="sec">${n} (${a.length})</h2><div class="grid">${a.map(card).join('')}</div>`:''};
 return `<div class="wrap"><div class="hero"><h1>Aapka saara kaam, ek jagah</h1><p>${D.updated?'Aakhri baar update: '+esc(D.updated)+'. ':''}Rang: <span style="color:var(--live)">hara = live</span>, <span style="color:var(--prog)">cream/amber = kaam chal raha hai</span>, <span style="color:var(--red)">laal = nahi hua ya problem</span>, <span style="color:var(--up)">neela = aage aane wala hai</span>.</p></div>
 ${D.today&&(D.today.sections||D.today.text)?`<div class="today"><b>Aaj kya hua${D.today.date?' ('+esc(D.today.date)+')':''}</b>${D.today.sections?D.today.sections.map(x=>`<div class="tg">${esc(x.title)}</div><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join(''):esc(D.today.text)}</div>`:''}
+${D.rules?`<div class="today" style="border-left:4px solid var(--red)"><b>${esc(D.rules.title)}</b><ul>${D.rules.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
 ${tiles}
 <h2 class="sec">Yaad</h2><div class="grid"><a class="card" style="--c:#8b1e3f" href="#/yaad"><span class="pill" style="--c:#8b1e3f">Naya</span><span class="name">Yaad</span><span class="bl">Jo tumne bola hai - project ke hisaab se, tareekh ke saath</span></a></div>
 ${FILT==='all'&&!Q&&running.length?`<h2 class="sec">Abhi kya chal raha hai aur kitna bacha hai</h2><div class="grid">${running.map(card).join('')}</div>`:''}
