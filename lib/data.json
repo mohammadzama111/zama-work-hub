@@ -666,8 +666,8 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts (22 Dec, 4:15 PM)",
-     "value": "EdgeOne: site380 (2026-12-22T10:33:23Z 76d28f0b3f0d) - canonical, shelf 1,987 (books.html par 'All Shia books (1987)'), sitemap 2,010 (loc ginti). Vercel: site380, wahi stamp aur wahi hash - noindexed fallback, canonical EdgeOne hai. APK husaini-library.apk 783,963 B, dono hosts par (Last-Modified 22 Dec 10:34 GMT EdgeOne, 10:45 GMT Vercel). Sab 22 Dec 4:15 PM par cache-buster ke saath padha. Pehle 1:13 PM par site360 aur sitemap 2,003 tha."
+     "label": "Hosts (23 Dec, 11:06 AM)",
+     "value": "EdgeOne: site395 (2026-12-23T05:32:14Z 74daf706fdd2) - canonical, shelf 2,039 (books.html par 'All Shia books (2039)'), sitemap 2,063 (loc ginti). Vercel: site395, wahi stamp aur wahi hash - ab dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. APK husaini-library.apk 783,963 B dono hosts par (Last-Modified 23 Dec). Sab 23 Dec 11:06 AM par cache-buster ke saath padha. 22 Dec 4:15 PM par dono site380 par the, shelf 1,987, sitemap 2,010; 7:25 PM par shelf 1,989, sitemap 2,012 aur hosts do alag build par the (EdgeOne site385, Vercel site383). Raat me 50 kitabein aur 51 page aaye aur dono host ek build par aa gaye."
     },
     {
      "label": "Reading log retention aur admin list (22 Dec)",
