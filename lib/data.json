@@ -7,7 +7,8 @@
    "Fix, har repo me push se pehle do line: git config user.name \"mohammadzama111\" aur git config user.email \"143675301+mohammadzama111@users.noreply.github.com\".",
    "23 Dec ke 72 ghante me 7 blocked deployments mile: zamacity 1772ef0, 3087ef4, 28cbf54, e27ba64 (author agent@instinct), zamacity aafb06f (backup@zama.local), ustad-e-sheri cbdc10e (agent@instinct.com), zama-share 74b50fb (ci@users.noreply.github.com). 19 Dec ko zamacity d4900d3 gmail address se block hua.",
    "version.txt sirf teen hosts par asli stamp hai: zama-studio, zama-shia-book-library, zama-work-hub. zamacity ka version.txt 6 Dec ka static file hai, deploy ke saath nahi badalta, usse check mat karo. Baaki hosts par version.txt hai hi nahi (404), wahan deployment page ka commit field hi sach hai.",
-   "Butler ka channel head ye prove nahi karta ki build ke andar kya hai, jaise green push ye prove nahi karta ki deploy hua. 23 Dec ko butler ne chaaron itch channels 0.2.17 bataye, par browser build ke andar ka stamp v0.2.16 (build 2026-12-20) tha. Jo build chalta hai uska apna stamp hi sach hai - channel head nahi."
+   "Butler ka channel head ye prove nahi karta ki build ke andar kya hai, jaise green push ye prove nahi karta ki deploy hua. 23 Dec ko butler ne chaaron itch channels 0.2.17 bataye, par browser build ke andar ka stamp v0.2.16 (build 2026-12-20) tha. Jo build chalta hai uska apna stamp hi sach hai - channel head nahi.",
+   "Hub login par: vault fill ke BAAD button ka ref lo, ya field me Enter dabao. Fill page ko dobara render karta hai, isliye fill se pehle liya gaya ref khaali jagah click karta hai - koi request nahi jaati aur koi error bhi nahi dikhta. 23 Dec ko yahi hua: 9 character password field me sahi pahunche, click bekaar gaya, aur page chup raha."
   ]
  },
  "projects": [
@@ -3549,12 +3550,12 @@
   "date": "23 Dec 2026",
   "sections": [
    {
-    "title": "Deploy budget (shared) - 23 Dec 11:12 AM par naapa",
+    "title": "Deploy budget (shared) - 23 Dec 1:00 PM par naapa",
     "items": [
-     "Poore account ka ek hi cap hai: 100 deployments pichhle 24 ghante me. 23 Dec 11:12 AM par 40 kharch, 60 baaki. Project ke hisaab se: library 14, jarvis 9, hub 5, zamacity 5, street-empire-game 2, archive 2, studio 2, zamaos 1.",
-     "Window shared hai: is window me deploy karne se pehle mujhse clear karo. Ye line isliye hai ki kharch dikhe, rok nahi sakti - Vercel ka cap poore account par ek hai.",
-     "Is window me mere: street-empire-game redeploy (gameplay section live), zamacity test APK removal (dono URL ab 404, page 0.2.17), hub card (library hosts site395, shelf 2,039, sitemap 2,063). Jarvis ke do deploy bhi isi 24 ghante ke 40 me hain.",
-     "Agla naap 1:00 PM par. 50 se upar jaaye to reserve ka faisla Main karega."
+     "Pichhle 24 ghante me 59 deployment records bane: 53 READY, 6 BLOCKED. Project ke hisaab se: library 15, hub 12, jarvis 11, zamacity 10, studio 3, share 2, archive 2, street-empire-game 2, ustad 1, zamaos 1.",
+     "Ginti ka tarika: Vercel API se pichhle 24 ghante ke saare deployment records, BLOCKED sameth. 11:12 AM wala 40 kisi sankre tarike se gina gaya tha, isliye 40 aur 59 ko jodna mat - ab se har naap isi ek tarike se hoga.",
+     "Aaj ke deploys: studio data refresh (run 31, guard ne pehle hi poll par pakad liya), zamacity ka fix (commit f9b8087, tree 1772ef0 ke barabar, links ab 200), aur hub par chaar note deploys. Game agent ka ed0caf0 06:12 par sahi email se gaya aur READY hua.",
+     "Cap nahi chhua: 100 me se 59. 22 Dec ko 105 ho gaya tha, isliye us dopahar builds band ho gaye the. Window shared hai - is window me deploy karne se pehle mujhse clear karo."
     ]
    },
    {
