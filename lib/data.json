@@ -6,7 +6,8 @@
    "Sirf numeric noreply form chalta hai: 143675301+mohammadzama111@users.noreply.github.com. Ye 23 Dec ko block hue: agent@instinct, agent@instinct.com, backup@zama.local, ci@users.noreply.github.com, aur khud ka gmail address bhi.",
    "Fix, har repo me push se pehle do line: git config user.name \"mohammadzama111\" aur git config user.email \"143675301+mohammadzama111@users.noreply.github.com\".",
    "23 Dec ke 72 ghante me 7 blocked deployments mile: zamacity 1772ef0, 3087ef4, 28cbf54, e27ba64 (author agent@instinct), zamacity aafb06f (backup@zama.local), ustad-e-sheri cbdc10e (agent@instinct.com), zama-share 74b50fb (ci@users.noreply.github.com). 19 Dec ko zamacity d4900d3 gmail address se block hua.",
-   "version.txt sirf teen hosts par asli stamp hai: zama-studio, zama-shia-book-library, zama-work-hub. zamacity ka version.txt 6 Dec ka static file hai, deploy ke saath nahi badalta, usse check mat karo. Baaki hosts par version.txt hai hi nahi (404), wahan deployment page ka commit field hi sach hai."
+   "version.txt sirf teen hosts par asli stamp hai: zama-studio, zama-shia-book-library, zama-work-hub. zamacity ka version.txt 6 Dec ka static file hai, deploy ke saath nahi badalta, usse check mat karo. Baaki hosts par version.txt hai hi nahi (404), wahan deployment page ka commit field hi sach hai.",
+   "Butler ka channel head ye prove nahi karta ki build ke andar kya hai, jaise green push ye prove nahi karta ki deploy hua. 23 Dec ko butler ne chaaron itch channels 0.2.17 bataye, par browser build ke andar ka stamp v0.2.16 (build 2026-12-20) tha. Jo build chalta hai uska apna stamp hi sach hai - channel head nahi."
   ]
  },
  "projects": [
