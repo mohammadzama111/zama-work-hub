@@ -344,12 +344,12 @@
     "note": "23 Dec: itch page sentence v0.2.17 aur 0.2.17 ke teen APK public. Site page ke links Hugging Face par, 206 + application/vnd.android.package-archive, total bytes 159,002,696 (armv7) / 183,480,547 (universal) / 157,569,092 (arm64). Browser build ka andar ka stamp abhi bhi v0.2.16 hai."
    },
    "release": {
-    "site": "0.2.17 (itch, 23 Dec 11:34 AM)",
-    "siteUrl": "https://zamacity.itch.io/street-empire",
-    "apk": "0.2.17 (armv7 + arm64 + universal, 23 Dec 11:34 AM)",
-    "apkUrl": "https://zamacity.itch.io/street-empire",
+    "site": "0.2.20 (site page, 23 Dec 7:16 PM deploy)",
+    "siteUrl": "https://zamacity.vercel.app/street-empire.html",
+    "apk": "0.2.20 armv7 + universal + arm64 (code 26)",
+    "apkUrl": "https://github.com/mohammadzama111/zama-apps/releases/download/street-empire-0.2.20/street-empire-0.2.20-armv7.apk",
     "state": "match",
-    "note": "23 Dec 4:18 PM par page padha: description 'The Android build is v0.2.17.' kehti hai aur upload list me 0.2.17 ke teenon APK hain (11:34 AM tak teenon hidden the, unhide kiye). Site page ke download button Hugging Face par jaate hain, itch par nahi. Browser build alag baat hai: uske andar ka apna stamp v0.2.16 (build 2026-12-20) hai, isliye sentence browser ke liye zyada keh rahi hai."
+    "note": "23 Dec 7:17 PM par served output se padha, repo se nahi: version.json = 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, size 154693560, publishedAt 2026-12-23. street-empire.html (5,857 bytes) ka 32-bit button GitHub release asset par jaata hai; universal aur arm64 Hugging Face par. itch page (7:27 PM par padha) kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Browser build alag baat hai: page ke frame me purana dashboard upload chalta hai, aur page khud likhta hai ki frame purana hai - download list me street-empire-html5.zip current browser build hai."
    }
   },
   {
@@ -690,8 +690,8 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts (23 Dec 2026, 4:17 PM)",
-     "value": "EdgeOne: site402 (2026-12-23T10:31:26Z 68e3e1fca05a) - canonical, shelf 2,072 (books.html par 'All Shia books (2,072)'), sitemap 2,096 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 4:17 PM par cache-buster ke saath padha."
+     "label": "Hosts (23 Dec 2026, 7:28 PM)",
+     "value": "EdgeOne: site410 (2026-12-23T13:28:59Z e14f35cf19ee) - canonical, shelf 2,088 (books.html par 'All Shia books (2,088)'), sitemap 2,112 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 7:28 PM par cache-buster ke saath padha."
     },
     {
      "label": "Hosts (22 Dec, 7:25 PM)",
@@ -1293,7 +1293,7 @@
    },
    "st": {
     "k": "live",
-    "label": "Chal raha hai (23 Dec, 4:17 PM)",
+    "label": "Chal raha hai (23 Dec, 7:28 PM)",
     "start": "28 Nov 2026",
     "end": "",
     "eta": "Kitabein upload hone par poora",
@@ -1302,7 +1302,7 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site402 (dono hosts, EdgeOne canonical)",
+    "site": "site410 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
@@ -3564,12 +3564,14 @@
   "date": "23 Dec 2026",
   "sections": [
    {
-    "title": "Deploy budget (shared) - 23 Dec 1:00 PM par naapa",
+    "title": "Deploy budget (shared) - 23 Dec 7:19 PM par naapa",
     "items": [
-     "Pichhle 24 ghante me 59 deployment records bane: 53 READY, 6 BLOCKED. Project ke hisaab se: library 15, hub 12, jarvis 11, zamacity 10, studio 3, share 2, archive 2, street-empire-game 2, ustad 1, zamaos 1.",
+     "1:00 PM par: Pichhle 24 ghante me 59 deployment records bane: 53 READY, 6 BLOCKED. Project ke hisaab se: library 15, hub 12, jarvis 11, zamacity 10, studio 3, share 2, archive 2, street-empire-game 2, ustad 1, zamaos 1.",
      "Ginti ka tarika: Vercel API se pichhle 24 ghante ke saare deployment records, BLOCKED sameth. 11:12 AM wala 40 kisi sankre tarike se gina gaya tha, isliye 40 aur 59 ko jodna mat - ab se har naap isi ek tarike se hoga.",
      "Aaj ke deploys: studio data refresh (run 31, guard ne pehle hi poll par pakad liya), zamacity ka fix (commit f9b8087, tree 1772ef0 ke barabar, links ab 200), aur hub par chaar note deploys. Game agent ka ed0caf0 06:12 par sahi email se gaya aur READY hua.",
-     "Cap nahi chhua: 100 me se 59. 22 Dec ko 105 ho gaya tha, isliye us dopahar builds band ho gaye the. Window shared hai - is window me deploy karne se pehle mujhse clear karo."
+     "1:00 PM par cap nahi chhua tha: 100 me se 59. Window shared hai - is window me deploy karne se pehle mujhse clear karo.",
+     "7:19 PM par window khali ho gaya: Vercel API ne deploy refuse kiya - payment_required, message 'more than 100, code: api-deployments-free-per-day', remaining 0, reset 1798120158472 = 24 Dec 7:19 PM IST. Iska matlab 24 Dec shaam 7:19 PM tak koi deploy nahi, subah bhi nahi.",
+     "Aaj ke aakhri do deploys: zamacity production CLI se (commit 38124a6, 7:16 PM, READY) - usne aakhri slot liya; uske teen minute baad jarvis ka deploy usi limit se refuse hua. Refuse hone par retry nahi kiya."
     ]
    },
    {
@@ -3577,7 +3579,8 @@
     "items": [
      "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
      "22 Dec 3:05 PM par naapa: street-empire-game 64 deployments. 23 Dec 11:12 AM par wahi project 24 ghante me sirf 2 par hai; ab sabse zyada library 14 aur jarvis 9. Purani deployments Vercel ne storage bharne par hata di, isliye 64 dobara gin nahi sakta - wo 22 Dec ka naapa hua aankda hai, aaj ka nahi.",
-     "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87."
+     "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87.",
+     "23 Dec 7:19 PM: account 100 par hai, remaining 0. zamacity ka CLI deploy 7:16 PM par gaya aur READY hua; jarvis ka deploy 7:19 PM par payment_required se ruk gaya. Reset 24 Dec 7:19 PM - isliye 24 Dec ka deploy kaam shaam 7:25 ke baad hi ho sakta hai, subah nahi."
     ]
    },
    {
@@ -3585,14 +3588,15 @@
     "items": [
      "Hub ka naya endpoint /api/app taiyar hai (POST only, wahi password, JSON data, galat password par 401, 8/min ke baad 429).",
      "Hub ab GitHub repo se juda hai, production branch main. Push karne par deploy hota hai - lekin pehle commit ka author verify nahi hua tha, wo theek kar diya.",
-     "Live version ka sach /version.txt hai - 23 Dec 11:14 AM par wahan 2026-12-23T05:44:37Z 244c6d5ae816 tha. Har deploy par badalta hai, isliye yahan number likh kar purana nahi karte; taaza stamp wahi file batati hai."
+     "Live version ka sach /version.txt hai - 23 Dec 11:14 AM par wahan 2026-12-23T05:44:37Z 244c6d5ae816 tha. Har deploy par badalta hai, isliye yahan number likh kar purana nahi karte; taaza stamp wahi file batati hai.",
+     "7:27 PM par live stamp wahi hai: zama-work-hub 2026-12-23T07:31:42Z afe09e71fb83 (/version.txt se, cache-buster ke saath). Aaj ka staged card abhi live nahi hua; push 24 Dec shaam ke queue me hai."
     ]
    },
    {
     "title": "Library",
     "items": [
-     "Dono hosts site402 par: 2026-12-23T10:31:26Z 68e3e1fca05a (23 Dec 2026 4:17 PM par cache-buster ke saath padha).",
-     "Shelf 2,072 (books.html par 'All Shia books (2,072)'), sitemap 2,096."
+     "Dono hosts site410 par: 2026-12-23T13:28:59Z e14f35cf19ee (23 Dec 2026 7:28 PM par cache-buster ke saath padha).",
+     "Shelf 2,088 (books.html par 'All Shia books (2,088)'), sitemap 2,112."
     ]
    }
   ]
