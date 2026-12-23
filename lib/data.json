@@ -173,6 +173,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "APK watch aur itch (23 Dec, 4:18 PM)",
+     "value": "APK watch 23 Dec 4:18 PM: site page (zamacity.vercel.app/street-empire.html) teen .apk links deta hai, sab Hugging Face par, sab 0.2.17: armv7 159,002,696 bytes, universal 183,480,547, arm64 157,569,092 - har ek 302 ke baad 206 aur content-type application/vnd.android.package-archive. Page v0.2.17 kehta hai, filename v0.2.17 hai - match. TRAP dobara confirm: wahi path vercel host par 206 deta hai par text/html aur total 1,165 bytes - 206 akela health nahi hai. Itch page 200, 11 rows, 0.2.17 ke teenon APK public; browser build ka apna stamp v0.2.16 (20 Dec) hai."
+    },
+    {
      "label": "Itch page 1:20 PM (21 Dec)",
      "value": "Page par 11 upload rows, description v0.2.16, embed upload 21654662 - wahi jo 20 Dec shaam ko tha. Aaj page ne pehle rate-limit diya tha, 1:20 PM par khula."
     },
@@ -326,20 +330,20 @@
    },
    "st": {
     "k": "progress",
-    "label": "Phase 1, itch par v0.2.16 live (20 Dec)",
+    "label": "Phase 1, itch par v0.2.17 live (23 Dec)",
     "start": "2 Dec 2026",
     "end": "",
     "eta": "",
     "pct": 80,
-    "note": "20 Dec: itch par v0.2.16 live hai - universal 175 MB, armv7 152 MB, arm64 151 MB; web build embed me chalta hai (upload 21654662). Registry row 0.2.16 (itch) hai (ev-88ddb62f). Source zamacity repo ki v6-rebuild branch me hai aur clone se build hota hai. Khuli dikkatein: clone ka APK 230 MB vs release 159 MB, export_presets.cfg me keystore password plaintext, aur 0.2.16 ka alag web zip download row nahi. Uske phone par kaunsa build hai, ye hum nahi jaante."
+    "note": "23 Dec: itch page sentence v0.2.17 aur 0.2.17 ke teen APK public. Site page ke links Hugging Face par, 206 + application/vnd.android.package-archive, total bytes 159,002,696 (armv7) / 183,480,547 (universal) / 157,569,092 (arm64). Browser build ka andar ka stamp abhi bhi v0.2.16 hai."
    },
    "release": {
-    "site": "0.2.16 (itch, 20 Dec 4:16 PM)",
+    "site": "0.2.17 (itch, 23 Dec 11:34 AM)",
     "siteUrl": "https://zamacity.itch.io/street-empire",
-    "apk": "0.2.16 (universal + armv7 + arm64)",
+    "apk": "0.2.17 (armv7 + arm64 + universal, 23 Dec 11:34 AM)",
     "apkUrl": "https://zamacity.itch.io/street-empire",
     "state": "match",
-    "note": "Itch page 20 Dec 4:16 PM par 11 rows: 0.2.14 ke 4 (web zip 123 MB + universal 175 MB, armv7 152 MB, arm64 151 MB - naam me version), 0.2.15 ke 4 (teen APK + web zip), aur 0.2.16 ke 3 APK (universal, armv7, arm64). 0.2.16 ka web build page ke embed me chalta hai - upload 21654662, iframe src html-classic.itch.zone/html/21654662/web/index.html - par wo alag download row me nahi hai. Page ka description kehta hai 'The Android build is v0.2.16'. Registry row bhi ab 0.2.16 (itch) hai (ev-88ddb62f, 16:17:03+05:30). Site, APK aur download link teenon match karte hain. Rows par sirf MB me size dikhta hai - na byte count, na checksum. Hum nahi jaante uske phone par kaunsa build hai."
+    "note": "23 Dec 4:18 PM par page padha: description 'The Android build is v0.2.17.' kehti hai aur upload list me 0.2.17 ke teenon APK hain (11:34 AM tak teenon hidden the, unhide kiye). Site page ke download button Hugging Face par jaate hain, itch par nahi. Browser build alag baat hai: uske andar ka apna stamp v0.2.16 (build 2026-12-20) hai, isliye sentence browser ke liye zyada keh rahi hai."
    }
   },
   {
@@ -680,8 +684,12 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts (23 Dec 2026, 11:19 AM)",
-     "value": "EdgeOne: site396 (2026-12-23T05:37:25Z c767b371551d) - canonical, shelf 2,048 (books.html par 'All Shia books (2048)'), sitemap 2,072 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 11:19 AM par cache-buster ke saath padha."
+     "label": "Hosts (23 Dec 2026, 4:17 PM)",
+     "value": "EdgeOne: site402 (2026-12-23T10:31:26Z 68e3e1fca05a) - canonical, shelf 2,072 (books.html par 'All Shia books (2,072)'), sitemap 2,096 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 4:17 PM par cache-buster ke saath padha."
+    },
+    {
+     "label": "Hosts (22 Dec, 7:25 PM)",
+     "value": "EdgeOne site385 (ced3592c7937) aur Vercel site383 (00d8335ee1fa) - us waqt dono hosts alag build par the. Shelf 1,989 (books.html par 'All Shia books (1989)'), sitemap 2,012 (loc ginti). 22 Dec 7:25 PM par cache-buster ke saath padha. Ye row sirf itihaas ke liye hai: 23 Dec ko dono hosts phir ek hi build (site402) par aa gaye."
     },
     {
      "label": "Reading log retention aur admin list (22 Dec)",
@@ -1279,7 +1287,7 @@
    },
    "st": {
     "k": "live",
-    "label": "Chal raha hai (23 Dec, 11:19 AM)",
+    "label": "Chal raha hai (23 Dec, 4:17 PM)",
     "start": "28 Nov 2026",
     "end": "",
     "eta": "Kitabein upload hone par poora",
@@ -1288,7 +1296,7 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site396 (dono hosts, EdgeOne canonical)",
+    "site": "site402 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
@@ -3577,8 +3585,8 @@
    {
     "title": "Library",
     "items": [
-     "Dono hosts site396 par: 2026-12-23T05:37:25Z c767b371551d (23 Dec 2026 11:19 AM par cache-buster ke saath padha).",
-     "Shelf 2,048 (books.html par 'All Shia books (2048)'), sitemap 2,072."
+     "Dono hosts site402 par: 2026-12-23T10:31:26Z 68e3e1fca05a (23 Dec 2026 4:17 PM par cache-buster ke saath padha).",
+     "Shelf 2,072 (books.html par 'All Shia books (2,072)'), sitemap 2,096."
     ]
    }
   ]
