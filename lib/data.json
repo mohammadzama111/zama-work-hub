@@ -23,6 +23,10 @@
    "linksTitle": "Game and status",
    "state": [
     {
+     "label": "Contact form-only, address hataya (23 Dec, 6:07 PM)",
+     "value": "23 Dec ko site ke home page ki Support line, contact.html, privacy.html aur terms.html se gmail address aur mailto hata diya (commit c5fbcdf). Serve hue HTML par 9 routes check kiye - sab par 0 address, 0 mailto. /contact, /terms aur /privacy ab 200 hain (vercel.json me rewrites), pehle 404 the. Support line ab https://zama-shai-book-library.edgeone.app/contact.html par jaati hai - wo page text hai, form nahi, isliye wahan se message nahi jaata. Ek shared form receiver Jarvis owner bana raha hai (Supabase me site messages, source field); endpoint aane par Zama City par asli form lagega."
+    },
+    {
      "label": "Repo aur live branch (21 Dec)",
      "value": "Live web build zamacity-perf3pre 2026-12-06T12:47:28Z 748c72639e2c. Repo ka default branch main last push 17 Nov, jabki game ka asli kaam v6-rebuild branch par hai (410d68a, 20 Dec). Yaani jo branch restore karega wo site wala branch nahi hai - deploy ka branch pehle confirm karna hoga."
     },
