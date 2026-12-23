@@ -175,9 +175,13 @@
    "tag": "Street Empire",
    "name": "Street Empire (new game, Zama City rebuild)",
    "blurb": "Tumhara naya 3D open-world game. Godot me, phase by phase ban raha hai.",
-   "badge": "Chal raha hai, itch par v0.1.209 (13 Dec)",
+   "badge": "Chal raha hai, 0.2.20 site aur itch par (23 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "0.2.20 live, site aur itch (23 Dec, 7:17 PM)",
+     "value": "Served output se padha, repo se nahi: version.json = 0.2.20-armv7 / versionCode 26 / sha256 f1f39a12... / 154,693,560 B / publishedAt 2026-12-23; street-empire.html 5,857 bytes, uska 32-bit button https://github.com/mohammadzama111/zama-apps/releases/download/street-empire-0.2.20/street-empire-0.2.20-armv7.apk par, label 'Download for Android - 32-bit (armv7)'. Itch page (7:27 PM par padha): 'Current build: 0.2.20 (23 December 2026)', teenon 0.2.20 link, aur wahi line ki frame purana build chalata hai. Deploy dpl_Cn29YxpqSZZ4fe4qdjcAbxcv4zSD, commit 38124a6, production, READY."
+    },
     {
      "label": "APK watch aur itch (23 Dec, 4:18 PM)",
      "value": "APK watch 23 Dec 4:18 PM: site page (zamacity.vercel.app/street-empire.html) teen .apk links deta hai, sab Hugging Face par, sab 0.2.17: armv7 159,002,696 bytes, universal 183,480,547, arm64 157,569,092 - har ek 302 ke baad 206 aur content-type application/vnd.android.package-archive. Page v0.2.17 kehta hai, filename v0.2.17 hai - match. TRAP dobara confirm: wahi path vercel host par 206 deta hai par text/html aur total 1,165 bytes - 206 akela health nahi hai. Itch page 200, 11 rows, 0.2.17 ke teenon APK public; browser build ka apna stamp v0.2.16 (20 Dec) hai."
@@ -290,7 +294,7 @@
     }
    ],
    "notes": [
-    "Itch page ka description text ab files ke saath aa gaya hai: wahan \"The Android build is v0.2.12\" likhta hai, jo teenon files se match karta hai. Purana \"Not yet tested on a physical phone\" wala vaada bhi hata diya gaya. Page ka text ab sahi hai.",
+    "Itch page ka description 23 Dec 7:27 PM par: 'Current build: 0.2.20 (23 December 2026)', aur teenon 0.2.20 APK ke link (armv7 GitHub release par, universal aur arm64 Hugging Face par). Purani line 'The Android build is v0.2.12' ab wahan nahi hai.",
     "The game design document (GDD) is to be upgraded every day, and what is already built is to be kept improving (your order, 4 Dec).",
     "A list of new unique ideas was given: City Mood, Gully Cricket Anywhere, Jugaad Garage, Friend App (apps inside the game phone), Festival Days and more.",
     "The old Zama City page is separate. The new game does not touch the old save.",
@@ -336,12 +340,12 @@
    },
    "st": {
     "k": "progress",
-    "label": "Phase 1, itch par v0.2.17 live (23 Dec)",
+    "label": "Phase 1, 0.2.20 site aur itch par (23 Dec)",
     "start": "2 Dec 2026",
     "end": "",
     "eta": "",
     "pct": 80,
-    "note": "23 Dec: itch page sentence v0.2.17 aur 0.2.17 ke teen APK public. Site page ke links Hugging Face par, 206 + application/vnd.android.package-archive, total bytes 159,002,696 (armv7) / 183,480,547 (universal) / 157,569,092 (arm64). Browser build ka andar ka stamp abhi bhi v0.2.16 hai."
+    "note": "23 Dec 7:17 PM: site page (zamacity.vercel.app/street-empire.html) v0.2.20 deta hai; version.json 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, 154,693,560 B. 32-bit button GitHub release asset par jaata hai, universal aur arm64 Hugging Face par. Itch page kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Frame me purana dashboard upload 21654662 chalta hai - page khud likhta hai ki frame purana hai; browser zip download list me hai."
    },
    "release": {
     "site": "0.2.20 (site page, 23 Dec 7:16 PM deploy)",
