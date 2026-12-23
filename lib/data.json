@@ -3570,7 +3570,7 @@
      "Ginti ka tarika: Vercel API se pichhle 24 ghante ke saare deployment records, BLOCKED sameth. 11:12 AM wala 40 kisi sankre tarike se gina gaya tha, isliye 40 aur 59 ko jodna mat - ab se har naap isi ek tarike se hoga.",
      "Aaj ke deploys: studio data refresh (run 31, guard ne pehle hi poll par pakad liya), zamacity ka fix (commit f9b8087, tree 1772ef0 ke barabar, links ab 200), aur hub par chaar note deploys. Game agent ka ed0caf0 06:12 par sahi email se gaya aur READY hua.",
      "1:00 PM par cap nahi chhua tha: 100 me se 59. Window shared hai - is window me deploy karne se pehle mujhse clear karo.",
-     "7:19 PM par window khali ho gaya: Vercel API ne deploy refuse kiya - payment_required, message 'more than 100, code: api-deployments-free-per-day', remaining 0, reset 1798120158472 = 24 Dec 7:19 PM IST. Iska matlab 24 Dec shaam 7:19 PM tak koi deploy nahi, subah bhi nahi.",
+     "7:19 PM par API route se deploy refuse hua: payment_required, message 'more than 100, code: api-deployments-free-per-day', remaining 0, reset 1798120158472 = 24 Dec 7:19 PM IST. Ye sirf API route ka sach hai (v13/deployments, aur wahi token/CLI): usi waqt git push se builds chalte rahe - library ka site410 build 2026-12-23T13:28:59Z par bana, jo refusal ke kareeb 10 minute baad hai. Matlab token route band hai, git route nahi.",
      "Aaj ke aakhri do deploys: zamacity production CLI se (commit 38124a6, 7:16 PM, READY) - usne aakhri slot liya; uske teen minute baad jarvis ka deploy usi limit se refuse hua. Refuse hone par retry nahi kiya."
     ]
    },
@@ -3580,7 +3580,7 @@
      "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
      "22 Dec 3:05 PM par naapa: street-empire-game 64 deployments. 23 Dec 11:12 AM par wahi project 24 ghante me sirf 2 par hai; ab sabse zyada library 14 aur jarvis 9. Purani deployments Vercel ne storage bharne par hata di, isliye 64 dobara gin nahi sakta - wo 22 Dec ka naapa hua aankda hai, aaj ka nahi.",
      "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87.",
-     "23 Dec 7:19 PM: account 100 par hai, remaining 0. zamacity ka CLI deploy 7:16 PM par gaya aur READY hua; jarvis ka deploy 7:19 PM par payment_required se ruk gaya. Reset 24 Dec 7:19 PM - isliye 24 Dec ka deploy kaam shaam 7:25 ke baad hi ho sakta hai, subah nahi."
+     "23 Dec 7:19 PM: API route par remaining 0 aur us par bana deploy refuse hua; git push se builds band nahi hue - library ne 13:28:59Z par site410 build kiya, refusal ke ~10 minute baad. 24 Dec ka tarika: pehle git push, token sirf tab jab push ignore ho jaye."
     ]
    },
    {
