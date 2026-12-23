@@ -3500,7 +3500,7 @@
    "backup": "Not live"
   }
  ],
- "updated": "22 Dec 2026",
+ "updated": "23 Dec 2026",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [
@@ -3545,7 +3545,7 @@
     "title": "Deploy wall",
     "items": [
      "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
-     "Sabse zyada kharcha ek hi project ka: street-empire-game 64 deployments. Library 14, ustad-e-sheri 4, jarvis 3, zamacity 3, hub 0.",
+     "22 Dec 3:05 PM par naapa: street-empire-game 64 deployments. 23 Dec 11:12 AM par wahi project 24 ghante me sirf 2 par hai; ab sabse zyada library 14 aur jarvis 9. Purani deployments Vercel ne storage bharne par hata di, isliye 64 dobara gin nahi sakta - wo 22 Dec ka naapa hua aankda hai, aaj ka nahi.",
      "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87."
     ]
    },
@@ -3554,14 +3554,14 @@
     "items": [
      "Hub ka naya endpoint /api/app taiyar hai (POST only, wahi password, JSON data, galat password par 401, 8/min ke baad 429).",
      "Hub ab GitHub repo se juda hai, production branch main. Push karne par deploy hota hai - lekin pehle commit ka author verify nahi hua tha, wo theek kar diya.",
-     "Live version abhi bhi 20 Dec ka hai: 2026-12-20T16:22:25Z 1911f4969c11."
+     "Live version: 2026-12-23T05:44:37Z 244c6d5ae816 (23 Dec 11:14 AM par /version.txt se padha)."
     ]
    },
    {
     "title": "Library",
     "items": [
-     "Dono hosts site360 par: 2026-12-22T07:00:15Z 1fe084e8dd36 (1:13 PM par padha).",
-     "Shelf 1,987 (books.html), sitemap 2,003. APK 783,963 B, 22 Dec 07:00:55 GMT."
+     "Dono hosts site395 par: 2026-12-23T05:32:14Z 74daf706fdd2 (23 Dec 11:06 AM par cache-buster ke saath padha).",
+     "Shelf 2,039 (books.html par 'All Shia books (2039)'), sitemap 2,063. APK husaini-library.apk 783,963 B dono hosts par."
     ]
    }
   ]
