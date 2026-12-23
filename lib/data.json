@@ -648,6 +648,7 @@
     }
    ],
    "notes": [
+    "zamaos.vercel.app CLI upload se deploy hota hai - koi git repo nahi hai (23 Dec: project ka link null, deployments me koi commit sha nahi, aur zama-os/zamaos naam se koi repo nahi). Page ka source sirf deployed copy hai: edit karna ho to live HTML ko base banao, aur deploy ke baad wahi exact file archive me rakh do. Git push se ye site nahi badlegi.",
     "The app works offline once it has been opened; that is the point of it."
    ],
    "asks": [],
@@ -3161,7 +3162,10 @@
     "apkUrl": "https://zama-shai-book-library.edgeone.app/husaini-library.apk",
     "state": "match",
     "note": "Page jo file deta hai wahi 1.0 hai (APK khol kar padha, 697,941 bytes). Site number page se padha hai (is site par version.json nahi hai), isliye wo peeche ho sakta hai."
-   }
+   },
+   "notes": [
+    "APK ko chhedna mat: site /husaini-library.apk deti hai - 783,963 bytes, sha256 e6847c63dd33ca05bddd3178e80673b61cdc5bf0cc5849007d522b3777f120e9, certificate 62:F5:9E:07:AD:CD:B5:54:EE:BF:19:3B:94:3F:1B:BB:02:44:E2:52:E8:12:9D:71:1A:8A:74:32:73:49:C8:8C, CN=Husaini Library. Sirf yahi build uske phone par installed hai, isliye sirf yahi in-place update ho sakti hai. Iska private key ab kaam nahi karta, to kisi doosri key se bana build doosri app ban kar install hoga aur use uninstall karna padega. Isi exact file ko serve karte raho aur naye key wale build se ise kabhi overwrite mat karo. Dono hosts 23 Dec ko byte-identical serve kar rahe the; yahi warning library repo ke DEVNOTES.md me bhi hai."
+   ]
   },
   {
    "slug": "work-hub-old",
