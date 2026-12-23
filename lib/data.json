@@ -3530,8 +3530,17 @@
   ]
  },
  "today": {
-  "date": "22 Dec 2026",
+  "date": "23 Dec 2026",
   "sections": [
+   {
+    "title": "Deploy budget (shared) - 23 Dec 11:12 AM par naapa",
+    "items": [
+     "Poore account ka ek hi cap hai: 100 deployments pichhle 24 ghante me. 23 Dec 11:12 AM par 40 kharch, 60 baaki. Project ke hisaab se: library 14, jarvis 9, hub 5, zamacity 5, street-empire-game 2, archive 2, studio 2, zamaos 1.",
+     "Window shared hai: is window me deploy karne se pehle mujhse clear karo. Ye line isliye hai ki kharch dikhe, rok nahi sakti - Vercel ka cap poore account par ek hai.",
+     "Is window me mere: street-empire-game redeploy (gameplay section live), zamacity test APK removal (dono URL ab 404, page 0.2.17), hub card (library hosts site395, shelf 2,039, sitemap 2,063). Jarvis ke do deploy bhi isi 24 ghante ke 40 me hain.",
+     "Agla naap 1:00 PM par. 50 se upar jaaye to reserve ka faisla Main karega."
+    ]
+   },
    {
     "title": "Deploy wall",
     "items": [
