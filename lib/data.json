@@ -272,7 +272,8 @@
     "The game design document (GDD) is to be upgraded every day, and what is already built is to be kept improving (your order, 4 Dec).",
     "A list of new unique ideas was given: City Mood, Gully Cricket Anywhere, Jugaad Garage, Friend App (apps inside the game phone), Festival Days and more.",
     "The old Zama City page is separate. The new game does not touch the old save.",
-    "Every big update is sent with a screenshot or video. A full report every morning at 9."
+    "Every big update is sent with a screenshot or video. A full report every morning at 9.",
+    "itch.io par 'android-armv7' naam ka ek extra upload channel hai jo 23 Dec ko meri galti se bana. Isme wahi 0.2.17 armv7 build hai jo 'armv7' channel par pehle se hai. Wo hidden hai aur kisi ko nuksaan nahi pahunchata. Use haath se delete mat karo - agar kabhi hatana ho to kisi shaant din, pehle html build ka backup le kar."
    ],
    "asks": [
     {
@@ -667,7 +668,7 @@
    "state": [
     {
      "label": "Hosts (23 Dec 2026, 11:19 AM)",
-     "value": "EdgeOne: site396 (2026-12-23T05:37:25Z c767b371551d) - canonical, shelf 2048 (books.html par 'All Shia books (2048)'), sitemap 2072 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 11:19 AM par cache-buster ke saath padha."
+     "value": "EdgeOne: site396 (2026-12-23T05:37:25Z c767b371551d) - canonical, shelf 2,048 (books.html par 'All Shia books (2048)'), sitemap 2,072 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 23 Dec 2026 11:19 AM par cache-buster ke saath padha."
     },
     {
      "label": "Reading log retention aur admin list (22 Dec)",
@@ -1279,7 +1280,7 @@
     "apk": null,
     "apkUrl": null,
     "state": "site-only",
-    "note": "Library ki apni app alag card par hai (Library app). Site ka build stamp site ke apne version.txt se: site335 2026-12-21T10:35:08Z f18bc3ae6a00, EdgeOne aur Vercel dono par wahi, 21 Dec 4:17 PM par padha. Shelf 1,918, sitemap 1,934."
+    "note": "Library ki apni app alag card par hai (Library app). Site ka build stamp site ke apne version.txt se aata hai; jo stamp, shelf aur sitemap upar ke fields me hain wahi is waqt ka sach hain - yahan number likh kar purana nahi karte. Numbers jo prose me likhe jaate hain wo rotte hain, isliye prose me number nahi."
    }
   },
   {
@@ -3561,7 +3562,7 @@
     "title": "Library",
     "items": [
      "Dono hosts site396 par: 2026-12-23T05:37:25Z c767b371551d (23 Dec 2026 11:19 AM par cache-buster ke saath padha).",
-     "Shelf 2048 (books.html par 'All Shia books (2048)'), sitemap 2072."
+     "Shelf 2,048 (books.html par 'All Shia books (2048)'), sitemap 2,072."
     ]
    }
   ]
