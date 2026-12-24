@@ -3023,7 +3023,7 @@
   {
    "slug": "zama-studio",
    "name": "Zama Studio",
-   "blurb": "Saara kaam ek app me: tiles, sach wala status, links aur search.",
+   "blurb": "Saare works ek jagah: registry se bani home grid, work page, dashboard, analytics aur settings. Password ke peeche.",
    "st": {
     "k": "live",
     "label": "Chal raha hai",
@@ -3034,6 +3034,18 @@
     "note": "Live. Hub ka data deploy ke waqt page me bake hota hai, runtime par nahi padha jata. Public data route jaan-boojh kar hataya gaya, aur poora page 12 Dec 2026 se password ke peeche hai."
    },
    "state": [
+    {
+     "label": "Panel live (24 Dec, 8:34 PM)",
+     "value": "zama-studio 2026-12-24T15:04:15Z ba57c36e9778. Home grid registry ke 26 rows se banti hai, koi hardcoded list nahi; work page par version, state, aakhri check ka HTTP code aur site ka build stamp; dashboard par counts, aaj ke updates, drift alerts aur \"kya chal raha hai abhi\" ka snapshot; settings me theme (soft white/dark) aur paanch bhashayein."
+    },
+    {
+     "label": "Login ke peeche",
+     "value": "/api/panel bina session 401 {\"ok\":false,\"error\":\"locked\"}; password dene par 200 aur poora payload (26 rows, 24 live / 2 paused). Session HttpOnly cookie, 12 ghante, password browser me kabhi save nahi."
+    },
+    {
+     "label": "Analytics imaandaar khali",
+     "value": "Koi beacon kisi site par nahi laga, isliye analytics section \"abhi koi data nahi\" kehta hai - banaya hua number kahin nahi. Beacon ka design tay hai (aggregate only, koi naam/IP nahi, 90 din)."
+    },
     {
      "label": "Site stamp (21 Dec, 7:23 PM)",
      "value": "version.txt ab zama-studio 2026-12-21T13:58:32Z a4dfbdf7d8dd kehta hai (7:23 PM par 10:59:25Z tha, 7:28 PM par stamp badla par hash wahi raha - yaani hash build identifier hai, commit nahi) (20 Dec wale efd3b4563d9d ke baad naya deploy). Aaj ka deploy sirf data ka tha: commit cc415628e15d 'Studio data refresh', ek hi file lib/studio-data.json, 74 line jodi aur 58 hataayi - sab data (generatedAt stamp, works ke check timings, teen recent-entry rows). Koi HTML, JS, CSS, APK ya app source nahi badla. APK 1.1.0 jaan-boojh kar wahi hai: studio app ek native shell hai jo site load karta hai, isliye data refresh app users tak agle kholne par pahunch jaata hai bina naye APK ke. Shell ka source 18 Dec ko APK sign hone ke baad se nahi badla, isliye 54,133 B aur sha256 2f3627f0... hi aaj ki sahi file hai - site se download karke naapa. Release teen line me: site 2026-12-21T10:59:25Z; APK 1.1.0, 54,133 B, sha256 2f3627f0...; link /apk/zama-studio-1.1.0.apk 200. Teenon apas me match karte hain."
@@ -3078,13 +3090,14 @@
     }
    ],
    "release": {
-    "site": "build 2026-12-20T09:38:11Z (version.txt)",
+    "site": "live (24 Dec, 8:34 PM)",
     "siteUrl": "https://zama-studio.vercel.app",
     "apk": "1.1.0 (versionCode 3)",
     "apkUrl": "https://zama-studio.vercel.app/apk/zama-studio-1.1.0.apk",
     "state": "match",
-    "note": "Site ka naya build stamp: zama-studio 2026-12-20T09:38:11Z efd3b4563d9d (20 Dec 4:16 PM par padha). Version wahi 1.1.0 hai aur download button abhi bhi /apk/zama-studio-1.1.0.apk deta hai. APK file badli nahi - 54,133 bytes, sha256 2f3627f0effca998f3fa3ae1b62ba2b8626216fa18ce96e5072649e940ab1fe2, versionCode 3. Site, APK aur link teenon match karte hain; sirf site ka build naya hai."
-   }
+    "note": "24 Dec ko Studio master control panel ban gaya. Deploy ke waqt ek cheez pakdi: Vercel aise commit ko build nahi karta jiske author ka team par seat na ho (seatBlock COMMIT_AUTHOR_REQUIRED, deployment BLOCKED bina error message ke) - isliye aage har deploy commit account ki apni identity se jaata hai."
+   },
+   "badge": "Master control panel live (24 Dec)"
   },
   {
    "slug": "zama-agents",
