@@ -3460,8 +3460,8 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Calculator toota hua hai (24 Dec, 1:55 PM)",
-     "value": "Live page js/app.js ko module ki tarah load karta hai (200, 8,191 B). Woh ./calc.js se ye naam import karta hai: khums, zakatGold, zakatSilver, zakatCrops, zakatCamels, zakatCows, zakatSheep, zakatBusiness, ZAKAT_RECIPIENTS, SRC, NISAB, IRRIGATION. Par /js/calc.js 404 deta hai (79 B text/plain). Isliye module load hi fail hota hai aur page par hisab nahi chalta. Fix ke liye calc.js chahiye jisme yehi exports hon."
+     "label": "Calculator chal raha hai (24 Dec, 7:29 PM)",
+     "value": "Deploy ke baad live page par khud chala kar dekha: kamai 5,00,000 aur kharche 3,00,000 par khums 40,000 (sehm-e-Imam 20,000 + sehm-e-Sadaat 20,000); sona 100 g par zakat 2.5 g (nisab 51.84 g, Ruling 1912); fasal 1000 kg par seerabi 7.5% chunne par 75 kg (nisab 847 kg, Ruling 1880-1893). js/calc.js 200, 8,096 B, wahi sha256 jo tree me tha."
     },
     {
      "label": "Live (24 Dec, 1:45 PM)",
@@ -3510,12 +3510,12 @@
     "note": "Page khulta hai par hisab nahi chalta: calc.js 404. Deploy ki source maine nahi dekhi - repo github.com/mohammadzama111/khums-zakat bina login 404 deta hai."
    },
    "release": {
-    "site": "live (24 Dec, 1:45 PM)",
+    "site": "live (24 Dec, 7:29 PM)",
     "siteUrl": "https://khums-zakat.vercel.app/",
     "apk": null,
     "apkUrl": null,
     "state": "site-only",
-    "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
+    "note": "24 Dec 7:29 PM ko deploy hua (dpl 9mXXFp38). Is site par build stamp nahi hai, isliye live page par chala kar liya gaya hisab hi saboot hai."
    }
   },
   {
@@ -3646,6 +3646,58 @@
     "apkUrl": null,
     "state": "site-only",
     "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
+   }
+  },
+  {
+   "slug": "ustad-e-sheri",
+   "tag": "Urdu",
+   "name": "Ustad-e-Shayari (اردو شاعری کا استاد)",
+   "blurb": "Ek aam Urdu lafz likho aur uske adabi alfaz, matlab, misal, qafia aur islah dekho.",
+   "badge": "Live, 1,489 lafz (24 Dec)",
+   "linksTitle": "Kholo",
+   "state": [
+    {
+     "label": "Aaj ka build (24 Dec, 7:22 PM)",
+     "value": "Commit d24400c production par live: 1,489 lafz, generatedAt 2026-12-24T13:19:24.953Z. Teen naye lafz zakhm (زخم), shab (شب), shahr (شہر), har ek data.source_verified true aur source Platts 1884 (public domain). Served bank/index.json ka sha256 31664e4e wahi hai jo package me tha."
+    },
+    {
+     "label": "Do naam, ek hi build",
+     "value": "ustad-e-sheri.vercel.app aur ustad-e-shayari.vercel.app dono ek hi deployment par hain (dpl_Fa2kFmLCYusna7VECNSKZCHPhfLd)."
+    },
+    {
+     "label": "Kya nahi hai",
+     "value": "Koi build stamp nahi - /version.txt 404 deta hai, isliye bank/index.json ka generatedAt hi sach hai. Koi login nahi, koi app nahi."
+    }
+   ],
+   "links": [
+    {
+     "label": "Site kholo",
+     "href": "https://ustad-e-sheri.vercel.app/"
+    },
+    {
+     "label": "Doosra naam",
+     "href": "https://ustad-e-shayari.vercel.app/"
+    },
+    {
+     "label": "Bank file (sach yahan hai)",
+     "href": "https://ustad-e-sheri.vercel.app/bank/index.json"
+    },
+    {
+     "label": "Vercel dashboard",
+     "href": "https://vercel.com/mohammadzama000-7959s-projects/ustad-e-sheri"
+    }
+   ],
+   "notes": [
+    "Lafz ka bank roz badhta hai; har naya lafz source_verified ke saath aata hai, bina source wala saaf dikhta hai.",
+    "index.html apne scripts ?v=25 se load karta hai - build badalne par bhi wahi query, isliye browser cache par bharosa mat karo, file ka sha256 dekho."
+   ],
+   "release": {
+    "site": "live (24 Dec, 7:22 PM)",
+    "siteUrl": "https://ustad-e-sheri.vercel.app/",
+    "apk": null,
+    "apkUrl": null,
+    "state": "site-only",
+    "note": "24 Dec 7:22 PM ko d24400c deploy hua; 1,489 lafz live, bank file se verify kiya."
    }
   }
  ],
@@ -3802,6 +3854,16 @@
  "today": {
   "date": "23 Dec 2026",
   "sections": [
+   {
+    "title": "24 Dec raat - teen deploy, ek gap",
+    "items": [
+     "Ustad d24400c 7:22 PM par live: 1,489 lafz (pehle 1,486), generatedAt 2026-12-24T13:19:24.953Z, bank ka sha256 31664e4e package se byte-for-byte wahi. Teen naye lafz source_verified true ke saath.",
+     "Khums-zakat 7:29 PM par deploy: calculator zinda, aur live page par chala kar dekha - 40,000 / 2.5 g / 75 kg.",
+     "Street Empire: itch par 0.2.23 live hai, site page abhi bhi 0.2.20 - ye asli gap hai, site update hone tak dono number saath likhe hain.",
+     "Jarvis: live stamp 44ab9c98ebe0 (/version.txt), registry row bhi wahi kehti hai; 323bbcb0ab5e wo commit tha jisme voice fix aaya.",
+     "Registry: 26 rows, sab live/paused states sach ke saath; duplicate work-hub row panel se chhupi hai (registry me delete action nahi hai)."
+    ]
+   },
    {
     "title": "Deploy budget (shared) - 23 Dec 7:19 PM par naapa",
     "items": [
