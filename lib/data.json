@@ -365,9 +365,25 @@
    "tag": "Zama Assistant",
    "name": "Zama Assistant",
    "blurb": "Tumhara apna AI assistant: website, chat agent aur Android app. Free tools par chalta hai.",
-   "badge": "Ruka hua",
+   "badge": "Chal raha hai (24 Dec, 11:57 PM)",
    "linksTitle": "Links to open",
    "state": [
+    {
+     "label": "Pause khatam, site chalu (24 Dec, 11:23 PM)",
+     "value": "Zama ne khud pause hataya: \"abse ruka hua nahi rehna chahiye\". Deploy 24 Dec ko hua, live stamp 2026-12-24T17:57:26Z (repo zama-assistant-app commit d1b7b0c). Yeh row /version.txt se padhi gayi hai."
+    },
+    {
+     "label": "Owner check theek hua (24 Dec)",
+     "value": "Pehle owner check toota hua tha: FNV-1a hash Math.imul ke bina chalta tha, precision chali jaati thi, is liye woh khud sign in hone par bhi 15-per-day public cap par atak jaate the. Ab owner seedha unlimited path par jaata hai."
+    },
+    {
+     "label": "Naya: Agnes AI fallback (24 Dec)",
+     "value": "Chat chain me Agnes AI ek extra free provider ke roop me juda hai - ek provider fail ho to agla chalta hai, jawab rukta nahi. Free image button aur /api/image bhi jagah par hain, par Agnes ki key aane tak dormant hain: button dikhta hai, kaam key ke baad karega."
+    },
+    {
+     "label": "Proof (24 Dec, 360px)",
+     "value": "Deployed site par usi ke roop me sign in karke, 360px par: Owner chip dikhta hai, limit ki line nahi hai, aur Roman Hindi me asli jawab fallback chain se aaya. Header 320 aur 360 px dono par clip nahi hota."
+    },
     {
      "label": "Bundle aa gaya (21 Dec)",
      "value": "zama-assistant-app-2026-12-20.bundle Drive me (332,618 B, sha256 b78f7d2e...), clone se 49 files, 27 commits, fsck clean. Live build 11 Dec ka hai, repo 4 Dec par - yaani repo live se peeche hai, bundle usi peeche state ka hai."
@@ -499,12 +515,12 @@
     "note": "Tumne 8 Dec ko paused kiya. Pehle: live tha, kuch hisse baaki."
    },
    "release": {
-    "site": "build 2026-12-11 (version.txt)",
+    "site": "live (24 Dec, 11:57 PM)",
     "siteUrl": "https://zama-assistant.vercel.app",
     "apk": "1.1",
     "apkUrl": "https://zama-assistant.vercel.app/downloads/zama-assistant.apk",
     "state": "match",
-    "note": "Site ka build stamp site ke apne version.txt se padha: zama-assistant 2026-12-11T05:55:09Z 6739c88fbde8. Site khud jo file deti hai wahi 1.1 hai (APK khol kar padha)."
+    "note": "24 Dec ko pause hataya gaya aur ye build live hui. Site par /version.txt hai, isliye har reconcile par stamp wahin se padha jaata hai."
    }
   },
   {
@@ -3870,6 +3886,7 @@
    {
     "title": "24 Dec raat - teen deploy, ek gap",
     "items": [
+     "Zama Assistant: pause 11:23 PM par khud hataya; 11:57 PM ka build live - owner check fix (FNV-1a precision), header 320/360 par theek, Agnes AI fallback, image button key aane tak dormant. 360px par sign-in karke dekha: Owner chip, koi limit nahi, asli jawab.",
      "Ustad d24400c 7:22 PM par live: 1,489 lafz (pehle 1,486), generatedAt 2026-12-24T13:19:24.953Z, bank ka sha256 31664e4e package se byte-for-byte wahi. Teen naye lafz source_verified true ke saath.",
      "Khums-zakat 7:29 PM par deploy: calculator zinda, aur live page par chala kar dekha - 40,000 / 2.5 g / 75 kg.",
      "Street Empire: itch par 0.2.23 live hai, site page abhi bhi 0.2.20 - ye asli gap hai, site update hone tak dono number saath likhe hain.",
