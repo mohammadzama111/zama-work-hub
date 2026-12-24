@@ -179,6 +179,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "APK watch 24 Dec 4:16 PM",
+     "value": "Teenon link par teen cheezein check ki (206 akela kaafi nahi): armv7 GitHub release 206 + application/vnd.android.package-archive + total 154,693,560; universal Hugging Face 206 + APK + 179,175,507; arm64 206 + APK + 153,259,956. Teenon number version.json ke size se bilkul match. Filename 0.2.20 kehta hai aur page bhi v0.2.20 - match. TRAP abhi bhi wahi: wahi path vercel host par 206 deta hai par text/html."
+    },
+    {
      "label": "0.2.20 live, site aur itch (23 Dec, 7:17 PM)",
      "value": "Served output se padha, repo se nahi: version.json = 0.2.20-armv7 / versionCode 26 / sha256 f1f39a12... / 154,693,560 B / publishedAt 2026-12-23; street-empire.html 5,857 bytes, uska 32-bit button https://github.com/mohammadzama111/zama-apps/releases/download/street-empire-0.2.20/street-empire-0.2.20-armv7.apk par, label 'Download for Android - 32-bit (armv7)'. Itch page (7:27 PM par padha): 'Current build: 0.2.20 (23 December 2026)', teenon 0.2.20 link, aur wahi line ki frame purana build chalata hai. Deploy dpl_Cn29YxpqSZZ4fe4qdjcAbxcv4zSD, commit 38124a6, production, READY."
     },
@@ -694,8 +698,8 @@
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts (24 Dec 2026, 1:20 PM)",
-     "value": "EdgeOne: site424 (2026-12-24T07:38:16Z 723f6d850983) - canonical, shelf 2,165 (books.html par 'All Shia books (2,165)'), sitemap 2,189 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 24 Dec 2026 1:20 PM par cache-buster ke saath padha."
+     "label": "Hosts (24 Dec 2026, 4:16 PM)",
+     "value": "EdgeOne: site424 (2026-12-24T07:38:16Z 723f6d850983) - canonical, shelf 2,165 (books.html par 'All Shia books (2,165)'), sitemap 2,189 (loc ginti). Vercel: wahi stamp aur wahi hash - dono hosts ek hi build par hain; Vercel par noindex, canonical EdgeOne hi hai. Sab 24 Dec 2026 4:16 PM par cache-buster ke saath padha."
     },
     {
      "label": "Hosts (22 Dec, 7:25 PM)",
@@ -1297,7 +1301,7 @@
    },
    "st": {
     "k": "live",
-    "label": "Chal raha hai (24 Dec, 1:20 PM)",
+    "label": "Chal raha hai (24 Dec, 4:16 PM)",
     "start": "28 Nov 2026",
     "end": "",
     "eta": "Kitabein upload hone par poora",
@@ -3830,7 +3834,7 @@
    {
     "title": "Library",
     "items": [
-     "Dono hosts site424 par: 2026-12-24T07:38:16Z 723f6d850983 (24 Dec 2026 1:20 PM par cache-buster ke saath padha).",
+     "Dono hosts site424 par: 2026-12-24T07:38:16Z 723f6d850983 (24 Dec 2026 4:16 PM par cache-buster ke saath padha).",
      "Shelf 2,165 (books.html par 'All Shia books (2,165)'), sitemap 2,189."
     ]
    }
