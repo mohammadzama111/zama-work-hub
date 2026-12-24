@@ -3452,9 +3452,13 @@
    "tag": "Khums aur Zakat",
    "name": "Khums aur Zakat (hisaab, source ke saath)",
    "blurb": "Khums aur zakat ka hisaab, har rule ke saath masla number aur source. Free, bina account, kuch save nahi hota.",
-   "badge": "Chal raha hai, site live (24 Dec)",
+   "badge": "Site live, par calculator toota hua (24 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Calculator toota hua hai (24 Dec, 1:55 PM)",
+     "value": "Live page js/app.js ko module ki tarah load karta hai (200, 8,191 B). Woh ./calc.js se ye naam import karta hai: khums, zakatGold, zakatSilver, zakatCrops, zakatCamels, zakatCows, zakatSheep, zakatBusiness, ZAKAT_RECIPIENTS, SRC, NISAB, IRRIGATION. Par /js/calc.js 404 deta hai (79 B text/plain). Isliye module load hi fail hota hai aur page par hisab nahi chalta. Fix ke liye calc.js chahiye jisme yehi exports hon."
+    },
     {
      "label": "Live (24 Dec, 1:45 PM)",
      "value": "https://khums-zakat.vercel.app 200, 10,567 B. Page ke apne shabdon me: saal ki bachat par 20% khums, sehm-e-Imam aur sehm-e-Sadaat, aur zakat ka nisab - har rule ke saath masla number aur source. Free, bina account, kuch save nahi hota."
@@ -3494,12 +3498,12 @@
    },
    "st": {
     "k": "live",
-    "label": "Khums aur Zakat live (24 Dec)",
+    "label": "Site live, calculator toota (24 Dec)",
     "start": "",
     "end": "",
     "eta": "",
     "pct": 100,
-    "note": "Site live hai; app ban raha hai."
+    "note": "Page khulta hai par hisab nahi chalta: calc.js 404. Deploy ki source maine nahi dekhi - repo github.com/mohammadzama111/khums-zakat bina login 404 deta hai."
    },
    "release": {
     "site": "live (24 Dec, 1:45 PM)",
