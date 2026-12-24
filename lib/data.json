@@ -1652,6 +1652,10 @@
    "linksTitle": "Profiles",
    "state": [
     {
+     "label": "Kamai ka page nahi hai (24 Dec)",
+     "value": "Record sahi hai - site koi site nahi, APK koi app nahi. Saath me ye saaf likhna zaroori hai: kamai/earning ka page abhi bana hi nahi hai; is waqt sirf Instagram hai. Jab page banega tab yahan site darj hogi, warna koi samjhega ki site hai aur dikh nahi rahi."
+    },
+    {
      "label": "Bundle aa gaya (21 Dec)",
      "value": "zama-designs-2026-12-20.bundle Drive me (3,122,319 B, sha256 d74c899c...), clone se 18 files, 1 commit, fsck clean."
     },
@@ -2429,9 +2433,13 @@
    "tag": "Jarvis",
    "name": "Jarvis voice assistant",
    "blurb": "Awaaz se phone chalane wala Android app. 8 Dec se live hai.",
-   "badge": "Chal raha hai",
+   "badge": "Chal raha hai, web 4.8.0 aur APK 4.7.5 (24 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "4.8.0 web, 4.7.5 APK (24 Dec, 1:45 PM)",
+     "value": "Purana record 3.4/v230 keh raha tha. Aaj served page: app-version 4.8.0, APK Jarvis-4.7.5-signed.apk (4.0 MB, code 12 per Jarvis agent), dono live. /version.txt 404 - build stamp nahi hai, isliye reconciliation is row ko 'unknown' ginata hai."
+    },
     {
      "label": "Repo live se peeche (21 Dec)",
      "value": "Live site 230 par, APK 3.4 (versionCode 2, 89,807,721 bytes, sha256 3be61c3e...). Repo jarvis ka last push 11 Dec hai - yaani 10 din ka kaam sirf live deployment me hai, repo me nahi."
@@ -2502,12 +2510,12 @@
     "note": "Tumne 8 Dec ko live mark kiya. Pehle ka note: 4 Dec ko paused."
    },
    "release": {
-    "site": "v230 (version.json)",
+    "site": "web app 4.8.0 (24 Dec 1:45 PM)",
     "siteUrl": "https://jarvis-sigma-lac.vercel.app",
-    "apk": "3.4",
-    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/jarvis-3.4-universal.apk",
+    "apk": "4.7.5 (code 12), 4.0 MB",
+    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/jarvis-builds/Jarvis-4.7.5-signed.apk",
     "state": "match",
-    "note": "version.json kehta hai site 230 aur APK 3.4, aur apkMatchesSite ab true hai - APK wahi web build le jata hai jo site deti hai. APK khol kar padha: package app.jarvis.pro, versionName 3.4, versionCode 2, 89,807,721 bytes, sha256 3be61c3e...3113. Dhyan do: package 3.2 wale app.jarvis.assistant se alag hai, isliye 3.4 naya app ban kar install hoga, purane ke upar update nahi."
+    "note": "24 Dec 1:45 PM par served page se: meta app-version 4.8.0 web app ka number hai; download block kehta hai 'Jarvis app 4.7.5 - 4.0 MB - installs alongside the old one' aur APK Hugging Face par hai. versionCode 12 Jarvis agent ka report hai (Main ke through), page par nahi likha. /version.txt abhi bhi 404 deta hai, isliye site par koi build stamp nahi - jo page dikhata hai wahi sach hai."
    }
   },
   {
@@ -3438,6 +3446,199 @@
     "state": "mismatch",
     "note": "Paanch apps ka dawa hai, lekin download sirf ek ka kaam karta hai: Royal Cafe 1.0.0 (release asset, APK khol kar padha: com.zama.royalcafe 1.0.0). Baaki chaar - Studio 1.0.1, Work Hub 1.0.0, Bio 1.0.0, Assistant 1.0.0 - ka koi file public repo me nahi hai, aur card ke purane paanch raw links 404 dete hain. Site number page se padha hai (is site par version.json nahi hai), isliye wo peeche ho sakta hai."
    }
+  },
+  {
+   "slug": "khums-zakat",
+   "tag": "Khums aur Zakat",
+   "name": "Khums aur Zakat (hisaab, source ke saath)",
+   "blurb": "Khums aur zakat ka hisaab, har rule ke saath masla number aur source. Free, bina account, kuch save nahi hota.",
+   "badge": "Chal raha hai, site live (24 Dec)",
+   "linksTitle": "Links",
+   "state": [
+    {
+     "label": "Live (24 Dec, 1:45 PM)",
+     "value": "https://khums-zakat.vercel.app 200, 10,567 B. Page ke apne shabdon me: saal ki bachat par 20% khums, sehm-e-Imam aur sehm-e-Sadaat, aur zakat ka nisab - har rule ke saath masla number aur source. Free, bina account, kuch save nahi hota."
+    },
+    {
+     "label": "Kya nahi hai",
+     "value": "Koi app nahi, koi login nahi. Is site par build stamp bhi nahi hai, isliye page ka content hi saboot hai."
+    }
+   ],
+   "links": [
+    {
+     "label": "Site",
+     "href": "https://khums-zakat.vercel.app/"
+    }
+   ],
+   "notes": [
+    "APK agent is app ka APK bana raha hai (Main, 24 Dec 1:44 PM). APK aa jaye to release block update hoga."
+   ],
+   "asks": [
+    {
+     "label": "Khums aur Zakat status",
+     "text": "Tell me the current status of Khums aur Zakat."
+    },
+    {
+     "label": "Change something",
+     "text": "Change this in Khums aur Zakat: "
+    }
+   ],
+   "code": {
+    "intro": "Code ka repo is card par darj nahi hai - 24 Dec tak.",
+    "details": [
+     {
+      "label": "Hosting",
+      "value": "Vercel project khums-zakat"
+     }
+    ]
+   },
+   "st": {
+    "k": "live",
+    "label": "Khums aur Zakat live (24 Dec)",
+    "start": "",
+    "end": "",
+    "eta": "",
+    "pct": 100,
+    "note": "Site live hai; app ban raha hai."
+   },
+   "release": {
+    "site": "live (24 Dec, 1:45 PM)",
+    "siteUrl": "https://khums-zakat.vercel.app/",
+    "apk": null,
+    "apkUrl": null,
+    "state": "site-only",
+    "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
+   }
+  },
+  {
+   "slug": "rishta-biodata",
+   "tag": "Rishta Biodata",
+   "name": "Rishta Biodata Maker",
+   "blurb": "Form bharo aur print-ready A4 PDF mile - Urdu, Hindi ya English. Kuch server par save nahi hota, sign-up nahi.",
+   "badge": "Chal raha hai, site live (24 Dec)",
+   "linksTitle": "Links",
+   "state": [
+    {
+     "label": "Live (24 Dec, 1:45 PM)",
+     "value": "https://rishta-biodata.vercel.app 200, 10,576 B. Page ke apne shabdon me: free rishta biodata maker, form bharke print-ready A4 PDF, Urdu/Hindi/English me; kuch bhi server par save nahi hota, koi sign-up nahi."
+    },
+    {
+     "label": "Kya nahi hai",
+     "value": "Koi app nahi, koi login nahi. Build stamp bhi nahi hai, isliye page hi saboot hai."
+    }
+   ],
+   "links": [
+    {
+     "label": "Site",
+     "href": "https://rishta-biodata.vercel.app/"
+    }
+   ],
+   "notes": [
+    "APK agent is app ka APK bana raha hai (Main, 24 Dec 1:44 PM)."
+   ],
+   "asks": [
+    {
+     "label": "Rishta Biodata status",
+     "text": "Tell me the current status of Rishta Biodata."
+    },
+    {
+     "label": "Change something",
+     "text": "Change this in Rishta Biodata: "
+    }
+   ],
+   "code": {
+    "intro": "Code ka repo is card par darj nahi hai - 24 Dec tak.",
+    "details": [
+     {
+      "label": "Hosting",
+      "value": "Vercel project rishta-biodata"
+     }
+    ]
+   },
+   "st": {
+    "k": "live",
+    "label": "Rishta Biodata live (24 Dec)",
+    "start": "",
+    "end": "",
+    "eta": "",
+    "pct": 100,
+    "note": "Site live hai; app ban raha hai."
+   },
+   "release": {
+    "site": "live (24 Dec, 1:45 PM)",
+    "siteUrl": "https://rishta-biodata.vercel.app/",
+    "apk": null,
+    "apkUrl": null,
+    "state": "site-only",
+    "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
+   }
+  },
+  {
+   "slug": "card-maker",
+   "tag": "KOSTAP",
+   "name": "KOSTAP (card-maker)",
+   "blurb": "NFC digital business card: card manage karo, sign in karke. Page khud kehta hai 'Manage Your NFC Card'.",
+   "badge": "Chal raha hai, site live (24 Dec)",
+   "linksTitle": "Links",
+   "state": [
+    {
+     "label": "Live (24 Dec, 1:45 PM)",
+     "value": "https://card-maker.vercel.app 200, 13,209 B. Title KOSTAP, description 'Designed by Kos Live Studio', page par 'Welcome to KOSTAP' aur 'Empowering Connections: Unlock Limitless Possibilities - Manage Your NFC Card. Sign In'. /login route maujood hai."
+    },
+    {
+     "label": "Kya nahi hai",
+     "value": "Card banane ka poora flow main khud test nahi kiya - sirf page aur /login dekhe. Build stamp nahi hai."
+    }
+   ],
+   "links": [
+    {
+     "label": "Site",
+     "href": "https://card-maker.vercel.app/"
+    },
+    {
+     "label": "Sign in page",
+     "href": "https://card-maker.vercel.app/login"
+    }
+   ],
+   "notes": [
+    "Next.js app hai. APK agent iska app bana raha hai (Main, 24 Dec 1:44 PM)."
+   ],
+   "asks": [
+    {
+     "label": "KOSTAP status",
+     "text": "Tell me the current status of KOSTAP."
+    },
+    {
+     "label": "Change something",
+     "text": "Change this in KOSTAP: "
+    }
+   ],
+   "code": {
+    "intro": "Code ka repo is card par darj nahi hai - 24 Dec tak.",
+    "details": [
+     {
+      "label": "Hosting",
+      "value": "Vercel project card-maker"
+     }
+    ]
+   },
+   "st": {
+    "k": "live",
+    "label": "KOSTAP live (24 Dec)",
+    "start": "",
+    "end": "",
+    "eta": "",
+    "pct": 100,
+    "note": "Site live hai; app ban raha hai."
+   },
+   "release": {
+    "site": "live (24 Dec, 1:45 PM)",
+    "siteUrl": "https://card-maker.vercel.app/",
+    "apk": null,
+    "apkUrl": null,
+    "state": "site-only",
+    "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
+   }
   }
  ],
  "WA_NUMBER": "16508702892",
@@ -3533,6 +3734,27 @@
    "host": "Deleted",
    "source": "Code backup existed",
    "backup": "Not live"
+  },
+  {
+   "name": "Khums aur Zakat",
+   "live": "https://khums-zakat.vercel.app/",
+   "host": "Vercel",
+   "source": "Code ka repo darj nahi (24 Dec)",
+   "backup": "Backup darj nahi (24 Dec)"
+  },
+  {
+   "name": "Rishta Biodata",
+   "live": "https://rishta-biodata.vercel.app/",
+   "host": "Vercel",
+   "source": "Code ka repo darj nahi (24 Dec)",
+   "backup": "Backup darj nahi (24 Dec)"
+  },
+  {
+   "name": "KOSTAP",
+   "live": "https://card-maker.vercel.app/",
+   "host": "Vercel (Next.js)",
+   "source": "Code ka repo darj nahi (24 Dec)",
+   "backup": "Backup darj nahi (24 Dec)"
   }
  ],
  "updated": "24 Dec 2026",
