@@ -181,6 +181,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "APK watch, 25 Dec 16:18",
+     "value": "Page par ek hi .apk link hai: street-empire-0.2.23-armv7.apk (Hugging Face). Follow karke: 302 -> CDN, phir 206, content-type application/vnd.android.package-archive, content-range total 154,727,409 B - jo version.json ke size se bilkul match hai (sha256 8d3e7b63..., versionCode 31, publishedAt 2026-12-24). Filename ka version 0.2.23-armv7 aur version.json ka versionName wahi. Note: is release me sirf armv7 channel hai; universal aur arm64 channels version.json me nahi hain, is liye page bhi sirf ek link deta hai."
+    },
+    {
      "label": "0.2.23 sab jagah (25 Dec)",
      "value": "Site page street-empire-0.2.23-armv7.apk deta hai, aur itch page khud kehta hai \"Current build: 0.2.23-armv7 (24 December 2026)\" - dono 25 Dec ko padhe gaye. Browser build itch ke HTML5 channel par bheja gaya hai aur process ho raha hai (Main ne 25 Dec ko bataya). Purana street-empire-game page ab har path par yahan 308 redirect karta hai, is liye ek hi page jeeta hai. 23 Dec wali 0.2.20 line ab purani hai."
     },
@@ -736,8 +740,12 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Hosts, 25 Dec 16:18",
+     "value": "Dono host ek hi build par: site434 2026-12-25T07:20:02Z cd3356e15f1c - EdgeOne aur Vercel mirror dono. Shelf 2,259 kitabein dono par (books.html se), sitemap me 2,283 loc dono par. Subah mirror site424 par tha, ab site434 hai, is liye mirror ab EdgeOne se peeche nahi hai."
+    },
+    {
      "label": "Version stamp par bharosa nahi (25 Dec)",
-     "value": "live/version.txt haath se likha jaata hai aur 24 Dec 07:38 par hi ruka hai. 25 Dec ka RLS patch jab Vercel mirror par gaya (8:30 AM), stamp nahi badla - us build ka proof served page ke bytes the, stamp nahi. Stamp ko freshness ka proof na samjho."
+     "value": "live/version.txt haath se likha jaata hai aur 24 Dec 07:38 par hi ruka hai. 25 Dec ka RLS patch jab Vercel mirror par gaya (8:30 AM), stamp nahi badla - us build ka proof served page ke bytes the, stamp nahi. Stamp ko freshness ka proof na samjho. (16:18 par dono host site434 2026-12-25T07:20:02Z par aa gaye - stamp chalta hai, par wo phir bhi haath se likha jaata hai, build se nahi banta.)"
     },
     {
      "label": "Mirror patch live (25 Dec, 8:30 AM)",
