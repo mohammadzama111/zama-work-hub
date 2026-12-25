@@ -123,11 +123,13 @@ module.exports = async (req, res) => {
 
   // The claim record is a registry event, so the claim trail lives where the rest of the audit trail
   // lives and survives a redeploy. It carries the code hash, never the code.
+  // The summary is capped at 280 characters, and a 16-project allow list overruns that: it once cut
+  // the record before exp= and tok=, so the claim route could not match it and answered unknown_code.
+  // The allow list therefore travels in its own field, and the summary stays short enough to survive.
   const record = 'claim-open id=' + minted.id +
     ' hash=' + tokens.codeHash(code) +
     ' agent=' + agent +
     ' ro=' + (recordOnly ? '1' : '0') +
-    ' allow=' + allow.join(',') +
     ' exp=' + claimExp +
     ' tok=' + minted.exp;
   let logged = true;
@@ -136,6 +138,7 @@ module.exports = async (req, res) => {
       project_id: 'zama-registry',
       kind: 'record',
       summary: record.slice(0, 280),
+      evidence_url: 'allow=' + allow.join(','),
       source: 'hub-token-admin',
       ts: new Date().toISOString().replace(/\.\d+Z$/, 'Z')
     });

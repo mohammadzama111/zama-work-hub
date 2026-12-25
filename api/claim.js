@@ -55,7 +55,7 @@ async function registry(action, token, payload) {
   return j;
 }
 
-const OPEN_RE = /^claim-open id=([0-9a-f]{8}) hash=([0-9a-f]{16}) agent=(\S+) allow=(\S*) exp=(\d+) tok=(\d+)/;
+const OPEN_RE = /^claim-open id=([0-9a-f]{8}) hash=([0-9a-f]{16}) agent=(\S+) (?:ro=(\d) )?(?:allow=(\S*) )?exp=(\d+) tok=(\d+)/;
 const USED_RE = /^claim-used id=([0-9a-f]{8})/;
 
 module.exports = async (req, res) => {
@@ -94,7 +94,15 @@ module.exports = async (req, res) => {
     const u = summary.match(USED_RE);
     if (u) { used.add(u[1]); continue; }
     const m = summary.match(OPEN_RE);
-    if (m && m[2] === hash) open = { id: m[1], agent: m[3], allow: m[4] ? m[4].split(',') : [], claimExp: Number(m[5]), exp: Number(m[6]) };
+    if (m && m[2] === hash) {
+      // Older records carried allow= inside the summary; new ones carry it in evidence_url so a long
+      // list cannot truncate the record.
+      const fromSummary = m[5] ? m[5].split(',') : [];
+      const fromField = String((ev && ev.evidence_url) || '').startsWith('allow=')
+        ? String(ev.evidence_url).slice(6).split(',').filter(Boolean)
+        : [];
+      open = { id: m[1], agent: m[3], allow: fromField.length ? fromField : fromSummary, claimExp: Number(m[6]), exp: Number(m[7]) };
+    }
   }
 
   if (!open) { bad(res, 404, 'unknown_code'); return; }
