@@ -34,5 +34,19 @@
   "api/app.js": {
    "includeFiles": "lib/{data.json,hash.txt},public/version.txt"
   }
- }
+ },
+ "rewrites": [
+  {
+   "source": "/privacy",
+   "destination": "/privacy.html"
+  },
+  {
+   "source": "/terms",
+   "destination": "/terms.html"
+  },
+  {
+   "source": "/contact",
+   "destination": "/contact.html"
+  }
+ ]
 }
