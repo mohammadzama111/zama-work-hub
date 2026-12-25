@@ -33,6 +33,12 @@
   },
   "api/app.js": {
    "includeFiles": "lib/{data.json,hash.txt},public/version.txt"
+  },
+  "api/event.js": {
+   "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
+  },
+  "api/token.js": {
+   "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
   }
  },
  "rewrites": [

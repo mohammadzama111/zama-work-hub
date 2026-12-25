@@ -17,3 +17,23 @@ Note: the owner email is replaced by a placeholder in lib/data.json of this repo
 
 Note: the owner email is replaced by a placeholder in lib/data.json of this repo.
 
+
+## Writing an event without the ship key: POST /api/event
+
+The ship key can write a row. Most agents only need to record that something shipped, so they get a
+token instead, and a token can only append an event.
+
+1. The hub owner mints a token for one agent (admin only, signed with the ship key):
+   `POST /api/token` with header `x-ship-sig` (HMAC-SHA256 of the raw body with lib/hash.txt) and
+   body `{"agent_id":"street-empire-agent","allow":["street-empire"],"days":30}`.
+   The response carries `token` once, plus `id` and `expires_at`.
+2. The agent writes an event:
+   `POST /api/event` with header `authorization: Bearer <token>` and body
+   `{"project_id":"street-empire","kind":"build","summary":"...","evidence_url":"https://..."}`.
+   `kind` is one of build, video, tool, record, fix. `summary` is at most 280 characters.
+3. The route fills the agent id (from the token) and the timestamp (server clock) itself; a caller
+   that sends its own is ignored, not trusted. A token can only write for the `project_id`s in its
+   own allow list, and cannot touch a row.
+4. Revoking: `POST /api/token` with `{"action":"revoke","id":"<token id>"}` returns the exact entry
+   to add to `lib/revoked-tokens.json` (or the id to add to `EVENT_REVOKED_IDS`); the route reads
+   that list on every request, so the revocation is live once the change is deployed.
