@@ -37,9 +37,12 @@ export default async function middleware(req){
   if(t){
     if(await valid(t)){
       url.searchParams.delete('t');
-      const res=Response.redirect(url.toString(),302);
-      res.headers.append('Set-Cookie',COOKIE+'='+encodeURIComponent(t)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+MAXAGE);
-      return res;
+      // Response.redirect() ke headers immutable hote hain - Set-Cookie append karne par 500 aata tha.
+      return new Response(null,{status:302,headers:{
+        'location':url.toString(),
+        'set-cookie':COOKIE+'='+encodeURIComponent(t)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+MAXAGE,
+        'cache-control':'no-store'
+      }});
     }
   }
   if(await valid(cookie(req,COOKIE)))return;
