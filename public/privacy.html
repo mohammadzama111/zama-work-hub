@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#faf6ee">
+<title>Privacy - Zama Work Hub</title>
+<meta name="description" content="Zama Work Hub privacy: what the private dashboard collects (one password), what it stores, and how to ask for removal.">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}.wrap{max-width:760px;margin:0 auto;padding:22px 18px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--tx)}.logo i{color:var(--gold);font-style:normal}
+.nav{display:flex;gap:14px;font-size:14px}.nav a{text-decoration:none;color:var(--mu)}.nav a:hover{color:var(--tx)}
+h1{font-size:27px;line-height:1.25;margin:0 0 6px}h2{font-size:18px;margin:26px 0 6px}
+p,li{color:var(--tx)}.mu{color:var(--mu);font-size:14px}
+ul{padding-left:20px}li{margin:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:14px 0}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mu);display:flex;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--mu);text-decoration:none}.foot a:hover{color:var(--tx)}
+</style></head><body><div class="wrap">
+<div class="top"><a class="logo" href="/">Zama <i>Work Hub</i></a>
+<div class="nav"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></div></div>
+
+<h1>Privacy</h1>
+<p class="mu">Aakhri baar badla: 25 December 2026</p>
+
+<div class="card">
+<h2>Ye site kya hai</h2>
+<p>Zama Work Hub ek private dashboard hai - ek hi insaan ke projects, unka status, unke backups. Yahan koi sign-up nahi hai, koi public account nahi hai, aur koi aisa page nahi hai jahan visitor kuch likhe.</p>
+</div>
+
+<h2>Kya data liya jaata hai</h2>
+<ul>
+<li><b>Sirf password.</b> Login par jo password daala jaata hai, wo server par uske hash se check hota hai. Password khud kahin save nahi hota - na server par, na kisi file me.</li>
+<li><b>Session.</b> Login ke baad wahi password us tab ke sessionStorage me rehta hai, taaki page reload par dobara na maange. Tab band karne par ya Logout dabane par wo mit jaata hai.</li>
+<li><b>Cookies.</b> Koi cookie set nahi hoti. Koi analytics, koi ad, koi third-party tracker nahi.</li>
+<li><b>Galat password ke attempts.</b> Har IP ke liye ek chhota counter server ki memory me rehta hai (8 try per minute), sirf brute force rokne ke liye. Server restart par wo chala jaata hai; kahin likha nahi jaata.</li>
+</ul>
+
+<h2>Kahan rehta hai</h2>
+<ul>
+<li>Site Vercel par hosted hai. Vercel har request ka standard log (IP, browser, waqt) apni privacy policy ke hisaab se rakhta hai - wo hamare paas nahi hota.</li>
+<li>Site ka content (projects ke cards, notes, backups ki list) deployment ke saath aata hai; usme kisi visitor ka data nahi hota.</li>
+</ul>
+
+<h2>Delete kaise karwaye</h2>
+<p>Visitor ka koi data store nahi hota, is liye delete karne ke liye kuch nahi hai. Agar kisi project ki koi line ya koi note hatwana ho, to <a href="/contact.html">contact page</a> se bataiye - kaunsa project aur kaunsi line.</p>
+
+<h2>Bachche</h2>
+<p>Ye site 13 saal se kam umar walon ke liye nahi hai aur unse koi data nahi leti.</p>
+
+<h2>Badlav</h2>
+<p>Is page me badlav ho to upar ki tareekh badal jaati hai. Jo cheez badle, wo yahin likhi jayegi - chhupayi nahi jayegi.</p>
+
+<h2>Contact</h2>
+<p>Koi bhi sawaal ho to <a href="/contact.html">contact page</a> dekhiye.</p>
+<div class="foot"><a href="/">Hub</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a><span>Zama Work Hub</span></div>
+</div></body></html>
