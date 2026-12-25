@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const HASH = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const HASH = require('../lib/key').shipKey();
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');

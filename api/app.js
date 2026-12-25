@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const data = require('../lib/data.json');
-const HASH = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const HASH = require('../lib/key').shipKey();
 
 // Build stamp, if the file is present in the function bundle. Optional: the ETag below is what a
 // client actually uses to decide whether its cache is current.

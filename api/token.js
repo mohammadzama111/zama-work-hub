@@ -16,7 +16,7 @@ const path = require('path');
 const tokens = require('../lib/agent-token');
 
 const REGISTRY = 'https://script.google.com/macros/s/AKfycbw6qxVhh1eaN4LApj27nGMR0X3cuTfsvM_nU0G8itSSqz4T_t20_30nWxT04kB7qZ2hlA/exec';
-const KEY = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const KEY = require('../lib/key').shipKey();
 const MAX_DAYS = 90;
 const DEFAULT_DAYS = 30;
 const CLAIM_MINUTES = 15;

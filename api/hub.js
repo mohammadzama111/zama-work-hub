@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const data = require('../lib/data.json');
-const HASH = require('fs').readFileSync(require('path').join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const HASH = require('../lib/key').shipKey();
 
 // Per-IP attempt limit on the password check: 8 tries a minute, then 429 until the window ends.
 const buckets = new Map();

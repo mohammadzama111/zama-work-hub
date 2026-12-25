@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const HASH = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const HASH = require('../lib/key').shipKey();
 const MASTER = JSON.parse(fs.readFileSync(path.join(__dirname, '../lib/master.json'), 'utf8'));
 
 // Same per-IP attempt limit as /api/hub: 8 tries a minute, then 429 until the window ends.

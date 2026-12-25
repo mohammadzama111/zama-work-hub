@@ -20,31 +20,25 @@
  ],
  "functions": {
   "api/hub.js": {
-   "includeFiles": "lib/{data.json,hash.txt}"
+   "includeFiles": "lib/data.json"
   },
   "api/backup.js": {
-   "includeFiles": "lib/{hash.txt,backups/**}"
-  },
-  "api/yaad.js": {
-   "includeFiles": "lib/hash.txt"
-  },
-  "api/ship.js": {
-   "includeFiles": "lib/hash.txt"
+   "includeFiles": "lib/backups/**"
   },
   "api/app.js": {
-   "includeFiles": "lib/{data.json,hash.txt},public/version.txt"
+   "includeFiles": "lib/data.json,public/version.txt"
   },
   "api/event.js": {
-   "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
+   "includeFiles": "lib/revoked-tokens.json"
   },
   "api/token.js": {
-   "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
+   "includeFiles": "lib/revoked-tokens.json"
   },
   "api/claim.js": {
-   "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
+   "includeFiles": "lib/revoked-tokens.json"
   },
   "api/master.js": {
-   "includeFiles": "lib/{hash.txt,master.json}"
+   "includeFiles": "lib/master.json"
   }
  },
  "rewrites": [

@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const REGISTRY = 'https://script.google.com/macros/s/AKfycbw6qxVhh1eaN4LApj27nGMR0X3cuTfsvM_nU0G8itSSqz4T_t20_30nWxT04kB7qZ2hlA/exec';
-const KEY = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
+const KEY = require('../lib/key').shipKey();
 const TOOL_STATES = ['live', 'building', 'paused', 'broken', 'closed'];
 const EVENT_KINDS = ['build', 'video', 'tool', 'record', 'fix'];
 
