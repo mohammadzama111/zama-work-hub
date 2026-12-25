@@ -1,1 +1,1 @@
-gate: shared secret from code, deploy 03:17 IST
+gate secret fix retry 03:43 IST
