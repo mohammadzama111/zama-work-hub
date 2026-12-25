@@ -6,11 +6,12 @@
    "Sirf numeric noreply form chalta hai: 143675301+mohammadzama111@users.noreply.github.com. Ye 23 Dec ko block hue: agent@instinct, agent@instinct.com, backup@zama.local, ci@users.noreply.github.com, aur khud ka gmail address bhi.",
    "Fix, har repo me push se pehle do line: git config user.name \"mohammadzama111\" aur git config user.email \"143675301+mohammadzama111@users.noreply.github.com\".",
    "23 Dec ke 72 ghante me 7 blocked deployments mile: zamacity 1772ef0, 3087ef4, 28cbf54, e27ba64 (author agent@instinct), zamacity aafb06f (backup@zama.local), ustad-e-sheri cbdc10e (agent@instinct.com), zama-share 74b50fb (ci@users.noreply.github.com). 19 Dec ko zamacity d4900d3 gmail address se block hua.",
-   "version.txt sirf teen hosts par asli stamp hai: zama-studio, zama-shia-book-library, zama-work-hub. zamacity ka version.txt 6 Dec ka static file hai, deploy ke saath nahi badalta, usse check mat karo. Baaki hosts par version.txt hai hi nahi (404), wahan deployment page ka commit field hi sach hai.",
+   "Version stamp: sirf wahi stamp bharosa karne layak hai jo deployment khud banata hai. Jarvis ka /version.txt ek rewrite hai api/health par, jo har request par VERCEL_GIT_COMMIT_SHA se banta hai - naya project isi tarah stamp banaye, commit ki hui file kabhi na. Zama Work Hub aur Zama Studio build ke waqt stamp banate hain (scripts/make-version.js). Zama Assistant, zamacity aur library ka version.txt haath se likha jaata hai, is liye wo freshness ka proof nahi; street-empire-site me stamp hai hi nahi. Sab 25 Dec ko host se check kiya gaya.",
    "Butler ka channel head ye prove nahi karta ki build ke andar kya hai, jaise green push ye prove nahi karta ki deploy hua. 23 Dec ko butler ne chaaron itch channels 0.2.17 bataye, par browser build ke andar ka stamp v0.2.16 (build 2026-12-20) tha. Jo build chalta hai uska apna stamp hi sach hai - channel head nahi.",
    "Hub login par: vault fill ke BAAD button ka ref lo, ya field me Enter dabao. Fill page ko dobara render karta hai, isliye fill se pehle liya gaya ref khaali jagah click karta hai - koi request nahi jaati aur koi error bhi nahi dikhta. 23 Dec ko yahi hua: 9 character password field me sahi pahunche, click bekaar gaya, aur page chup raha.",
    "Push kahan se: /workspace/hubpush 10:55 ke queue ka push source hai; /workspace/hubverify sirf verify karne ki jagah hai, wahan se push mat karo. Dono me tree ek hi rehna chahiye - push se pehle lib/data.json aur public/version.txt ka sha256 match karo, aur hubpush ko kabhi force-push mat karo (23 Dec ko wo 12 commit peeche tha aur ek unpushed commit apne paas rakhta tha).",
-   "Health sirf status code se nahi: Street Empire ke APK path par vercel host 206 deta hai par text/html aur total 1,165 bytes; asli file Hugging Face par 206 + application/vnd.android.package-archive + poore bytes deti hai (0.2.17 armv7 = 159,002,696). Har APK check me status, content-type aur total size teenon dekho."
+   "Health sirf status code se nahi: Street Empire ke APK path par vercel host 206 deta hai par text/html aur total 1,165 bytes; asli file Hugging Face par 206 + application/vnd.android.package-archive + poore bytes deti hai (0.2.17 armv7 = 159,002,696). Har APK check me status, content-type aur total size teenon dekho.",
+   "Ek project, ek canonical URL. Jab ek hi project do jagah live ho to ek page chupchap purana reh jaata hai aur kisi ko pata nahi chalta: 25 Dec ko Street Empire do host par tha - zamacity.vercel.app/street-empire.html (canonical, repo zamacity, branch main, build 0.2.23) aur street-empire-game.vercel.app (repo street-empire-site, branch master, 0.2.17 par ruka). Har row me ek canonical URL aur wo branch likho jisse wo build hota hai, project record se li hui; doosri copy ya redirect ho ya row par stale mark ho. street-empire-game ne 25 Dec ko har path par 308 karke canonical page par bhej diya."
   ]
  },
  "projects": [
@@ -178,6 +179,10 @@
    "badge": "Chal raha hai, 0.2.20 site aur itch par (23 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Do page, ek canonical (25 Dec)",
+     "value": "Street Empire do jagah live tha. Canonical: zamacity.vercel.app/street-empire.html (repo zamacity, branch main, build 0.2.23) - itch bhi yahi kholta hai. Doosra: street-empire-game.vercel.app (repo street-empire-site, branch master) jo 0.2.17 par ruka tha; 25 Dec ko usne har path canonical page par 308 redirect kar diya, is liye ab koi purane page par nahi land karta. Registry me dono row hain: ek canonical, ek redirected."
+    },
     {
      "label": "Host ka stamp haath se likha (25 Dec)",
      "value": "zamacity host ka version.txt haath se likha jaata hai aur 6 Dec par ruka hai, is liye game page ki freshness wo stamp nahi batata. Game ka apna version (0.2.23, code 31) alag cheez hai."
