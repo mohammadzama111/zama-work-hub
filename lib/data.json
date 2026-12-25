@@ -740,6 +740,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Retention ka pehla asli run (25 Dec)",
+     "value": "Roz 03:17 UTC (08:47 IST) ka GitHub Actions workflow abhi chalta hi nahi: Actions billing se blocked hai, is liye schedule ka koi run nahi hua. Jo pehla run hua wo nightly backup agent ne chalaya - public.retention_runs me id 1, ran_at 2026-12-25T07:50:11Z, deleted 0, source \"nightly backup run (agent), Actions blocked\". 12 mahine se purana koi row nahi tha, is liye 0 delete hua. Privacy page par yahi likha gaya hai aur purani line \"Neither schedule has produced an automatic run yet\" hata di gayi hai. (Library agent ki report, 25 Dec, Main ke through - DB row yahan se khud nahi padha, is liye ye unki report hai, meri measurement nahi.)"
+    },
+    {
      "label": "Hosts, 25 Dec 16:18",
      "value": "Dono host ek hi build par: site434 2026-12-25T07:20:02Z cd3356e15f1c - EdgeOne aur Vercel mirror dono. Shelf 2,259 kitabein dono par (books.html se), sitemap me 2,283 loc dono par. Subah mirror site424 par tha, ab site434 hai, is liye mirror ab EdgeOne se peeche nahi hai."
     },
@@ -761,7 +765,7 @@
     },
     {
      "label": "Reading log retention aur admin list (22 Dec)",
-     "value": "22 Dec ko library ke apne database me do function bane: public.purge_old_reading_log() - read_events, searches aur visits se 12 mahine se purane rows delete karta hai, aur public.admin_pending() - pending book requests aur broken reports sirf admin ko deta hai, baaki sab ko 'not an admin' error. Dry run me 12 mahine se purana koi row nahi mila (0), kyunki database ka sabse purana row 6 Dec 2026 ka hai. Roz 03:17 UTC (08:47 IST) ka purge ek GitHub Actions workflow chalata hai (.github/workflows/retention.yml, repo zama-shia-book-library); 22 Dec ko haath se ek run hua aur green raha (run 51025007076), pehla apne-aap run 23 Dec 08:47 IST hai. 12 mahine wala wada privacy page par tab likhna hai jab wo pehla apne-aap run green ho jaye - abhi nahi."
+     "value": "22 Dec ko library ke apne database me do function bane: public.purge_old_reading_log() - read_events, searches aur visits se 12 mahine se purane rows delete karta hai, aur public.admin_pending() - pending book requests aur broken reports sirf admin ko deta hai, baaki sab ko 'not an admin' error. Dry run me 12 mahine se purana koi row nahi mila (0), kyunki database ka sabse purana row 6 Dec 2026 ka hai. Roz 03:17 UTC (08:47 IST) ka purge ek GitHub Actions workflow chalata hai (.github/workflows/retention.yml, repo zama-shia-book-library); 22 Dec ko haath se ek run hua aur green raha (run 51025007076), pehla apne-aap run 23 Dec 08:47 IST hai. 12 mahine wala wada privacy page par tab likhna hai jab wo pehla apne-aap run green ho jaye - abhi nahi. (25 Dec ko theek: GitHub Actions billing se blocked hai, is liye roz ka 03:17 UTC schedule chalta hi nahi. Pehla asli run 25 Dec ko nightly backup agent se hua - neeche dekho.)"
     },
     {
      "label": "Signing key: kaunsa key app sign karta hai (22 Dec)",
