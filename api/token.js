@@ -93,7 +93,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const agent = text(body.agent_id).toLowerCase();
+  const agent = text(body.agent_id);
   if (!tokens.AGENT_RE.test(agent)) { res.status(400).json({ ok: false, error: 'bad_agent_id' }); return; }
 
   const allow = (Array.isArray(body.allow) ? body.allow : [])

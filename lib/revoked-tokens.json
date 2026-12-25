@@ -1,1 +1,4 @@
-[]
+[
+  {"id": "f0bf4a21", "note": "test token from the claim-route pilot, 25 Dec"},
+  {"id": "2f2ffc7c", "note": "test token from the wrong-agent claim test, 25 Dec"}
+]

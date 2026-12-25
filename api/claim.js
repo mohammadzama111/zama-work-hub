@@ -73,7 +73,7 @@ module.exports = async (req, res) => {
   const code = tokens.normalizeCode(text(body.code));
   if (code.length !== 10) { bad(res, 400, 'bad_code'); return; }
   const hash = tokens.codeHash(code);
-  const claimedBy = text(body.agent_id).toLowerCase();
+  const claimedBy = text(body.agent_id);
 
   const registryToken = process.env.ZAMA_TOKEN || '';
   if (!registryToken) { bad(res, 500, 'not_configured'); return; }
@@ -100,7 +100,7 @@ module.exports = async (req, res) => {
   if (!open) { bad(res, 404, 'unknown_code'); return; }
   if (used.has(open.id)) { bad(res, 409, 'already_claimed'); return; }
   if (Math.floor(Date.now() / 1000) > open.claimExp) { bad(res, 410, 'expired'); return; }
-  if (claimedBy && claimedBy !== open.agent) {
+  if (claimedBy && claimedBy.toLowerCase() !== open.agent.toLowerCase()) {
     bad(res, 403, 'code_belongs_to_another_agent', { agent_id: open.agent });
     return;
   }
