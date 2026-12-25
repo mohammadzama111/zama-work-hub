@@ -99,8 +99,13 @@ module.exports = async (req, res) => {
   const allow = (Array.isArray(body.allow) ? body.allow : [])
     .map((t) => text(t).toLowerCase())
     .filter((t, i, all) => t && all.indexOf(t) === i);
+  const recordOnly = body.record_only === true;
+  if (allow.indexOf(tokens.WILDCARD) >= 0 && !recordOnly) {
+    res.status(400).json({ ok: false, error: 'wildcard_needs_record_only' });
+    return;
+  }
   if (!allow.length || allow.length > 20) { res.status(400).json({ ok: false, error: 'bad_allow_list' }); return; }
-  const badTool = allow.filter((t) => !tokens.TOOL_RE.test(t));
+  const badTool = allow.filter((t) => t !== tokens.WILDCARD && !tokens.TOOL_RE.test(t));
   if (badTool.length) { res.status(400).json({ ok: false, error: 'bad_tool_id', fields: badTool }); return; }
 
   const days = body.days === undefined ? DEFAULT_DAYS : Number(body.days);
@@ -109,7 +114,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const minted = tokens.mint(agent, allow, days);
+  const minted = tokens.mint(agent, allow, days, recordOnly);
   const code = tokens.codeFor(minted.id);
   const claimExp = Math.floor(Date.now() / 1000) + CLAIM_MINUTES * 60;
 
@@ -121,6 +126,7 @@ module.exports = async (req, res) => {
   const record = 'claim-open id=' + minted.id +
     ' hash=' + tokens.codeHash(code) +
     ' agent=' + agent +
+    ' ro=' + (recordOnly ? '1' : '0') +
     ' allow=' + allow.join(',') +
     ' exp=' + claimExp +
     ' tok=' + minted.exp;
@@ -150,6 +156,7 @@ module.exports = async (req, res) => {
     agent_id: agent,
     allow,
     id: minted.id,
+    record_only: recordOnly,
     expires_at: new Date(minted.exp * 1000).toISOString(),
     token: minted.token,
     claim: {

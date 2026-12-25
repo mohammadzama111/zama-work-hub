@@ -119,13 +119,22 @@ module.exports = async (req, res) => {
 
   const projectId = text(body.project_id).toLowerCase();
   if (!projectId) { bad(res, 400, 'event_needs_project_id', { agent_id: check.agent }); return; }
-  if (check.allow.indexOf(projectId) < 0) {
+  const listed = check.allow.indexOf(projectId) >= 0;
+  const wildcard = check.allow.indexOf(tokens.WILDCARD) >= 0 && check.recordOnly === true;
+  if (!listed && !wildcard) {
     bad(res, 403, 'project_not_in_token', { agent_id: check.agent, allowed: check.allow });
     return;
   }
+  const outsideList = !listed && wildcard;
 
   const kind = text(body.kind) || 'build';
   if (EVENT_KINDS.indexOf(kind) < 0) { bad(res, 400, 'bad_kind', { kinds: EVENT_KINDS }); return; }
+  if (outsideList && kind !== 'record') {
+    // The wildcard half of a token is deliberately narrow: a project this token was not named for can
+    // only receive a record event, never a build/tool/video/fix claim.
+    bad(res, 403, 'wildcard_is_record_only', { agent_id: check.agent, project_id: projectId });
+    return;
+  }
 
   const summary = text(body.summary);
   if (!summary) { bad(res, 400, 'event_needs_summary'); return; }
