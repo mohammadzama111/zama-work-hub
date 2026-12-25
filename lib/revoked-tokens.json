@@ -1,4 +1,6 @@
 [
   {"id": "f0bf4a21", "note": "test token from the claim-route pilot, 25 Dec"},
-  {"id": "2f2ffc7c", "note": "test token from the wrong-agent claim test, 25 Dec"}
+  {"id": "2f2ffc7c", "note": "test token from the wrong-agent claim test, 25 Dec"},
+  {"id": "d1a15f2c", "note": "APK agent pilot token (6 ids), replaced by fe978c56 (10 ids), revoked 25 Dec at Main's ask"},
+  {"id": "e070a00a", "note": "throwaway token minted only to prove revocation end to end, 25 Dec"}
 ]
