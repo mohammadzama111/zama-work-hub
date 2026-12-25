@@ -176,9 +176,13 @@
    "tag": "Street Empire",
    "name": "Street Empire (new game, Zama City rebuild)",
    "blurb": "Tumhara naya 3D open-world game. Godot me, phase by phase ban raha hai.",
-   "badge": "Chal raha hai, 0.2.20 site aur itch par (23 Dec)",
+   "badge": "Chal raha hai, 0.2.23 site aur itch par (25 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "0.2.23 sab jagah (25 Dec)",
+     "value": "Site page street-empire-0.2.23-armv7.apk deta hai, aur itch page khud kehta hai \"Current build: 0.2.23-armv7 (24 December 2026)\" - dono 25 Dec ko padhe gaye. Browser build itch ke HTML5 channel par bheja gaya hai aur process ho raha hai (Main ne 25 Dec ko bataya). Purana street-empire-game page ab har path par yahan 308 redirect karta hai, is liye ek hi page jeeta hai. 23 Dec wali 0.2.20 line ab purani hai."
+    },
     {
      "label": "Do page, ek canonical (25 Dec)",
      "value": "Street Empire do jagah live tha. Canonical: zamacity.vercel.app/street-empire.html (repo zamacity, branch main, build 0.2.23) - itch bhi yahi kholta hai. Doosra: street-empire-game.vercel.app (repo street-empire-site, branch master) jo 0.2.17 par ruka tha; 25 Dec ko usne har path canonical page par 308 redirect kar diya, is liye ab koi purane page par nahi land karta. Registry me dono row hain: ek canonical, ek redirected."
@@ -301,6 +305,10 @@
     }
    ],
    "links": [
+    {
+     "label": "Canonical page (site, 0.2.23 APK)",
+     "href": "https://zamacity.vercel.app/street-empire.html"
+    },
     {
      "label": "itch.io page (build stamp nahi dikhata)",
      "href": "https://zamacity.itch.io/street-empire"
@@ -1522,9 +1530,13 @@
    "tag": "Ahkam Seekho",
    "name": "Ahkam Seekho",
    "blurb": "Roz ka content Shia masail, Ahlebait ki tareekh aur Islamic knowledge par. YouTube, Instagram aur Facebook.",
-   "badge": "Chal raha hai, roz ka kaam (YouTube, Instagram, Facebook)",
+   "badge": "YouTube chalta hai; Instagram 19 din se band (25 Dec)",
    "linksTitle": "Channels",
    "state": [
+    {
+     "label": "Ruka hua: Instagram (25 Dec)",
+     "value": "Instagram 19 din se band hai - Meta token ka issue (Main ne 25 Dec ko bataya). YouTube par roz ka kaam chalta raha, Instagram par kuch nahi ja raha jab tak token theek na ho. Last post kab gaya, wo yahan se verify nahi hua: Instagram ka logged-out page nahi khulta."
+    },
     {
      "label": "Bundle aa gaya (21 Dec)",
      "value": "ahkam-seekho-2026-12-20.bundle Drive me (3,404,630 B, sha256 1fbef945...), clone se 104 files, 1 commit, fsck clean."
@@ -1692,6 +1704,10 @@
    "badge": "Chal raha hai, Instagram band, baaki platforms chal rahe",
    "linksTitle": "Profiles",
    "state": [
+    {
+     "label": "Ruka hua: Instagram (band)",
+     "value": "Is account ka Instagram permanently disabled hai (4 Dec 2026), is liye is waqt sirf Instagram par kaam ruka hai; baaki platforms chalu hain. Kamai/earning ka page bhi abhi nahi bana."
+    },
     {
      "label": "Kamai ka page nahi hai (24 Dec)",
      "value": "Record sahi hai - site koi site nahi, APK koi app nahi. Saath me ye saaf likhna zaroori hai: kamai/earning ka page abhi bana hi nahi hai; is waqt sirf Instagram hai. Jab page banega tab yahan site darj hogi, warna koi samjhega ki site hai aur dikh nahi rahi."
@@ -1878,6 +1894,10 @@
    "badge": "Chal raha hai, kuch ruke hue",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Ruka hua (25 Dec)",
+     "value": "Do cheezein ruki hui hain: Meta account 1 me Facebook jodna tumhare phone se pending hai, aur 4 Dec ke password reset ke baad teeno accounts ka password ek hi hai - wo vault wale se alag ho sakta hai. Posting isi wajah se side par hai."
+    },
     {
      "label": "Meta account 1 (mohammadzama000 email)",
      "value": "zama.city, ahkamseekho, themoralstory_ai, shia_official_111 (Threads). Teeno Instagram accounts ka password ek hi reset me badla gaya (4 Dec). Naya password tumhare paas hai, ho sakta hai wo mere vault wale se alag ho."
@@ -2156,6 +2176,10 @@
    "badge": "Roz ka kaam",
    "linksTitle": "Apps sent earlier",
    "state": [
+    {
+     "label": "Ruka hua: download links",
+     "value": "GitHub ke download links tumhare phone ke Chrome me blank page dete hain; wajah pakka nahi. Official GitHub pages hamari taraf se khulte hain, is liye ye phone ya browser ka issue lagta hai - hal abhi nahi hua. Neeche Play Store aur F-Droid ke bina-GitHub links hain."
+    },
     {
      "label": "Kaam",
      "value": "Free Android apps dhoondo, seedha download link ke saath."
