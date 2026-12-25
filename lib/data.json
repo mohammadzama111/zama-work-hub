@@ -744,8 +744,8 @@
      "value": "Roz 03:17 UTC (08:47 IST) ka GitHub Actions workflow abhi chalta hi nahi: Actions billing se blocked hai, is liye schedule ka koi run nahi hua. Jo pehla run hua wo nightly backup agent ne chalaya - public.retention_runs me id 1, ran_at 2026-12-25T07:50:11Z, deleted 0, source \"nightly backup run (agent), Actions blocked\". 12 mahine se purana koi row nahi tha, is liye 0 delete hua. Privacy page par yahi likha gaya hai aur purani line \"Neither schedule has produced an automatic run yet\" hata di gayi hai. (Library agent ki report, 25 Dec, Main ke through - DB row yahan se khud nahi padha, is liye ye unki report hai, meri measurement nahi.)"
     },
     {
-     "label": "Hosts, 25 Dec 16:18",
-     "value": "Dono host ek hi build par: site434 2026-12-25T07:20:02Z cd3356e15f1c - EdgeOne aur Vercel mirror dono. Shelf 2,259 kitabein dono par (books.html se), sitemap me 2,283 loc dono par. Subah mirror site424 par tha, ab site434 hai, is liye mirror ab EdgeOne se peeche nahi hai."
+     "label": "Hosts, 25 Dec 19:22",
+     "value": "Dono host ek hi build par: site436 2026-12-25T11:33:25Z 2370b08db012 - EdgeOne aur Vercel mirror dono. Shelf 2,265 kitabein dono par (books.html se), sitemap me 2,289 loc dono par. 16:18 par site434 / 2,259 / 2,283 tha, yaani din me library do build aage gayi aur dono host saath hain."
     },
     {
      "label": "Version stamp par bharosa nahi (25 Dec)",
