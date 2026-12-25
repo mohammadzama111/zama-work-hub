@@ -1,21 +1,25 @@
-// /api/token - admin only. Mints one append-only event token for one agent.
+// /api/token - admin only. Mints one append-only event token for one agent, and a claim code that
+// lets that agent collect the token without the token ever travelling through a chat or a report.
 //
 // The caller proves it holds the ship key by signing the raw body with lib/hash.txt (header
 // x-ship-sig), exactly as /api/ship does. That is the whole admin surface: if you cannot sign a
 // ship, you cannot mint a token.
 //
-// The token that comes back is shown once, in this response, and is never written to a file, a log
-// or a response header. Minting has no side effect - nothing is stored server side, so a token that
-// is never handed over simply expires.
+// Two things leave this route: the token itself (for the admin's own use) and a short claim code.
+// Only the code is meant to be handed over. The code is stored nowhere - the claim record keeps
+// sha256(code), so reading the record does not let anyone claim - and the token is derived
+// deterministically from the token id, so /api/claim hands back byte-for-byte the same token.
 
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const tokens = require('../lib/agent-token');
 
+const REGISTRY = 'https://script.google.com/macros/s/AKfycbw6qxVhh1eaN4LApj27nGMR0X3cuTfsvM_nU0G8itSSqz4T_t20_30nWxT04kB7qZ2hlA/exec';
 const KEY = fs.readFileSync(path.join(__dirname, '../lib/hash.txt'), 'utf8').trim();
 const MAX_DAYS = 90;
 const DEFAULT_DAYS = 30;
+const CLAIM_MINUTES = 15;
 
 const buckets = new Map();
 const WINDOW_MS = 60000;
@@ -46,6 +50,18 @@ function sameSig(a, b) {
 
 function text(v) {
   return typeof v === 'string' ? v.trim() : '';
+}
+
+async function registry(action, token, payload) {
+  const r = await fetch(REGISTRY, {
+    method: 'POST',
+    headers: { 'content-type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, token, payload }),
+    redirect: 'follow'
+  });
+  const j = await r.json().catch(() => null);
+  if (!j) return { ok: false, error: 'registry_bad_response' };
+  return j;
 }
 
 module.exports = async (req, res) => {
@@ -94,6 +110,40 @@ module.exports = async (req, res) => {
   }
 
   const minted = tokens.mint(agent, allow, days);
+  const code = tokens.codeFor(minted.id);
+  const claimExp = Math.floor(Date.now() / 1000) + CLAIM_MINUTES * 60;
+
+  const registryToken = process.env.ZAMA_TOKEN || '';
+  if (!registryToken) { res.status(500).json({ ok: false, error: 'not_configured' }); return; }
+
+  // The claim record is a registry event, so the claim trail lives where the rest of the audit trail
+  // lives and survives a redeploy. It carries the code hash, never the code.
+  const record = 'claim-open id=' + minted.id +
+    ' hash=' + tokens.codeHash(code) +
+    ' agent=' + agent +
+    ' allow=' + allow.join(',') +
+    ' exp=' + claimExp +
+    ' tok=' + minted.exp;
+  let logged = true;
+  try {
+    const answer = await registry('event.append', registryToken, {
+      project_id: 'zama-registry',
+      kind: 'record',
+      summary: record.slice(0, 280),
+      source: 'hub-token-admin',
+      ts: new Date().toISOString().replace(/\.\d+Z$/, 'Z')
+    });
+    logged = !!answer.ok;
+  } catch (e) {
+    logged = false;
+  }
+  if (!logged) {
+    // No claim record means no claim route; handing out a code that cannot be claimed would be worse
+    // than refusing here.
+    res.status(502).json({ ok: false, error: 'claim_record_failed' });
+    return;
+  }
+
   buckets.delete(ip);
   res.status(200).json({
     ok: true,
@@ -102,6 +152,11 @@ module.exports = async (req, res) => {
     id: minted.id,
     expires_at: new Date(minted.exp * 1000).toISOString(),
     token: minted.token,
-    use: 'POST https://zama-work-hub.vercel.app/api/event with header "authorization: Bearer <token>" and body {project_id, kind, summary, evidence_url}'
+    claim: {
+      code,
+      expires_at: new Date(claimExp * 1000).toISOString(),
+      minutes: CLAIM_MINUTES,
+      how: 'POST /api/claim with {"code":"' + code + '"} - the agent gets the same token, once, within 15 minutes'
+    }
   });
 };

@@ -37,3 +37,17 @@ token instead, and a token can only append an event.
 4. Revoking: `POST /api/token` with `{"action":"revoke","id":"<token id>"}` returns the exact entry
    to add to `lib/revoked-tokens.json` (or the id to add to `EVENT_REVOKED_IDS`); the route reads
    that list on every request, so the revocation is live once the change is deployed.
+
+### Claim codes
+
+A token never travels through a chat or a report. `/api/token` also returns a claim code
+(10 characters, `XXXXX-XXXXX`, 15 minutes) and the agent collects its own token:
+
+`POST /api/claim` with `{"code":"6SWB8-6HMQK"}` (optionally `agent_id`, which must match the code's
+owner) returns `{agent_id, allow, token, token_expires_at, claimed_at}`.
+
+The code is stored nowhere - the claim record keeps `sha256(code)` - and it is bound to one agent and
+that agent's project_ids, so it cannot be spent on another agent's work. One use, then `409
+already_claimed`; after 15 minutes, `410 expired`. Every mint writes a `claim-open` record and every
+claim writes a `claim-used` record (project `zama-registry`, source `hub-token-admin` / `hub-claim`),
+so the trail says which agent claimed and when.
