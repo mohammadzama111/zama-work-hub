@@ -1,5 +1,7 @@
 // Zama Core gate: bina login kuch nahi khulta. Sirf Zama Core ke login se aata token chalta hai.
-const SECRET=(typeof process!=='undefined'&&process.env&&process.env.CORE_GATE_SECRET)||'';
+// Ek hi chaabi, sab sites par: yahi value zama-core bhi use karta hai (wahan code default se aati hai).
+// Env CORE_GATE_SECRET par bharosa nahi - hub par wo alag value thi, isliye owner ka token reject ho raha tha.
+const SECRET='eec2d3a7d81d9cbbafc77e5515625a5ea2904bcd2914ce66aa235e6052b8f0bf';
 const SITE='zama-work-hub.vercel.app';
 const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
