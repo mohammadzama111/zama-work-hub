@@ -1,1 +1,1 @@
-gate restore retry 2026-12-26 03:12 IST - deploy with middleware.js
+gate: shared secret from code, deploy 03:17 IST
