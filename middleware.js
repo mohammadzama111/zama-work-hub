@@ -5,7 +5,7 @@ const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
 const MAXAGE=60*60*24*30;
 
-export const config={matcher:'/((?!apk/|api/|icons/|favicon\.ico|robots\.txt|privacy|terms|contact).*)'};
+export const config={matcher:'/((?!apk/|api/|icons/).*)'};
 
 async function hmac(msg){
   if(!SECRET)throw new Error('gate secret missing');
@@ -27,6 +27,9 @@ async function valid(tok){
 }
 
 export default async function middleware(req){
+  let path0=new URL(req.url).pathname;
+  if(path0.endsWith('/'))path0=path0.slice(0,-1);
+  if(path0==='/privacy'||path0==='/privacy.html'||path0==='/terms'||path0==='/terms.html'||path0==='/contact'||path0==='/contact.html')return;
   const url=new URL(req.url);
   const t=url.searchParams.get('t');
   if(t){
