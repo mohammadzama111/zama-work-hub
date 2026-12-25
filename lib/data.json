@@ -3906,8 +3906,19 @@
   ]
  },
  "today": {
-  "date": "23 Dec 2026",
+  "date": "25 Dec 2026",
   "sections": [
+   {
+    "title": "25 Dec subah - mirror patch, stamp ka sach, ek canonical URL",
+    "items": [
+     "Library mirror: 24 Dec raat ka push Vercel ne block kiya (commit author agent@localhost ka seat nahi). Aaj 8:30 AM par commit 1ee9760 se CLI deploy kiya; served index.html 315,059 bytes, sha256 ed37c5b9..., clean local build se byte-for-byte match. Ab migration pending bucket me upload karti hai aur row status pending se jaati hai.",
+     "Agnes image page live hai Studio par (build 00:40) aur registry me apni tile ban gayi: zama-studio-agnes, /agnes.html, password ke peeche (bina password /api/agnes 401).",
+     "Version stamp ka sach: sirf jarvis ka stamp deployment khud banata hai (har request par VERCEL_GIT_COMMIT_SHA se). Hub aur Studio build ke waqt banate hain. Assistant, zamacity aur library ka version.txt haath se likha jaata hai, is liye wo freshness ka proof nahi. street-empire-site me stamp hai hi nahi. Saat registry rows par ye baat likhi gayi.",
+     "Street Empire do jagah live tha: canonical zamacity.vercel.app/street-empire.html (0.2.23, itch bhi yahi kholta hai) aur street-empire-game.vercel.app jo 0.2.17 par ruka tha. Aaj 0dfb4b7 ne har path canonical page par 308 redirect kar diya - ab purana page kisi ko nahi milta.",
+     "Hub rules me do naye niyam: stamp sirf deployment khud banaye, aur har project ka ek canonical URL (branch ke saath) row me likha ho. Purana niyam jo library ke stamp ko asli kehta tha, wo bhi theek kiya.",
+     "Registry: 27 rows, 26 live aur 1 paused (purana duplicate row). Panel me ek hi drift warning hai aur wo usi duplicate par hai, kisi asli project par nahi."
+    ]
+   },
    {
     "title": "24 Dec raat - teen deploy, ek gap",
     "items": [
