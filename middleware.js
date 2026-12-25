@@ -1,15 +1,14 @@
 // Zama Core gate: bina login kuch nahi khulta. Sirf Zama Core ke login se aata token chalta hai.
-// The gate's HMAC key comes from the environment (CORE_GATE_SECRET), never from the repo: a
-// committed secret is a secret that cannot be rotated without rewriting history.
-const SECRET=(process.env.CORE_GATE_SECRET||'').trim();
+const SECRET=(typeof process!=='undefined'&&process.env&&process.env.CORE_GATE_SECRET)||'';
 const SITE='zama-work-hub.vercel.app';
 const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
 const MAXAGE=60*60*24*30;
 
-export const config={matcher:'/((?!apk/|api/|icons/|favicon\\.ico|robots\\.txt).*)'};
+export const config={matcher:'/((?!apk/|api/|icons/|favicon\.ico|robots\.txt|privacy|terms|contact).*)'};
 
 async function hmac(msg){
+  if(!SECRET)throw new Error('gate secret missing');
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));
   return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -27,14 +26,8 @@ async function valid(tok){
   return (await hmac(SITE+'|'+exp))===sig;
 }
 
-// Pages that must open without a login: privacy, terms and contact are public by design (app
-// stores and audits read them signed out), and a gate on them makes the promise on the page false.
-const PUBLIC=new Set(['/privacy','/privacy.html','/terms','/terms.html','/contact','/contact.html']);
-
 export default async function middleware(req){
   const url=new URL(req.url);
-  if(PUBLIC.has(url.pathname))return;
-  if(!SECRET){return new Response('Gate misconfigured: CORE_GATE_SECRET is not set',{status:503,headers:{'cache-control':'no-store'}});}
   const t=url.searchParams.get('t');
   if(t){
     if(await valid(t)){
