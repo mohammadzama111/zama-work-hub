@@ -42,6 +42,9 @@
   },
   "api/claim.js": {
    "includeFiles": "lib/{hash.txt,revoked-tokens.json}"
+  },
+  "api/master.js": {
+   "includeFiles": "lib/{hash.txt,master.json}"
   }
  },
  "rewrites": [

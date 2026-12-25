@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf6ee">
+<title>Master - Zama Work Hub</title>
+<link rel="icon" href="/icons/hub.svg">
+<style>
+:root{--bg:#faf6ee;--bg2:#f5ecde;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f;--green:#1f9d55;--red:#b42318;--amber:#b25e09}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 6px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2px;color:inherit;text-decoration:none}
+.logo i{color:var(--gold);font-style:normal}
+.top a.back{color:var(--mu);text-decoration:none;font-size:14px;font-weight:600}
+h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mu);margin:0 0 14px;font-size:15.5px;max-width:70ch}
+#login{max-width:360px;margin:12vh auto 0;text-align:center}
+#login h1{font-size:32px}
+#login input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#fff;width:100%}
+.err{color:var(--red);font-size:14px;margin-top:8px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.toolbar input{flex:1 1 220px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;color:var(--mu);border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:0 0 10px;box-shadow:0 8px 22px rgba(80,55,20,.05)}
+.row1{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.title{font-weight:650;font-size:15.5px;line-height:1.35}
+.badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid}
+.b-run{color:var(--green);background:#e9f7ee;border-color:#cbe9d6}
+.b-stuck{color:var(--red);background:#fdeceb;border-color:#f5cdc9}
+.b-open{color:var(--mu);background:var(--bg2);border-color:var(--line)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-top:6px}
+.stale{color:var(--amber);font-weight:650}
+.haal{margin-top:7px;font-size:14px;color:#4a3b31}
+.step{margin-top:7px;font-size:14px;color:var(--tx)}
+.step b{color:var(--gold)}
+h2{font-size:18px;margin:26px 0 10px}
+.agent{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:0 0 8px;font-size:14.5px}
+.agent .n{flex:1;min-width:0}
+.agent .n span{display:block;color:var(--mu);font-size:12.5px}
+.agent .c{color:var(--gold);font-weight:700}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--mu);text-decoration:none}
+.empty{color:var(--mu);padding:14px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="/">Zama <i>Work Hub</i></a>
+    <a class="back" href="/">Hub par wapas</a>
+  </div>
+
+  <div id="login">
+    <h1>Master</h1>
+    <p class="lead" style="margin:6px auto 0;text-align:center">Ye page private hai. Wahi Work Hub password daalo.</p>
+    <form id="f"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn">Kholo</button><div class="err" id="err"></div></form>
+  </div>
+
+  <div id="view" hidden>
+    <h1>Master</h1>
+    <p class="lead" id="lead"></p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>Kul kaam</span></div>
+      <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
+      <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
+      <div class="stat"><b id="s-open">0</b><span>Khule</span></div>
+    </div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Kaam dhundo... (jaise library, jarvis, apk)">
+      <button class="chip on" data-f="all">Sab</button>
+      <button class="chip" data-f="chal raha">Chal rahe</button>
+      <button class="chip" data-f="atka">Atke</button>
+      <button class="chip" data-f="khula">Khule</button>
+    </div>
+    <div id="list"></div>
+    <h2>Kaun kar raha hai</h2>
+    <div id="agents"></div>
+    <div class="foot"><span id="stamp"></span><a href="/">Hub</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=null,FILTER='all',Q='';
+
+async function load(pw){
+  const r=await fetch('/api/master',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});
+  if(!r.ok) return false;
+  DATA=await r.json();
+  try{sessionStorage.setItem('zwh',pw)}catch(e){}
+  return true;
+}
+function ago(d){if(d==null)return 'koi update nahi';if(d<=0)return 'aaj update';if(d===1)return 'kal update';return d+' din pehle update'}
+function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':'b-open');return `<span class="badge ${c}">${esc(s)}</span>`}
+function render(){
+  const rows=DATA.works.filter(w=>{
+    if(FILTER!=='all'&&w.state!==FILTER)return false;
+    if(!Q)return true;
+    return (w.title+' '+w.step+' '+w.haal+' '+w.who).toLowerCase().includes(Q);
+  });
+  $('#list').innerHTML = rows.length? rows.map(w=>`
+    <div class="card">
+      <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
+      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.stale?'<span class="stale">purana</span>':''}</div>
+      ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
+      <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
+    </div>`).join('') : '<div class="empty">Is filter me kuch nahi mila.</div>';
+}
+function show(){
+  $('#login').hidden=true; $('#view').hidden=false;
+  const c=DATA.counts;
+  $('#s-total').textContent=c.total; $('#s-run').textContent=c['chal raha'];
+  $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
+  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent. Chal raha = koi agent laga hua hai. Atka = kisi doosre kaam ka intezar, ya 28 din se koi haath nahi laga.`;
+  $('#agents').innerHTML=DATA.agents.map(a=>`<div class="agent"><div class="n">${esc(a.name)}<span>${a.todos.length} kaam</span></div><div class="c">${a.todos.length}</div></div>`).join('');
+  $('#stamp').textContent='List bani: '+(DATA.generated||'');
+  render();
+}
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault(); $('#err').textContent='';
+  const pw=$('#pw').value;
+  const ok=await load(pw);
+  if(!ok){$('#err').textContent='Password galat hai';$('#pw').value='';return}
+  show();
+});
+$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); FILTER=c.dataset.f; render();
+}));
+(async()=>{
+  let pw=null; try{pw=sessionStorage.getItem('zwh')}catch(e){}
+  if(pw && await load(pw)) show();
+})();
+</script>
+</body></html>
