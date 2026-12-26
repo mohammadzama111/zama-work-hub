@@ -115,13 +115,12 @@ function render(){
     if(FILTER==='purana'){if(w.group!=='purana')return false;}
     else if(FILTER!=='all'&&w.state!==FILTER)return false;
     if(!Q)return true;
-    return (w.title+' '+w.step+' '+w.haal+' '+w.who).toLowerCase().includes(Q);
+    return (w.title+' '+w.step+' '+w.who).toLowerCase().includes(Q);
   });
   $('#list').innerHTML = rows.length? rows.map(w=>`
     <div class="card">
       <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
       <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">purana</span>':''}</div>
-      ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
       ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
       <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
       ${w.kids?`<details class="kids"><summary>${w.kids.length} andar ke kaam (rebuild ke neeche)</summary><ul>${w.kids.map(k=>`<li>${esc(k.title)}</li>`).join('')}</ul></details>`:''}
