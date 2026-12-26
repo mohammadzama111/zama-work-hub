@@ -374,7 +374,7 @@
     "note": "23 Dec 7:17 PM: site page (zamacity.vercel.app/street-empire.html) v0.2.20 deta hai; version.json 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, 154,693,560 B. 32-bit button GitHub release asset par jaata hai, universal aur arm64 Hugging Face par. Itch page kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Frame me purana dashboard upload 21654662 chalta hai - page khud likhta hai ki frame purana hai; browser zip download list me hai."
    },
    "release": {
-    "site": "0.2.20 (site page, 23 Dec 7:16 PM deploy)",
+    "site": "0.2.23 (site page aur itch, 26 Dec tak wahi)",
     "siteUrl": "https://zamacity.vercel.app/street-empire.html",
     "apk": "0.2.20 armv7 + universal + arm64 (code 26)",
     "apkUrl": "https://github.com/mohammadzama111/zama-apps/releases/download/street-empire-0.2.20/street-empire-0.2.20-armv7.apk",
@@ -744,9 +744,13 @@
    "tag": "Library",
    "name": "Shia Books library",
    "blurb": "Free kitabon ka ghar. Koi bhi padh aur download kar sakta hai. Upload ke liye login chahiye.",
-   "badge": "Chal raha hai (25 Dec, 8:30 AM: RLS patch wala mirror live)",
+   "badge": "Chal raha hai (26 Dec, 1:06 PM: site439, 2,285 kitabein)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Hosts, 26 Dec 13:06",
+     "value": "Dono host ek hi build par: site439 2026-12-26T04:10:37Z 372aaa143248 - EdgeOne aur Vercel mirror dono. Shelf 2,285 kitabein dono par (books.html se). 25 Dec 19:22 par site436 / 2,370 tha, yaani ek din me library teen build aage gayi aur dono host saath hain."
+    },
     {
      "label": "Retention ka pehla asli run (25 Dec)",
      "value": "Roz 03:17 UTC (08:47 IST) ka GitHub Actions workflow abhi chalta hi nahi: Actions billing se blocked hai, is liye schedule ka koi run nahi hua. Jo pehla run hua wo nightly backup agent ne chalaya - public.retention_runs me id 1, ran_at 2026-12-25T07:50:11Z, deleted 0, source \"nightly backup run (agent), Actions blocked\". 12 mahine se purana koi row nahi tha, is liye 0 delete hua. Privacy page par yahi likha gaya hai aur purani line \"Neither schedule has produced an automatic run yet\" hata di gayi hai. (Library agent ki report, 25 Dec, Main ke through - DB row yahan se khud nahi padha, is liye ye unki report hai, meri measurement nahi.)"
@@ -1376,7 +1380,7 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site424 (dono hosts, EdgeOne canonical)",
+    "site": "site439 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
@@ -2894,6 +2898,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Aaj ka deploy (26 Dec, 10:58 AM)",
+     "value": "Hub commit cf6617d par live hai: GATE.txt aur GATE-NOTES.md repo se hataye gaye (dono sirf notes the, koi code unhe padhta nahi tha), aur bridge band kar diya gaya - purana leaked token ab 401 deta hai, naya 302. master.html par Master ka content verify hua. Ek baat: /version.txt ab gate ke peeche hai, bina login 401 deta hai, is liye hub ka build stamp bahar se padha nahi ja sakta - deploy ka proof deployment id aur page ke bytes hain."
+    },
+    {
      "label": "21 Dec ka deploy slip ho gaya (21 Dec, 9:57 PM)",
      "value": "Aaj raat ka deploy nahi hua, aur ye slip hai - delay nahi. Vercel par deploy token banane ki koshish me unki hi API ne teen baar 403 diya (POST /api/v2/user/tokens, 173-244 ms), jabki usi account par teen ghante pehle wahi kaam ho chuka tha (seo-badmaash-tag-20261221 aur seo-spice-noindex-20261221 bane the). Token ke bina CLI deploy nahi hota, isliye retry band kar diya - account provider ka signal hai, aur retry se account flag ho sakta hai. Staged file taiyar hai: 357 rows, stamp zama-work-hub 2026-12-21T16:21:44Z 01341bba7137, checks saaf. Ye kal 21:30 ke slot me jaayegi. Kal ka tareeqa: pehle dekho ki account koi verification maang raha hai (naya login, confirmation, kuch bhi jo 3 ghante pehle nahi tha) - agar haan to wahi jawab hai aur wo user ka kaam hai, workaround nahi; agar kuch nahi badla to ek hi koshish, aur 403 par turant band karke usi raat report."
     },
@@ -2996,7 +3004,7 @@
     "note": "Yehi page. Rang, progress aur time wala naya look."
    },
    "release": {
-    "site": "build 2026-12-17 (version.txt)",
+    "site": "build cf6617d (26 Dec, 10:58 AM deploy)",
     "siteUrl": "https://zama-work-hub.vercel.app",
     "apk": "1.0.0",
     "apkUrl": "https://zama-work-hub.vercel.app/apk/workhub-1.0.0.apk",
