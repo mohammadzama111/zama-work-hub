@@ -21,3 +21,5 @@ Ye site Zama Core ke login ke peeche band rehti hai. Bina login kuch nahi khulta
 ## Yaad rakhne wali galti
 `Response.redirect()` ke headers immutable hote hain. Uske upar `Set-Cookie` append karne se 500 aata hai.
 Isliye `new Response(null,{status:302,headers:{...}})` use hota hai.
+
+- Gate secret ab env se aata hai (CORE_GATE_SECRET). 26 Dec 2026: purana public secret hataya, naya dono projects (core + hub) me same.
