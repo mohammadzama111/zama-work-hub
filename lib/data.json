@@ -744,12 +744,12 @@
    "tag": "Library",
    "name": "Shia Books library",
    "blurb": "Free kitabon ka ghar. Koi bhi padh aur download kar sakta hai. Upload ke liye login chahiye.",
-   "badge": "Chal raha hai (26 Dec, 1:06 PM: site439, 2,285 kitabein)",
+   "badge": "Chal raha hai (26 Dec, 4:20 PM: site452, 2,293 kitabein)",
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Hosts, 26 Dec 13:06",
-     "value": "Dono host ek hi build par: site439 2026-12-26T04:10:37Z 372aaa143248 - EdgeOne aur Vercel mirror dono. Shelf 2,285 kitabein dono par (books.html se). 25 Dec 19:22 par site436 / 2,370 tha, yaani ek din me library teen build aage gayi aur dono host saath hain."
+     "label": "Hosts, 26 Dec 16:20",
+     "value": "Dono host ek hi build par: site452 2026-12-26T09:27:23Z 01f0f6cff810 - EdgeOne aur Vercel mirror dono. Shelf 2,293 kitabein aur sitemap 2,318 loc, dono host par barabar. 13:06 par site439 / 2,285 / 2,289 tha, yaani dopahar me library aage badhi aur Vercel mirror bhi saath aaya (pehle Vercel 2,285 par atka tha)."
     },
     {
      "label": "Retention ka pehla asli run (25 Dec)",
@@ -1380,7 +1380,7 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site439 (dono hosts, EdgeOne canonical)",
+    "site": "site452 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
