@@ -387,12 +387,16 @@
       "tag": "LightKhel",
       "name": "LightKhel (Light Wars)",
       "blurb": "Phone par AR light-tag game - asli jagah par camera ke saath khelo. Godot me banta hai, APK seedha GitHub Pages se.",
-      "badge": "APK 0.1.8 live (26 Dec 18:12, versionCode 9)",
+      "badge": "APK 0.1.12 live (26 Dec 18:30, versionCode 12)",
       "linksTitle": "Links",
       "state": [
         {
-          "label": "APK 0.1.8, 26 Dec 18:12",
-          "value": "GitHub Pages par live: mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.8-universal.apk - HTTP 200, content-type application/vnd.android.package-archive, 53,977,243 B, sha256 0861d08c...8642e2 (download karke milaya). versionName 0.1.8, versionCode 9, dono ABI (arm64-v8a + armeabi-v7a). Repo commit 67276a6. Purani 0.1.6 file hata di - ab 404. 0.1.7 skip hui (uske screenshots me dialog ke button panel se bahar nikal rahe the)."
+          "label": "APK 0.1.12, 26 Dec 18:30",
+          "value": "GitHub Pages par live: mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.12-universal.apk - HTTP 200, content-type application/vnd.android.package-archive, 53,981,339 B, sha256 df247950...1953f (download karke milaya). versionName 0.1.12, versionCode 12, dono ABI. Repo commit 3c9989a. Purani 0.1.8 hata di - ab 404."
+        },
+        {
+          "label": "0.1.12 me kya naya",
+          "value": "HEALTH ka number pehle frame se, results ka katne wala gap fix, Play again/Main menu ab stats ke baad, Boss Drone ka hisaab baaki rows jaisa, aur Time Challenge mode. Ye build abhi phone par test nahi hua."
         },
         {
           "label": "0.1.8 me kya theek hua",
@@ -431,20 +435,20 @@
       "code": null,
       "st": {
         "k": "progress",
-        "label": "APK 0.1.8 live, phone par test baaki",
+        "label": "APK 0.1.12 live, phone par test baaki",
         "start": "26 Dec 2026",
         "end": "",
         "eta": "",
         "pct": null,
-        "note": "0.1.8 me dialog layout fix; user ka phone test abhi nahi hua."
+        "note": "0.1.12 me Time Challenge + stats/HUD fixes; user ka phone test abhi nahi hua."
       },
       "release": {
         "site": "https://mohammadzama111.github.io/lightkhel/",
         "siteUrl": "https://mohammadzama111.github.io/lightkhel/",
-        "apk": "0.1.8 (versionCode 9)",
-        "apkUrl": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.8-universal.apk",
+        "apk": "0.1.12 (versionCode 12)",
+        "apkUrl": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.12-universal.apk",
         "state": "live",
-        "note": "53,977,243 B, sha256 0861d08c...8642e2, commit 67276a6, 26 Dec 18:12 ko naapa."
+        "note": "53,981,339 B, sha256 df247950...1953f, commit 3c9989a, 26 Dec 18:30 ko naapa."
       }
     },
     {
