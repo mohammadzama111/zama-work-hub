@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf6ee">
+<title>UI patterns - Zama Work Hub</title>
+<link rel="icon" href="/icons/hub.svg">
+<style>
+:root{--bg:#faf6ee;--bg2:#f5ecde;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f;--green:#1f9d55;--amber:#b25e09}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 6px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2px;color:inherit;text-decoration:none}
+.logo i{color:var(--gold);font-style:normal}
+.top a.back{color:var(--mu);text-decoration:none;font-size:14px;font-weight:600}
+h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mu);margin:0 0 6px;font-size:15.5px;max-width:70ch}
+.rule{margin:14px 0 18px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #f3ddc2;font-size:14px;color:#6b4b2a}
+h2{font-size:18px;margin:26px 0 10px}
+.grid{display:grid;gap:10px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.p b{display:block;font-size:15.5px}
+.p span{color:var(--mu);font-size:13.5px}
+.sites{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.s{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mu)}
+.s.ok{background:#e9f7ee;border-color:#cbe9d6;color:var(--green)}
+.s.no{background:#fdeceb;border-color:#f5cdc9;color:#b42318}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--mu);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--mu);text-decoration:none}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="/">Zama <i>Work Hub</i></a>
+    <a class="back" href="/">Hub par wapas</a>
+  </div>
+  <h1>UI patterns</h1>
+  <p class="lead" id="lead"></p>
+  <div class="rule" id="rule"></div>
+
+  <h2>22 patterns</h2>
+  <div class="grid" id="patterns"></div>
+
+  <h2>Kis site par kya laga</h2>
+  <div id="table"></div>
+
+  <div class="foot"><span id="stamp"></span><a href="/">Hub</a><a href="/master.html">Master</a></div>
+</div>
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(async()=>{
+  const r=await fetch('/api/ui-patterns');
+  if(!r.ok){document.getElementById('lead').textContent='Data nahi mila ('+r.status+')';return}
+  const D=await r.json();
+  document.getElementById('lead').textContent = D.patterns.length+' patterns, '+D.sites.length+' sites. Jahan asli zaroorat ho wahin lagana hai.';
+  document.getElementById('rule').textContent = D.rule;
+  document.getElementById('stamp').textContent = 'Aakhri update: '+(D.updated||'-');
+  const st=D.status||{};
+  document.getElementById('patterns').innerHTML = D.patterns.map(p=>{
+    const on=Object.keys(st).filter(s=>st[s] && st[s][p.id]);
+    return `<div class="p"><b>${esc(p.name)}</b><span>${esc(p.what)}</span>
+      <div class="sites">${on.length? on.map(s=>`<span class="s ok">${esc(s)}</span>`).join('') : '<span class="s">abhi kisi site par nahi</span>'}</div></div>`;
+  }).join('');
+  document.getElementById('table').innerHTML = '<table><tr><th>Site</th><th>Kitne lage</th><th>Kaun se</th></tr>'+
+    D.sites.map(s=>{
+      const got=Object.keys(st[s]||{});
+      const names=got.map(id=>{const p=D.patterns.find(x=>x.id===id);return p?p.name:id});
+      return `<tr><td>${esc(s)}</td><td>${got.length}</td><td>${names.length?esc(names.join(', ')):'-'}</td></tr>`;
+    }).join('')+'</table>';
+})();
+</script>
+</body></html>

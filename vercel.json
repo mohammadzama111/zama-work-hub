@@ -39,6 +39,9 @@
   },
   "api/master.js": {
    "includeFiles": "lib/master.json"
+  },
+  "api/ui-patterns.js": {
+   "includeFiles": "lib/ui-patterns.json"
   }
  },
  "rewrites": [

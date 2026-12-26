@@ -1,0 +1,201 @@
+{
+ "updated": "26 Dec 2026",
+ "rule": "Pattern wahan lage jahan asli zaroorat ho - har jagah thoosna nahi. Har pattern asli kaam kare, dikhawa nahi. App ka look website ka copy nahi.",
+ "patterns": [
+  {
+   "id": "tabbar",
+   "name": "Tab Bar",
+   "what": "bottom section switch"
+  },
+  {
+   "id": "sheet",
+   "name": "Bottom Sheet",
+   "what": "options neeche se"
+  },
+  {
+   "id": "swipe",
+   "name": "Swipe Actions",
+   "what": "swipe par action"
+  },
+  {
+   "id": "pull",
+   "name": "Pull to Refresh",
+   "what": "kheench kar taaza"
+  },
+  {
+   "id": "carousel",
+   "name": "Carousel",
+   "what": "side me sarakne wali patti"
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton loading",
+   "what": "spinner ki jagah"
+  },
+  {
+   "id": "toast",
+   "name": "Toast",
+   "what": "non-blocking confirmation"
+  },
+  {
+   "id": "stepper",
+   "name": "Stepper",
+   "what": "lambe form ke steps"
+  },
+  {
+   "id": "speeddial",
+   "name": "Speed Dial",
+   "what": "ek button, kai actions"
+  },
+  {
+   "id": "empty",
+   "name": "Empty state",
+   "what": "message + ek button"
+  },
+  {
+   "id": "sticky",
+   "name": "Sticky header",
+   "what": "upar chipka header"
+  },
+  {
+   "id": "chips",
+   "name": "Chips / filters",
+   "what": "filter ki goliyaan"
+  },
+  {
+   "id": "fab",
+   "name": "FAB",
+   "what": "tairta hua main button"
+  },
+  {
+   "id": "confirm",
+   "name": "Confirm sheet",
+   "what": "delete se pehle"
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "what": "kholne band karne wala hissa"
+  },
+  {
+   "id": "drag",
+   "name": "Drag to reorder",
+   "what": "kheench kar tarteeb"
+  },
+  {
+   "id": "longpress",
+   "name": "Long-press menu",
+   "what": "daba kar rakhne par menu"
+  },
+  {
+   "id": "offline",
+   "name": "Offline banner",
+   "what": "internet na hone par patti"
+  },
+  {
+   "id": "inline",
+   "name": "Inline validation",
+   "what": "wahin par galti batana"
+  },
+  {
+   "id": "search",
+   "name": "Search + recent",
+   "what": "recent searches ke saath"
+  },
+  {
+   "id": "coach",
+   "name": "Coach marks",
+   "what": "pehli baar ke tips"
+  },
+  {
+   "id": "haptics",
+   "name": "Haptics",
+   "what": "halka kampan"
+  }
+ ],
+ "sites": [
+  "Zama Core",
+  "Zama Studio",
+  "Husaini Library",
+  "Jarvis",
+  "Zama OS",
+  "Work Hub",
+  "Master",
+  "MZ Player",
+  "Ustad",
+  "Zama Share",
+  "Zama Edit",
+  "Street Empire"
+ ],
+ "status": {
+  "Zama Core": {},
+  "Zama Studio": {},
+  "Husaini Library": {},
+  "Jarvis": {},
+  "Zama OS": {},
+  "Work Hub": {
+   "chips": true,
+   "search": true
+  },
+  "Master": {
+   "chips": true,
+   "empty": true,
+   "search": true
+  },
+  "MZ Player": {},
+  "Ustad": {},
+  "Zama Share": {},
+  "Zama Edit": {},
+  "Street Empire": {}
+ },
+ "asked": {
+  "Zama Core": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Zama Studio": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Husaini Library": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Jarvis": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Zama OS": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Work Hub": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Master": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "MZ Player": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Ustad": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Zama Share": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Zama Edit": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  },
+  "Street Empire": {
+   "sent": "26 Dec 2026",
+   "by": "master"
+  }
+ }
+}
