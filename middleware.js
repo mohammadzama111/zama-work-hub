@@ -1,7 +1,7 @@
 // Zama Core gate: bina login kuch nahi khulta. Sirf Zama Core ke login se aata token chalta hai.
 // Ek hi chaabi, sab sites par: yahi value zama-core bhi use karta hai (wahan code default se aati hai).
-// Env CORE_GATE_SECRET par bharosa nahi - hub par wo alag value thi, isliye owner ka token reject ho raha tha.
-const SECRET='eec2d3a7d81d9cbbafc77e5515625a5ea2904bcd2914ce66aa235e6052b8f0bf';
+// Secret env se aata hai: CORE_GATE_SECRET. zama-core aur hub dono me bilkul same value honi chahiye.
+const SECRET=process.env.CORE_GATE_SECRET||'';
 const SITE='zama-work-hub.vercel.app';
 const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
@@ -10,7 +10,7 @@ const MAXAGE=60*60*24*30;
 export const config={matcher:'/((?!apk/|api/|icons/).*)'};
 
 async function hmac(msg){
-  if(!SECRET)throw new Error('gate secret missing');
+  if(!SECRET)throw new Error('CORE_GATE_SECRET missing - env set karo (purane secret par fallback nahi hai)');
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));
   return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
