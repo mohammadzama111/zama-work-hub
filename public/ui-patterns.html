@@ -77,7 +77,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
   const val=v=>v==null?{s:'',note:''}:(typeof v==='string'?{s:v,note:''}:{s:v.s||'',note:v.note||''});
   const cls=v=>v==='hai'?'ok':(v==='planned'?'pl':(v==='partial'?'pa':'no'));
   const tag=(id,v)=>`<span class="s ${cls(v)}">${esc(nameOf(id))}</span>`;
-  const total=Object.keys(st).reduce((n,k)=>n+Object.values(st[k]).filter(v=>v==='hai').length,0);
+  const total=Object.keys(st).reduce((n,k)=>n+Object.values(st[k]).filter(v=>val(v).s==='hai').length,0);
   document.getElementById('lead').textContent = D.patterns.length+' patterns, '+sites.length+' surfaces. '+total+' jagah pattern asli me live hai. Jahan zaroorat ho wahin lagana hai.';
   document.getElementById('rule').textContent = D.rule;
   document.getElementById('stamp').textContent = 'Aakhri update: '+(D.updated||'-');
