@@ -6,7 +6,7 @@
 <title>UI patterns - Zama Work Hub</title>
 <link rel="icon" href="/icons/hub.svg">
 <style>
-:root{--bg:#faf6ee;--bg2:#f5ecde;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f;--green:#1f9d55;--amber:#b25e09}
+:root{--bg:#faf6ee;--bg2:#f5ecde;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f;--green:#1f9d55;--amber:#b25e09;--red:#b42318}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 70px}
@@ -16,7 +16,10 @@ body{margin:0;background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,va
 .top a.back{color:var(--mu);text-decoration:none;font-size:14px;font-weight:600}
 h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
 .lead{color:var(--mu);margin:0 0 6px;font-size:15.5px;max-width:70ch}
-.rule{margin:14px 0 18px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #f3ddc2;font-size:14px;color:#6b4b2a}
+.rule{margin:14px 0 10px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #f3ddc2;font-size:14px;color:#6b4b2a}
+.key{margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:999px;display:inline-block}
 h2{font-size:18px;margin:26px 0 10px}
 .grid{display:grid;gap:10px}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
@@ -26,10 +29,14 @@ h2{font-size:18px;margin:26px 0 10px}
 .sites{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
 .s{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mu)}
 .s.ok{background:#e9f7ee;border-color:#cbe9d6;color:var(--green)}
-.s.no{background:#fdeceb;border-color:#f5cdc9;color:#b42318}
+.s.pl{background:#fff5e6;border-color:#f3ddc2;color:var(--amber)}
+.s.pa{background:#eef4fd;border-color:#cfe0f7;color:#1d4ed8}
+.s.no{background:#fdeceb;border-color:#f5cdc9;color:var(--red)}
+.note{display:block;color:var(--mu);font-size:12px;margin-top:3px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
 th{color:var(--mu);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n{white-space:nowrap;font-weight:700}
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}
 .foot a{color:var(--mu);text-decoration:none}
 </style></head>
@@ -42,6 +49,12 @@ th{color:var(--mu);font-weight:700;font-size:12px;text-transform:uppercase;lette
   <h1>UI patterns</h1>
   <p class="lead" id="lead"></p>
   <div class="rule" id="rule"></div>
+  <div class="key">
+    <span><i class="dot" style="background:#1f9d55"></i> hai = code/live page me mila (kisne dekha, note me)</span>
+    <span><i class="dot" style="background:#1d4ed8"></i> partial = aadha hai, poora nahi</span>
+    <span><i class="dot" style="background:#b25e09"></i> planned = agent ne kaha karega, live nahi</span>
+    <span><i class="dot" style="background:#b42318"></i> nahi = agent ne mana kiya</span>
+  </div>
 
   <h2>22 patterns</h2>
   <div class="grid" id="patterns"></div>
@@ -57,20 +70,36 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
   const r=await fetch('/api/ui-patterns');
   if(!r.ok){document.getElementById('lead').textContent='Data nahi mila ('+r.status+')';return}
   const D=await r.json();
-  document.getElementById('lead').textContent = D.patterns.length+' patterns, '+D.sites.length+' sites. Jahan asli zaroorat ho wahin lagana hai.';
+  const st=D.status||{};
+  const sites=D.sites||[];
+  const nameOf=id=>{const s=sites.find(x=>x.id===id);return s?s.name:id};
+  const patOf=id=>{const p=(D.patterns||[]).find(x=>x.id===id);return p?p.name:id};
+  const val=v=>v==null?{s:'',note:''}:(typeof v==='string'?{s:v,note:''}:{s:v.s||'',note:v.note||''});
+  const cls=v=>v==='hai'?'ok':(v==='planned'?'pl':(v==='partial'?'pa':'no'));
+  const tag=(id,v)=>`<span class="s ${cls(v)}">${esc(nameOf(id))}</span>`;
+  const total=Object.keys(st).reduce((n,k)=>n+Object.values(st[k]).filter(v=>v==='hai').length,0);
+  document.getElementById('lead').textContent = D.patterns.length+' patterns, '+sites.length+' surfaces. '+total+' jagah pattern asli me live hai. Jahan zaroorat ho wahin lagana hai.';
   document.getElementById('rule').textContent = D.rule;
   document.getElementById('stamp').textContent = 'Aakhri update: '+(D.updated||'-');
-  const st=D.status||{};
   document.getElementById('patterns').innerHTML = D.patterns.map(p=>{
-    const on=Object.keys(st).filter(s=>st[s] && st[s][p.id]);
+    const of=w=>Object.keys(st).filter(s=>st[s]&&val(st[s][p.id]).s===w);
+    const chips=[...of('hai').map(s=>tag(s,'hai')),...of('partial').map(s=>tag(s,'partial')),...of('planned').map(s=>tag(s,'planned'))];
     return `<div class="p"><b>${esc(p.name)}</b><span>${esc(p.what)}</span>
-      <div class="sites">${on.length? on.map(s=>`<span class="s ok">${esc(s)}</span>`).join('') : '<span class="s">abhi kisi site par nahi</span>'}</div></div>`;
+      <div class="sites">${chips.length?chips.join(''):'<span class="s">abhi kahin nahi</span>'}</div></div>`;
   }).join('');
-  document.getElementById('table').innerHTML = '<table><tr><th>Site</th><th>Kitne lage</th><th>Kaun se</th></tr>'+
-    D.sites.map(s=>{
-      const got=Object.keys(st[s]||{});
-      const names=got.map(id=>{const p=D.patterns.find(x=>x.id===id);return p?p.name:id});
-      return `<tr><td>${esc(s)}</td><td>${got.length}</td><td>${names.length?esc(names.join(', ')):'-'}</td></tr>`;
+  const notes=D.notes||{};
+  document.getElementById('table').innerHTML = '<table><tr><th>Surface</th><th>Hai</th><th>Partial</th><th>Planned</th><th>Nahi</th><th>Kaun se</th></tr>'+
+    sites.map(s=>{
+      const m=st[s.id]||{};
+      const g=w=>Object.keys(m).filter(k=>val(m[k]).s===w);
+      const hai=g('hai'),pa=g('partial'),pl=g('planned'),no=g('nahi');
+      const nm=a=>a.map(patOf).join(', ');
+      return `<tr><td>${esc(s.name)}${notes[s.id]?`<span class="note">${esc(notes[s.id])}</span>`:''}</td>`+
+        `<td class="n" style="color:${hai.length?'#1f9d55':'#7a6b60'}">${hai.length}</td>`+
+        `<td class="n" style="color:${pa.length?'#1d4ed8':'#7a6b60'}">${pa.length}</td>`+
+        `<td class="n" style="color:${pl.length?'#b25e09':'#7a6b60'}">${pl.length}</td>`+
+        `<td class="n">${no.length}</td>`+
+        `<td>${hai.concat(pa,pl).length?esc([hai.length?'hai: '+nm(hai):'',pa.length?'partial: '+nm(pa):'',pl.length?'planned: '+nm(pl):''].filter(Boolean).join(' | ')):'-'}</td></tr>`;
     }).join('')+'</table>';
 })();
 </script>

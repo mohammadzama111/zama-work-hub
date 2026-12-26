@@ -114,39 +114,321 @@
   }
  ],
  "sites": [
-  "Zama Core",
-  "Zama Studio",
-  "Husaini Library",
-  "Jarvis",
-  "Zama OS",
-  "Work Hub",
-  "Master",
-  "MZ Player",
-  "Ustad",
-  "Zama Share",
-  "Zama Edit",
-  "Street Empire"
+  {
+   "id": "core",
+   "name": "Zama Core launcher"
+  },
+  {
+   "id": "studio",
+   "name": "Zama Studio"
+  },
+  {
+   "id": "library",
+   "name": "Husaini Library"
+  },
+  {
+   "id": "jarvis",
+   "name": "Jarvis"
+  },
+  {
+   "id": "zamaos",
+   "name": "Zama OS"
+  },
+  {
+   "id": "workhub",
+   "name": "Zama Work Hub"
+  },
+  {
+   "id": "master",
+   "name": "Master screen"
+  },
+  {
+   "id": "mzplayer-site",
+   "name": "MZ Player site"
+  },
+  {
+   "id": "mzplayer-app",
+   "name": "MZ Player app"
+  },
+  {
+   "id": "ustad",
+   "name": "Ustad"
+  },
+  {
+   "id": "share-app",
+   "name": "Zama Share app"
+  },
+  {
+   "id": "share-site",
+   "name": "Zama Share site"
+  },
+  {
+   "id": "edit",
+   "name": "Zama Edit"
+  },
+  {
+   "id": "street",
+   "name": "Street Empire"
+  },
+  {
+   "id": "bio",
+   "name": "Bio site"
+  },
+  {
+   "id": "tools",
+   "name": "zama-tools"
+  }
  ],
  "status": {
-  "Zama Core": {},
-  "Zama Studio": {},
-  "Husaini Library": {},
-  "Jarvis": {},
-  "Zama OS": {},
-  "Work Hub": {
-   "chips": true,
-   "search": true
+  "master": {
+   "chips": "hai",
+   "empty": "hai",
+   "search": {
+    "s": "partial",
+    "note": "box hai, recent yaad nahi"
+   }
   },
-  "Master": {
-   "chips": true,
-   "empty": true,
-   "search": true
+  "workhub": {
+   "chips": "hai",
+   "search": {
+    "s": "partial",
+    "note": "box hai, recent yaad nahi"
+   },
+   "empty": "planned",
+   "tabbar": "nahi",
+   "sheet": "nahi",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "carousel": "nahi",
+   "skeleton": "nahi",
+   "toast": "nahi",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "sticky": "nahi",
+   "fab": "nahi",
+   "confirm": "nahi",
+   "accordion": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "nahi",
+   "inline": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
   },
-  "MZ Player": {},
-  "Ustad": {},
-  "Zama Share": {},
-  "Zama Edit": {},
-  "Street Empire": {}
+  "core": {
+   "tabbar": "hai",
+   "sheet": "hai",
+   "sticky": "hai",
+   "chips": "hai",
+   "search": {
+    "s": "partial",
+    "note": "box hai, recent nahi"
+   },
+   "skeleton": "planned",
+   "toast": "planned",
+   "empty": "planned",
+   "pull": "planned",
+   "offline": "planned",
+   "longpress": "planned",
+   "haptics": "planned",
+   "inline": "planned",
+   "confirm": "planned",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "fab": "nahi",
+   "drag": "nahi",
+   "carousel": "nahi",
+   "swipe": "nahi",
+   "accordion": "nahi",
+   "coach": "nahi"
+  },
+  "mzplayer-site": {
+   "chips": "hai",
+   "inline": "hai",
+   "toast": "hai",
+   "skeleton": "planned",
+   "empty": "planned",
+   "confirm": "planned",
+   "search": "planned"
+  },
+  "mzplayer-app": {
+   "tabbar": "planned",
+   "sheet": "planned",
+   "longpress": "planned",
+   "chips": "planned",
+   "search": "planned",
+   "empty": "planned",
+   "offline": "planned",
+   "inline": "planned",
+   "haptics": "planned",
+   "skeleton": "planned",
+   "swipe": "planned",
+   "sticky": "planned",
+   "coach": "planned",
+   "carousel": "nahi",
+   "speeddial": "nahi",
+   "stepper": "nahi",
+   "drag": "nahi",
+   "accordion": "nahi",
+   "pull": "nahi"
+  },
+  "share-app": {
+   "tabbar": "hai",
+   "empty": "hai",
+   "accordion": "hai",
+   "stepper": "hai",
+   "inline": "hai",
+   "confirm": {
+    "s": "partial",
+    "note": "do-tap confirm, sheet nahi"
+   },
+   "sheet": "nahi",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "carousel": "nahi",
+   "skeleton": "nahi",
+   "toast": "nahi",
+   "speeddial": "nahi",
+   "sticky": "nahi",
+   "chips": "nahi",
+   "fab": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "nahi",
+   "search": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
+  },
+  "share-site": {
+   "tabbar": "nahi",
+   "sheet": "nahi",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "carousel": "nahi",
+   "skeleton": "nahi",
+   "toast": "nahi",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "empty": "nahi",
+   "sticky": "nahi",
+   "chips": "nahi",
+   "fab": "nahi",
+   "confirm": "nahi",
+   "accordion": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "nahi",
+   "inline": "nahi",
+   "search": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
+  },
+  "bio": {},
+  "zamaos": {
+   "accordion": "hai",
+   "empty": "hai",
+   "search": {
+    "s": "partial",
+    "note": "search hai, recent nahi"
+   },
+   "tabbar": "nahi",
+   "sheet": "nahi",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "carousel": "nahi",
+   "skeleton": "planned",
+   "toast": "planned",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "sticky": "planned",
+   "chips": "nahi",
+   "fab": "nahi",
+   "confirm": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "nahi",
+   "inline": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
+  },
+  "tools": {
+   "tabbar": "hai",
+   "sticky": "hai",
+   "empty": "hai",
+   "sheet": "planned",
+   "swipe": "nahi",
+   "pull": "planned",
+   "carousel": "nahi",
+   "skeleton": "nahi",
+   "toast": "nahi",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "chips": "nahi",
+   "fab": "nahi",
+   "confirm": "nahi",
+   "accordion": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "planned",
+   "inline": "nahi",
+   "search": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
+  },
+  "jarvis": {
+   "tabbar": "hai",
+   "sheet": "hai",
+   "toast": "hai",
+   "empty": "hai",
+   "sticky": "hai",
+   "chips": "hai",
+   "offline": "hai",
+   "coach": {
+    "s": "partial",
+    "note": "sirf ek first-run card"
+   },
+   "skeleton": "planned",
+   "search": "planned",
+   "confirm": "planned",
+   "haptics": "planned",
+   "inline": "planned",
+   "longpress": "planned",
+   "swipe": "planned",
+   "carousel": "nahi",
+   "speeddial": "nahi",
+   "fab": "nahi",
+   "stepper": "nahi",
+   "accordion": "nahi",
+   "pull": "nahi",
+   "drag": "nahi"
+  },
+  "library": {
+   "toast": "hai",
+   "empty": "hai",
+   "offline": "hai",
+   "chips": "hai",
+   "search": "hai",
+   "confirm": "hai",
+   "carousel": "hai",
+   "skeleton": "planned",
+   "sticky": "planned",
+   "inline": {
+    "s": "partial",
+    "note": "kamzor, optional"
+   },
+   "tabbar": "nahi",
+   "sheet": "nahi",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "fab": "nahi",
+   "accordion": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "coach": "nahi",
+   "haptics": "nahi"
+  }
  },
  "asked": {
   "Zama Core": {
@@ -197,5 +479,30 @@
    "sent": "26 Dec 2026",
    "by": "master"
   }
+ },
+ "key": {
+  "hai": "code ya live page me mila (kisne dekha, surface ke note me)",
+  "partial": "aadha hai - poora nahi",
+  "planned": "agent ne kaha karega, live nahi hua",
+  "nahi": "agent ne mana kiya ya fit nahi"
+ },
+ "sources": {
+  "MZ Player": "MZ Player agent ka jawab, 26 Dec 2:42 PM (main ke through)",
+  "Master": "maine khud code padha",
+  "Work Hub": "maine khud code padha"
+ },
+ "notes": {
+  "core": "Core agent ne shell.enc ke bahar ka code padha (26 Dec 2:42 PM). 10 patterns ban rahe hain.",
+  "workhub": "Hub agent ka jawab (26 Dec). Data deploy par bake hota hai, is liye skeleton ka matlab nahi; hub desktop par bhi khulta hai.",
+  "share-site": "Static download page - yahan pattern lagana bekaar.",
+  "bio": "Static portfolio - yahan pattern dikhawa ho jayega, is liye khaali.",
+  "master": "Master page ka code maine khud padha.",
+  "mzplayer-site": "MZ Player agent ka jawab (26 Dec).",
+  "mzplayer-app": "MZ Player agent ka jawab (26 Dec). Swipe baad me.",
+  "share-app": "Zama Share agent ne 0.8.2 ka code aur live site dekhi.",
+  "zamaos": "Maine khud live page me check kiya: 5 <details> \"Poora padho\" (accordion) + \"kuch nahi mila\" (empty). Search/recent ka baaki hissa agent ke audit se.",
+  "tools": "Maine khud live page me check kiya: \"kuch nahi mila\" + position:sticky. Tab bar agent ke audit se.",
+  "jarvis": "Jarvis agent ne source se check kiya (26 Dec). 45 s Agnes wait par skeleton chahiye.",
+  "library": "Husaini Library agent ne shipped index.html se check kiya (26 Dec). Skeleton + sticky search kal ke site440 build me."
  }
 }
