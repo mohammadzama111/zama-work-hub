@@ -680,6 +680,36 @@
    "search": "nahi",
    "coach": "nahi",
    "haptics": "nahi"
+  },
+  "ustad": {
+   "tabbar": "hai",
+   "sheet": "hai",
+   "swipe": "nahi",
+   "pull": "nahi",
+   "carousel": "nahi",
+   "skeleton": "nahi",
+   "toast": "hai",
+   "stepper": "nahi",
+   "speeddial": "nahi",
+   "empty": "hai",
+   "sticky": "hai",
+   "chips": {
+    "s": "hai",
+    "note": "sirf suggestion chips - result filters nahi"
+   },
+   "fab": "nahi",
+   "confirm": "nahi",
+   "accordion": "nahi",
+   "drag": "nahi",
+   "longpress": "nahi",
+   "offline": "nahi",
+   "inline": "nahi",
+   "search": {
+    "s": "partial",
+    "note": "autocomplete hai + recent drawer tab, par search suggestions me recent nahi"
+   },
+   "coach": "nahi",
+   "haptics": "nahi"
   }
  },
  "asked": {
@@ -764,6 +794,7 @@
   "archive-app": "Website APKs agent ka audit.",
   "ustad-app": "Website APKs agent ka audit (Ustad-e-Sheri app).",
   "badmaash-app": "Website APKs agent: koi pattern nahi.",
-  "studio-app": "Website APKs agent ka audit (app side). Studio site ka audit alag se aayega."
+  "studio-app": "Website APKs agent ka audit (app side). Studio site ka audit alag se aayega.",
+  "ustad": "Ustad-e-Sheri agent ne live page + app.js/ui.js/styles.css se verify kiya (26 Dec). Tab bar top mode picker hai, bottom nav nahi."
  }
 }
