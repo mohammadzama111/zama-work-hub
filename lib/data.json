@@ -654,6 +654,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Master screen (26 Dec, 1:15 AM)",
+     "value": "Zama OS ke public page par ek Master card aur /master.html hai - wo sirf 'private hai' page hai, usme kaam ki ek line nahi. Asli list Work Hub par hai: /master.html - wahi Work Hub password (sessionStorage 'zwh'), data /api/master se aata hai (password check lib/hash.txt se, 8 try/min limit, bina password 401). List 84 kaam dikhati hai (122 open me se 38 purane Zama City kaam rebuild ke neeche children hain), 52 chal rahe, 6 atke, 27 khule, 27 agent. Har kaam par kaun/aakhri haal/agla step, atke par 'kyun atka' bhi. Deploy: zamaos aur hub dono Vercel API se (git se juda nahi) - isliye har zamaos deploy me ZamaOS-1.5.apk saath rakhna padta hai; 26 Dec 1:26 par bina APK wale deploy se download 404 hua tha, APK agent ne theek kiya, ab deploy.py me APK hamesha hai aur deploy ke baad sha check hota hai."
+    },
+    {
      "label": "Landing page ka koi source nahi tha (21 Dec)",
      "value": "zamaos.vercel.app ek chhota landing page hai (5,116 bytes, sirf HTML, koi alag CSS/JS nahi) jo ZamaOS-1.5.apk aur GitHub Pages wale app par bhejta hai. Iska koi repo nahi hai - zamaos, zama-os, zama-os-app, zama-os-site, zamaos-site sab 404. Aaj ise deployment se capture kiya: zamaos-recovered-20261221.zip, Drive id 1Tj_dkqy-vpZRSu3BKJVr8olSgkTRUyNB, index.html sha256 16a18e39..., APK sha256 0d09ae01.... README me saaf likha hai ki ye recovered copy hai, original source nahi. App khud WebView shell hai: APK ke andar assets/site/auto.js zama-tools repo ke auto.js se byte-for-byte same hai, isliye web hissa repo se wapas ban sakta hai. Drive me jo 'zama-os-app-1.3-source.zip' tha wo source nahi, unpacked APK tha; ab uska naam 'NOT-SOURCE - unpacked APK 1.3 (build output, not a Gradle project)' hai."
     },
@@ -706,6 +710,10 @@
     {
      "label": "Zama OS site",
      "href": "https://zamaos.vercel.app/"
+    },
+    {
+     "label": "Master list (Work Hub login)",
+     "href": "https://zama-work-hub.vercel.app/master.html"
     }
    ],
    "notes": [
@@ -3908,7 +3916,7 @@
    "backup": "Backup darj nahi (24 Dec)"
   }
  ],
- "updated": "25 Dec 2026",
+ "updated": "26 Dec 2026",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [

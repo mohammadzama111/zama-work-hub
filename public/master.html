@@ -21,8 +21,8 @@ h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
 #login input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#fff;width:100%}
 .err{color:var(--red);font-size:14px;margin-top:8px;min-height:20px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .stat b{display:block;font-size:22px;line-height:1.1}
 .stat span{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
@@ -37,9 +37,16 @@ h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
 .b-run{color:var(--green);background:#e9f7ee;border-color:#cbe9d6}
 .b-stuck{color:var(--red);background:#fdeceb;border-color:#f5cdc9}
 .b-open{color:var(--mu);background:var(--bg2);border-color:var(--line)}
+.b-pause{color:#8a5a12;background:#fff4dd;border-color:#e8d3a5}
 .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-top:6px}
 .stale{color:var(--amber);font-weight:650}
+.grp{color:#8b1e3f;font-weight:650}
+.kids{margin-top:8px;font-size:13.5px;color:#4a3b31}
+.kids summary{cursor:pointer;color:var(--gold);font-weight:650}
+.kids ul{margin:8px 0 0;padding-left:18px}
+.kids li{margin:3px 0}
 .haal{margin-top:7px;font-size:14px;color:#4a3b31}
+.kyun{margin-top:6px;font-size:13.5px;color:#8a5a12}
 .step{margin-top:7px;font-size:14px;color:var(--tx)}
 .step b{color:var(--gold)}
 h2{font-size:18px;margin:26px 0 10px}
@@ -71,6 +78,7 @@ h2{font-size:18px;margin:26px 0 10px}
       <div class="stat"><b id="s-total">0</b><span>Kul kaam</span></div>
       <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
       <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
+      <div class="stat"><b id="s-ruka" style="color:var(--amber)">0</b><span>Ruke</span></div>
       <div class="stat"><b id="s-open">0</b><span>Khule</span></div>
     </div>
     <div class="toolbar">
@@ -79,6 +87,8 @@ h2{font-size:18px;margin:26px 0 10px}
       <button class="chip" data-f="chal raha">Chal rahe</button>
       <button class="chip" data-f="atka">Atke</button>
       <button class="chip" data-f="khula">Khule</button>
+      <button class="chip" data-f="ruka">Ruke (owner ne roka)</button>
+      <button class="chip" data-f="purana">Purane (V1)</button>
     </div>
     <div id="list"></div>
     <h2>Kaun kar raha hai</h2>
@@ -99,19 +109,22 @@ async function load(pw){
   return true;
 }
 function ago(d){if(d==null)return 'koi update nahi';if(d<=0)return 'aaj update';if(d===1)return 'kal update';return d+' din pehle update'}
-function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':'b-open');return `<span class="badge ${c}">${esc(s)}</span>`}
+function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':(s==='ruka'?'b-pause':'b-open'));return `<span class="badge ${c}">${esc(s)}</span>`}
 function render(){
   const rows=DATA.works.filter(w=>{
-    if(FILTER!=='all'&&w.state!==FILTER)return false;
+    if(FILTER==='purana'){if(w.group!=='purana')return false;}
+    else if(FILTER!=='all'&&w.state!==FILTER)return false;
     if(!Q)return true;
     return (w.title+' '+w.step+' '+w.haal+' '+w.who).toLowerCase().includes(Q);
   });
   $('#list').innerHTML = rows.length? rows.map(w=>`
     <div class="card">
       <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
-      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.stale?'<span class="stale">purana</span>':''}</div>
+      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">purana</span>':''}</div>
       ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
+      ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
       <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
+      ${w.kids?`<details class="kids"><summary>${w.kids.length} andar ke kaam (rebuild ke neeche)</summary><ul>${w.kids.map(k=>`<li>${esc(k.title)}</li>`).join('')}</ul></details>`:''}
     </div>`).join('') : '<div class="empty">Is filter me kuch nahi mila.</div>';
 }
 function show(){
@@ -119,7 +132,8 @@ function show(){
   const c=DATA.counts;
   $('#s-total').textContent=c.total; $('#s-run').textContent=c['chal raha'];
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
-  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent. Chal raha = koi agent laga hua hai. Atka = kisi doosre kaam ka intezar, ya 28 din se koi haath nahi laga.`;
+  const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
+  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent (${c.kids} purane kaam Zama City rebuild ke neeche). Chal raha = koi agent laga hua hai. Atka = kisi doosre kaam ka intezar, ya 28 din se koi haath nahi laga.`;
   $('#agents').innerHTML=DATA.agents.map(a=>`<div class="agent"><div class="n">${esc(a.name)}<span>${a.todos.length} kaam</span></div><div class="c">${a.todos.length}</div></div>`).join('');
   $('#stamp').textContent='List bani: '+(DATA.generated||'');
   render();
