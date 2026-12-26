@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent tools - Impeccable aur Craft Anything</title>
+<style>
+:root{--bg:#081712;--card:#0f2a21;--line:#1f4536;--gold:#e8c06a;--text:#eef5f1;--dim:#95ada2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 8px;color:var(--gold)}
+p{margin:8px 0}code{background:#0b211a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:14px}
+a{color:var(--gold)}ul{padding-left:20px}li{margin:4px 0}
+.note{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;color:var(--dim);font-size:14px;margin:16px 0}
+</style></head><body><main>
+<h1>Agent tools - ek hi sach (26 December 2026)</h1>
+
+<p>Ye file hi wo jagah hai jahan se har agent ye do tools padhe. Kai copies mat banao.</p>
+<p>Owner ka rule (26 Dec 2026): "Bahot kaam ka hai isko sabne use karo."</p>
+
+<h2>1. Impeccable - UI ki bhasha aur checker</h2>
+
+<ul>
+<li>Repo: <a href="https://github.com/pbakaus/impeccable">https://github.com/pbakaus/impeccable</a> (Apache-2.0, 131,175 stars, aakhri push 26 Dec 2026)</li>
+<li>Kya karta hai: UI ka design vocabulary - "bolder karo", "polish karo" jaise shabdon ko kaam me badalta hai; <code>critique</code> design ko score karta hai; <code>audit</code> accessibility/performance/responsive check karta hai; 63 deterministic rules AI-slop pakadte hain (bina LLM, bina API key).</li>
+<li>Kaise chalayein (agent ke liye, 10 second):</li>
+<li style="list-style:none"><code>npx --yes impeccable detect <url-ya-file-ya-folder></code></li>
+<li style="list-style:none">Output: <code>[rule-name] kya galat hai + kyun</code> aur "N anti-patterns found". Advisory alag section me.</li>
+<li>Input: ek live URL, ek HTML file, ya folder.</li>
+<li>Output: text list, har line me rule ka naam + asli value (jaise 10.5px, 3.7:1) + wajah.</li>
+<li>Time: ek page ~5-20 second. Koi key, koi account, koi signup nahi.</li>
+<li>Kab use karo: har UI kaam se pehle aur baad me. Pehle = kya galat hai; baad = theek hua ya nahi.</li>
+<li>Kya NAHI karta: khud design nahi banata; sirf batata hai aur (agent ke andar) playbook deta hai. <code>npx impeccable install</code> se skills coding tool me daal sakte hain, par yahan hum sirf <code>detect</code> use karte hain.</li>
+</ul>
+
+<p>Pehli baar chalane par jo asli cheezein mili (26 Dec, yehi iska proof hai):</p>
+<ul>
+<li>zamaos.vercel.app: 3 jagah 10.5px functional text (Tools/Live/Broken), placeholder contrast 4.49:1 (4.5 chahiye), ek button text 4.2:1</li>
+<li>zama-tools: 3 placeholder 3.7:1, aur h1 ke baad seedha h3 (h2 chhoot gaya)</li>
+<li>zamacity: 3 JS errors (WebGL context, "crowd is not defined", "shadowTex before initialization")</li>
+<li>bio site: purple gradient, gradient text, 3.6:1 contrast, Inter 86% text</li>
+</ul>
+
+<h2>2. Craft Anything - kisi bhi software ko samajhna aur apna banana</h2>
+
+<ul>
+<li>Repo: <a href="https://github.com/storytold/craft-anything">https://github.com/storytold/craft-anything</a> (MIT OR Apache-2.0, 56,115 stars, aakhri push 26 Dec 2026, early alpha)</li>
+<li>Kya karta hai: ek target (website/app/game) par point karo, wo asli tools se usko padhta hai (pages, code, files), ek coding agent se naya project banwata hai, phir original se compare karke batata hai kya match nahi hua, aur refine karta hai.</li>
+<li>Do modes: <b>Clean room</b> (default - andar ka code nahi padhta, sirf jo dikhta hai) aur <b>Deep</b> (code/files bhi padhta hai).</li>
+<li>Kaise chalayein (owner ke computer par, agent ke sandbox me nahi):</li>
+<li style="list-style:none">- Desktop app: <code>git clone <a href="https://github.com/storytold/craft-anything">https://github.com/storytold/craft-anything</a> && cd craft-anything && cargo run --release -p craft-anything</code></li>
+<li style="list-style:none">- CLI: <code>cargo install --path apps/craft-anything-cli</code> (command: <code>craft-anything-cli</code>)</li>
+<li style="list-style:none">- Ya release se zip: <a href="https://github.com/storytold/craft-anything/releases">https://github.com/storytold/craft-anything/releases</a></li>
+<li>Zaroori: Rust 1.97+ aur ek coding agent (Claude Code sabse pehle supported; Codex/Copilot bhi). API keys (Anthropic/OpenAI/OpenRouter/xAI) sirf sawal-jawab ke liye.</li>
+<li>Input: target ka address + "kya banana hai" ek line me.</li>
+<li>Output: naya project + check list (kya match nahi hua, kitna % milta hai).</li>
+<li>Time: ek chhote project par minutes se lekar aadhe ghante tak (alpha hai).</li>
+<li>Kab use karo: jab kisi maujooda site/app/game ko samajh kar uske jaisa apna banana ho.</li>
+<li>SAAF BAAT: hamare agent sandbox me Rust aur coding-agent CLI nahi hai, isliye yahan maine ise CHALAYA NAHI. Jo likha hai wo repo ke README se hai, aur "chalaya" ka daava nahi hai. Ise owner ke computer par chalana hoga.</li>
+</ul>
+
+<h2>Niyam</h2>
+
+<p>1. UI ka koi bhi kaam: pehle <code>npx --yes impeccable detect <url></code> chalao, findings ko fix karo, phir dobara chalao.</p>
+<p>2. Kisi software ko samajhna/banana ho: Craft Anything pehla raasta (owner ke computer par), phir hi haath se reverse-engineering.</p>
+<p>3. Jo test nahi kiya, "chal raha hai" mat likho. Jo key/signup maange, pehle owner ko batao.</p>
+
+<p class="note">Ye page 26 December 2026 ko bana. Owner ka rule: ye do tools har agent ke liye default hain - UI ke kaam me pehle Impeccable, aur kisi software ko samajhne/banane me pehle Craft Anything.</p>
+</main></body></html>
