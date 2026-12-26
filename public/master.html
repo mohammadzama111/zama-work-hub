@@ -21,7 +21,7 @@ h1{font-size:30px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
 #login input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:650;cursor:pointer;background:var(--gold);color:#fff;width:100%}
 .err{color:var(--red);font-size:14px;margin-top:8px;min-height:20px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 16px}
 @media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .stat b{display:block;font-size:22px;line-height:1.1}
@@ -79,6 +79,7 @@ h2{font-size:18px;margin:26px 0 10px}
       <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
       <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
       <div class="stat"><b id="s-ruka" style="color:var(--amber)">0</b><span>Ruke</span></div>
+      <div class="stat"><b id="s-band" style="color:var(--mu)">0</b><span>Band</span></div>
       <div class="stat"><b id="s-open">0</b><span>Khule</span></div>
     </div>
     <div class="toolbar">
@@ -87,9 +88,11 @@ h2{font-size:18px;margin:26px 0 10px}
       <button class="chip" data-f="chal raha">Chal rahe</button>
       <button class="chip" data-f="atka">Atke</button>
       <button class="chip" data-f="khula">Khule</button>
-      <button class="chip" data-f="ruka">Ruke (owner ne roka)</button>
+      <button class="chip" data-f="ruka">Ruke</button>
+      <button class="chip" data-f="band">Band</button>
       <button class="chip" data-f="purana">Purane (V1)</button>
     </div>
+    <div id="delta"></div>
     <div id="list"></div>
     <h2>Kaun kar raha hai</h2>
     <div id="agents"></div>
@@ -109,7 +112,7 @@ async function load(pw){
   return true;
 }
 function ago(d){if(d==null)return 'koi update nahi';if(d<=0)return 'aaj update';if(d===1)return 'kal update';return d+' din pehle update'}
-function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':(s==='ruka'?'b-pause':'b-open'));return `<span class="badge ${c}">${esc(s)}</span>`}
+function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':((s==='ruka'||s==='band')?'b-pause':'b-open'));return `<span class="badge ${c}">${esc(s)}</span>`}
 function render(){
   const rows=DATA.works.filter(w=>{
     if(FILTER==='purana'){if(w.group!=='purana')return false;}
@@ -132,7 +135,12 @@ function show(){
   $('#s-total').textContent=c.total; $('#s-run').textContent=c['chal raha'];
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
+  const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
   $('#lead').textContent=`${c.total} kaam, ${c.agents} agent (${c.kids} purane kaam Zama City rebuild ke neeche). Chal raha = koi agent laga hua hai. Atka = kisi doosre kaam ka intezar, ya 28 din se koi haath nahi laga.`;
+  const dl=DATA.delta||{};
+  const bits=[];
+  if(dl.since){ bits.push('Pichhli baar se ab tak: '+(dl.naye&&dl.naye.length?dl.naye.length+' naya kaam':'koi naya kaam nahi')+(dl.badle&&dl.badle.length?', '+dl.badle.length+' kaam ka haal badla':'')+'.'); }
+  $('#delta').innerHTML = bits.length? `<div class="card" style="padding:10px 13px;font-size:13.5px;color:#4a3b31">${esc(bits.join(' '))}</div>` : '';
   $('#agents').innerHTML=DATA.agents.map(a=>`<div class="agent"><div class="n">${esc(a.name)}<span>${a.todos.length} kaam</span></div><div class="c">${a.todos.length}</div></div>`).join('');
   $('#stamp').textContent='List bani: '+(DATA.generated||'');
   render();
