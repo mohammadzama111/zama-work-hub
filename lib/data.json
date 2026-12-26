@@ -2898,6 +2898,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "UI patterns tracker (26 Dec, 2:44 PM)",
+     "value": "Owner ke naye rule par 22 UI patterns x 25 surface ka tracker: naya page /ui-patterns.html aur GET /api/ui-patterns (bina password - isme owner ka koi data nahi, sirf pattern aur site ke naam), footer me link. Har pattern ka haal chaar state me: hai (code ya live page me mila, surface ke note me likha kisne dekha), partial (aadha), planned (agent ne kaha karega), nahi (agent ne mana kiya). Abhi 66 jagah live, 7 partial, 42 planned. 6 project agents ka audit andar hai (Core, Work Hub, MZ Player site+app, Zama Share app+site, Husaini Library site+app, Improvement engine zamaos+zama-tools, Jarvis, Ustad-e-Sheri, aur Website APKs agent ke 9 app). Zama Studio site, Street Empire, Zama Edit aur Bio site ka jawab bacha hai. Ye sab repo me hai, live page deploy queue me hai - live abhi cf6617d par hai."
+    },
+    {
      "label": "Aaj ka deploy (26 Dec, 10:58 AM)",
      "value": "Hub commit cf6617d par live hai: GATE.txt aur GATE-NOTES.md repo se hataye gaye (dono sirf notes the, koi code unhe padhta nahi tha), aur bridge band kar diya gaya - purana leaked token ab 401 deta hai, naya 302. master.html par Master ka content verify hua. Ek baat: /version.txt ab gate ke peeche hai, bina login 401 deta hai, is liye hub ka build stamp bahar se padha nahi ja sakta - deploy ka proof deployment id aur page ke bytes hain."
     },
@@ -2966,6 +2970,10 @@
     {
      "label": "Work Hub",
      "href": "https://zama-work-hub.vercel.app"
+    },
+    {
+     "label": "UI patterns",
+     "href": "/ui-patterns.html"
     }
    ],
    "notes": [
