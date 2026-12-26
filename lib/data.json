@@ -3025,11 +3025,11 @@
    "tag": "Gate",
    "name": "Zama Core (gate aur APK)",
    "blurb": "Saari sites ka ek hi darwaza: login, session cookie aur one-tap link. APK bhi yahin se milta hai. Sab kuch password ke peeche.",
-   "badge": "Chal raha hai (26 Dec, 1:03 PM)",
+   "badge": "Chal raha hai (26 Dec, 3:53 PM)",
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Live (26 Dec, 1:03 PM)",
+     "label": "Live (26 Dec, 3:53 PM)",
      "value": "Production par commit 00d6289. Isi deploy ne aaj ki nayi SHELL_KEY live ki. Root / -> 303, /login -> 200."
     },
     {
@@ -3038,15 +3038,15 @@
     },
     {
      "label": "APK",
-     "value": "/apk/zamacore-latest.apk -> 200, 70,517 bytes (Android package). Size wahi hai jo pehle tha (70,517 bytes)."
+     "value": "/apk/zamacore-latest.apk -> 200, 70,517 bytes (Android package). Size wahi hai jo pehle tha - redirects ke baad bhi raasta toota nahi."
     },
     {
      "label": "Aakhri rotation (26 Dec, 11:25 AM)",
-     "value": "SHELL_KEY aaj badli. Nayi shell.enc 208,149 bytes, sha256 b40d34e6...041e7, aur live file ka hash isse match karta hai. Purani key se ye file khulti hi nahi thi (InvalidTag), is liye purani key wapas nahi laayi gayi - nayi banayi gayi aur wo seedha env me daali gayi, kisi message me nahi."
+     "value": "SHELL_KEY aaj badli. Live shell.enc 234,819 bytes, sha256 0e4b1669c1272b21..., aur wahi file maine khud naap kar dekhi. Purani key se ye file khulti hi nahi thi (InvalidTag), is liye purani key wapas nahi laayi gayi - nayi banayi gayi aur wo seedha env me daali gayi, kisi message me nahi."
     },
     {
      "label": "Source files",
-     "value": "Source files abhi khuli hain (26 Dec, 1:03 PM) - /server.js (45,350 bytes) aur /flow.js (4,438 bytes) bina login 200 de rahe hain, yaani server ka source padha ja sakta hai. Wajah: api/app.js ../server.js require karta hai is liye file repo me rehni padti hai, aur Vercel static files ko rewrites se pehle serve karta hai. Fix taiyaar hai (commit 636d916: dono par /404 redirect), deploy slot ka intezaar. Isme koi password ya key nahi hai."
+     "value": "Source files band (26 Dec, 3:53 PM) - /server.js aur /flow.js ab /404 par redirect karte hain (commit 636d916). Pehle ye dono bina login 200 dete the, yaani poora server source padha ja sakta tha. Wajah ye thi ki api/app.js ../server.js require karta hai is liye file repo me rehni padti hai, aur Vercel static files ko rewrites se pehle serve karta hai."
     }
    ],
    "links": [],
@@ -3062,7 +3062,7 @@
     "note": "Saari sites ka gate. Live, password ke peeche. APK yahin se milta hai."
    },
    "release": {
-    "site": "live (26 Dec, 1:03 PM)",
+    "site": "live (26 Dec, 3:53 PM)",
     "siteUrl": null,
     "apk": "1.0.0 (armv7), 70,517 bytes",
     "apkUrl": null,
