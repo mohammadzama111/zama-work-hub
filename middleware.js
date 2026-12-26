@@ -1,7 +1,8 @@
 // Zama Core gate: bina login kuch nahi khulta. Sirf Zama Core ke login se aata token chalta hai.
 // Ek hi chaabi, sab sites par: yahi value zama-core bhi use karta hai (wahan code default se aati hai).
 // Secret env se aata hai: CORE_GATE_SECRET. zama-core aur hub dono me bilkul same value honi chahiye.
-const SECRET=process.env.CORE_GATE_SECRET||'';
+// Bridge: naya secret + purana (CORE_GATE_SECRET_OLD) dono maane, taaki rotation ke waqt koi lockout na ho.
+const SECRETS=[process.env.CORE_GATE_SECRET,process.env.CORE_GATE_SECRET_OLD].filter(Boolean);
 const SITE='zama-work-hub.vercel.app';
 const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
@@ -9,9 +10,9 @@ const MAXAGE=60*60*24*30;
 
 export const config={matcher:'/((?!apk/|api/|icons/).*)'};
 
-async function hmac(msg){
-  if(!SECRET)throw new Error('CORE_GATE_SECRET missing - env set karo (purane secret par fallback nahi hai)');
-  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+async function hmac(msg,secret){
+  if(!secret)throw new Error('gate secret missing - CORE_GATE_SECRET env set karo (code me koi default nahi)');
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));
   return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
@@ -25,7 +26,9 @@ async function valid(tok){
   const i=tok.indexOf('.');if(i<1)return false;
   const exp=tok.slice(0,i),sig=tok.slice(i+1);
   if(!/^\d+$/.test(exp)||Number(exp)<Date.now())return false;
-  return (await hmac(SITE+'|'+exp))===sig;
+  if(!SECRETS.length)throw new Error('gate secret missing - CORE_GATE_SECRET env set karo');
+  for(const s of SECRETS){ if((await hmac(SITE+'|'+exp,s))===sig) return true; }
+  return false;
 }
 
 export default async function middleware(req){
