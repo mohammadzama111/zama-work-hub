@@ -387,12 +387,16 @@
       "tag": "LightKhel",
       "name": "LightKhel (Light Wars)",
       "blurb": "Phone par AR light-tag game - asli jagah par camera ke saath khelo. Godot me banta hai, APK seedha GitHub Pages se.",
-      "badge": "APK 0.1.6 live (26 Dec, versionCode 7)",
+      "badge": "APK 0.1.8 live (26 Dec 18:12, versionCode 9)",
       "linksTitle": "Links",
       "state": [
         {
-          "label": "APK 0.1.6, 26 Dec 18:00",
-          "value": "GitHub Pages par live: mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.6-universal.apk - HTTP 200, content-type application/vnd.android.package-archive, 53,959,114 B, sha256 ccb806d1...adb2204 (download karke milaya, joda hua APK bhi wahi). versionName 0.1.6, versionCode 7, dono ABI (arm64-v8a + armeabi-v7a). Repo commit 6564bb1. Purani 0.1.3 file repo se hata di - ab 404."
+          "label": "APK 0.1.8, 26 Dec 18:12",
+          "value": "GitHub Pages par live: mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.8-universal.apk - HTTP 200, content-type application/vnd.android.package-archive, 53,977,243 B, sha256 0861d08c...8642e2 (download karke milaya). versionName 0.1.8, versionCode 9, dono ABI (arm64-v8a + armeabi-v7a). Repo commit 67276a6. Purani 0.1.6 file hata di - ab 404. 0.1.7 skip hui (uske screenshots me dialog ke button panel se bahar nikal rahe the)."
+        },
+        {
+          "label": "0.1.8 me kya theek hua",
+          "value": "Dialog ke andar ke button ab panel ke andar rehte hain (inside_panel audit har dialog par), pause menu aur camera modal ke bahar nikle button theek kiye, tutorial overlay ab dikhta hai. Ye build abhi phone par test nahi hua."
         },
         {
           "label": "Source",
@@ -427,20 +431,20 @@
       "code": null,
       "st": {
         "k": "progress",
-        "label": "APK 0.1.6 live, phone par test baaki",
+        "label": "APK 0.1.8 live, phone par test baaki",
         "start": "26 Dec 2026",
         "end": "",
         "eta": "",
         "pct": null,
-        "note": "0.1.6 me buttons/icons fix; user ka phone test abhi nahi hua."
+        "note": "0.1.8 me dialog layout fix; user ka phone test abhi nahi hua."
       },
       "release": {
         "site": "https://mohammadzama111.github.io/lightkhel/",
         "siteUrl": "https://mohammadzama111.github.io/lightkhel/",
-        "apk": "0.1.6 (versionCode 7)",
-        "apkUrl": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.6-universal.apk",
+        "apk": "0.1.8 (versionCode 9)",
+        "apkUrl": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.8-universal.apk",
         "state": "live",
-        "note": "53,959,114 B, sha256 ccb806d1...adb2204, commit 6564bb1, 26 Dec 18:00 ko naapa."
+        "note": "53,977,243 B, sha256 0861d08c...8642e2, commit 67276a6, 26 Dec 18:12 ko naapa."
       }
     },
     {
