@@ -35,7 +35,10 @@ if (!counted) {
   process.exit(1);
 }
 
+// Sha build se: VERCEL_GIT_COMMIT_SHA. Env na mile (local build) to content hash, aur log me saaf.
+const commit = String(process.env.VERCEL_GIT_COMMIT_SHA || '').trim();
+const sha = commit ? commit.slice(0, 12) : h.digest('hex').slice(0, 12);
 const stamp = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
-const line = 'zama-work-hub ' + stamp + ' ' + h.digest('hex').slice(0, 12) + '\n';
+const line = 'zama-work-hub ' + stamp + ' ' + sha + '\n';
 fs.writeFileSync(path.join(root, 'public/version.txt'), line);
 console.log('wrote public/version.txt: ' + line.trim() + ' (' + counted + ' files)');

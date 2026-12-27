@@ -8,7 +8,7 @@ const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
 const MAXAGE=60*60*24*30;
 
-export const config={matcher:'/((?!apk/|app/|api/|icons/).*)'};
+export const config={matcher:'/((?!apk/|api/|icons/|version\.txt|app/version\.json).*)'};
 
 async function hmac(msg,secret){
   if(!secret)throw new Error('gate secret missing - CORE_GATE_SECRET env set karo (code me koi default nahi)');
