@@ -43,3 +43,24 @@ Pehli baar chalane par jo asli cheezein mili (26 Dec, yehi iska proof hai):
 1. UI ka koi bhi kaam: pehle `npx --yes impeccable detect <url>` chalao, findings ko fix karo, phir dobara chalao.
 2. Kisi software ko samajhna/banana ho: Craft Anything pehla raasta (owner ke computer par), phir hi haath se reverse-engineering.
 3. Jo test nahi kiya, "chal raha hai" mat likho. Jo key/signup maange, pehle owner ko batao.
+
+## Reel DgfPM8IoSM8 ke repos (27 Dec 2026 - reel se confirm kiya)
+
+Reel caption (pratham.codes, 3 Dec 2026) me chaar naam hain, GitHub link nahi: "1) T3 code 2) Impeccable 3) Craft Anything 4) Sherlock - All 4 are free and open source".
+GitHub par exact naam se sabse zyada star wala repo yahi hai (27 Dec 2026): pingdotgg/t3code (MIT), pbakaus/impeccable (Apache-2.0), storytold/craft-anything (Apache-2.0), sherlock-project/sherlock (MIT).
+Kaam ke do: **Impeccable** aur **Craft Anything**. T3 code chhoda (Claude subscription chahiye), Sherlock chhoda (Zama ke kisi kaam me nahi aata).
+
+### Impeccable - kaise chalana hai (yahi kaam karta hai)
+```
+npx --yes impeccable detect <url>                      # poora page, desktop 1280x800
+npx --yes impeccable detect --viewport 390x844 <url>   # PHONE ka pass - yahi sabse zaroori
+npx --yes impeccable detect --element ".btn.primary" <url>   # ek element naapo (contrast, target size)
+```
+- Koi account, key ya login nahi. Output me har finding ka rule, text aur (element mode me) asli contrast number aata hai.
+- `critique` aur `audit` CLI commands NAHI hain - wo coding agent ke andar chalne wale skills hain (`npx impeccable install` se lagte hain). Yahan coding-agent harness nahi hai, isliye maine sirf `detect` chalaya.
+- Kab use karo: koi bhi UI badalne se pehle aur baad me, aur har site par 390x844 par.
+
+### Craft Anything - abhi kisi agent ne nahi chalaya
+- Kya karta hai: kisi website/app/game ko dekh kar samajhta hai aur coding agent se naya version banwata hai. Engine pure Rust.
+- Chahiye: Rust build + computer par coding agent (Claude Code pehle). Is sandbox me dono nahi hain.
+- Isliye jab tak koi owner ke computer par chala kar na bata de, iske baare me "kaam karta hai" ka daava mat karo.
