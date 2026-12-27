@@ -181,9 +181,13 @@
       "tag": "Street Empire",
       "name": "Street Empire (new game, Zama City rebuild)",
       "blurb": "Tumhara naya 3D open-world game. Godot me, phase by phase ban raha hai.",
-      "badge": "Chal raha hai, 0.2.23 site aur itch par (25 Dec)",
+      "badge": "Chal raha hai, 0.2.26 site aur itch rows par (27 Dec)",
       "linksTitle": "Links",
       "state": [
+        {
+          "label": "0.2.26 live, site aur itch rows (27 Dec)",
+          "value": "Site page version.json = 0.2.26-armv7, versionCode 34, 164,704,765 B, sha256 8e5dda14cd5ea22a..., publishedAt 2026-12-27. Page ka ek hi .apk link HF file par jaata hai (206, total 164,704,765 B, application/vnd.android.package-archive). itch download rows: Version 0.2.26-armv7 aur Version 0.2.26-web. Purana 0.2.23 sirf itch description me bacha hai ('Current build: 0.2.23-armv7, 24 December 2026') - rebuild agent ke paas."
+        },
         {
           "label": "APK watch, 25 Dec 16:18",
           "value": "Page par ek hi .apk link hai: street-empire-0.2.23-armv7.apk (Hugging Face). Follow karke: 302 -> CDN, phir 206, content-type application/vnd.android.package-archive, content-range total 154,727,409 B - jo version.json ke size se bilkul match hai (sha256 8d3e7b63..., versionCode 31, publishedAt 2026-12-24). Filename ka version 0.2.23-armv7 aur version.json ka versionName wahi. Note: is release me sirf armv7 channel hai; universal aur arm64 channels version.json me nahi hain, is liye page bhi sirf ek link deta hai."
@@ -315,7 +319,7 @@
       ],
       "links": [
         {
-          "label": "Canonical page (site, 0.2.23 APK)",
+          "label": "Canonical page (site, 0.2.26 APK)",
           "href": "https://zamacity.vercel.app/street-empire.html"
         },
         {
@@ -378,12 +382,12 @@
         "note": "23 Dec 7:17 PM: site page (zamacity.vercel.app/street-empire.html) v0.2.20 deta hai; version.json 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, 154,693,560 B. 32-bit button GitHub release asset par jaata hai, universal aur arm64 Hugging Face par. Itch page kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Frame me purana dashboard upload 21654662 chalta hai - page khud likhta hai ki frame purana hai; browser zip download list me hai."
       },
       "release": {
-        "site": "0.2.23 (site page aur itch, 26 Dec tak wahi)",
+        "site": "0.2.26 (site page aur itch rows, 27 Dec)",
         "siteUrl": "https://zamacity.vercel.app/street-empire.html",
-        "apk": "0.2.20 armv7 + universal + arm64 (code 26)",
-        "apkUrl": "https://github.com/mohammadzama111/zama-apps/releases/download/street-empire-0.2.20/street-empire-0.2.20-armv7.apk",
+        "apk": "0.2.26 armv7 (code 34)",
+        "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/street-empire-builds/street-empire-0.2.26-armv7.apk",
         "state": "match",
-        "note": "23 Dec 7:17 PM par served output se padha, repo se nahi: version.json = 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, size 154693560, publishedAt 2026-12-23. street-empire.html (5,857 bytes) ka 32-bit button GitHub release asset par jaata hai; universal aur arm64 Hugging Face par. itch page (7:27 PM par padha) kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Browser build alag baat hai: page ke frame me purana dashboard upload chalta hai, aur page khud likhta hai ki frame purana hai - download list me street-empire-html5.zip current browser build hai."
+        "note": "27 Dec ko served output se padha, repo se nahi: version.json = 0.2.26-armv7, versionCode 34, sha256 8e5dda14cd5ea22a950b763c1e19f7b8ff73503075986476c646c1034986d17d, size 164704765, publishedAt 2026-12-27. street-empire.html ka .apk button HF par isi file par jaata hai (302 -> CDN, phir 206, content-type application/vnd.android.package-archive, total 164,704,765 B - version.json ke size se match). itch ke download rows ab 'Version 0.2.26-armv7' aur 'Version 0.2.26-web' dikhate hain; itch description me abhi bhi 'Current build: 0.2.23-armv7 (24 December 2026)' aur ek 0.2.23 HF link hai - wo page rebuild agent ke paas hai."
       }
     },
     {
