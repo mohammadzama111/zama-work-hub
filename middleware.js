@@ -81,7 +81,7 @@ export default async function middleware(req){
   /* API apna JSON khud deta hai - yahan se kabhi page/HTML nahi jayega.
      (Matcher bhi api/ chhod deta hai, par ye doosri deewar hai: matcher badle to bhi API na toote.) */
   if(path0==='/api'||path0.indexOf('/api/')===0)return;
-  if(path0==='/privacy'||path0==='/privacy.html'||path0==='/terms'||path0==='/terms.html'||path0==='/contact'||path0==='/contact.html'||path0==='/ui-patterns'||path0==='/ui-patterns.html')return;
+  if(path0==='/privacy'||path0==='/privacy.html'||path0==='/terms'||path0==='/terms.html'||path0==='/contact'||path0==='/contact.html'||path0==='/ui-patterns'||path0==='/ui-patterns.html'||path0==='/version.txt'||path0==='/version')return;
   const url=new URL(req.url);
   const t=url.searchParams.get('t');
   if(t){
