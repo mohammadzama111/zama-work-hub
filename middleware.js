@@ -31,9 +31,56 @@ async function valid(tok){
   return false;
 }
 
+/* Browser ko "401" ki line nahi dikhni chahiye - usko login page dikhna chahiye.
+   Password hub ke paas nahi aata: form seedha Core ke login par jata hai, token wahi banata hai,
+   aur wapas aane par yahi gate cookie set karta hai (upar wala ?t= raasta). */
+function wantsHtml(req){
+  const a=(req.headers.get('accept')||'').toLowerCase();
+  if(a.includes('text/html'))return true;
+  /* Kai app/WebView har cheez wala accept header bhejte hain (star-slash-star) - unme bhi aadmi hi baitha hota hai.
+     API agent Sec-Fetch header nahi bhejta, isliye wo pehle jaisa text 401 hi paata hai. */
+  if(req.headers.get('sec-fetch-mode')==='navigate'||req.headers.get('sec-fetch-dest')==='document')return true;
+  /* Kuch app/WebView sirf "accept: *\/ *" bhejte hain (user ne yahi dekha - 401 ki line).
+     Page ka GET hai aur koi API intent nahi - isko browser maano. POST/API waisa hi text 401. */
+  const method=(req.method||'GET').toUpperCase();
+  const bare=a.trim()===''||a.trim()==='*/*';
+  return method==='GET'&&bare;
+}
+function loginPage(here){
+  const action=CORE+'/login?next='+encodeURIComponent(here);
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
+  +'<meta name="theme-color" content="#faf6ee"><title>Zama Work Hub - login</title><style>'
+  +':root{--bg:#faf6ee;--bg2:#f5ecde;--card:#fff;--line:#eadfcb;--tx:#2a1f1a;--mu:#7a6b60;--gold:#8b1e3f}'
+  +'*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;'
+  +'background:radial-gradient(1100px 420px at 50% -180px,#f3dcd8 0,var(--bg) 62%);color:var(--tx);'
+  +'font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
+  +'.box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:22px;'
+  +'padding:26px 22px;box-shadow:0 2px 14px rgba(80,50,20,.07);text-align:center}'
+  +'img{border-radius:18px;display:block;margin:0 auto 12px}h1{font-size:22px;margin:0 0 4px}h1 i{color:var(--gold);font-style:normal}'
+  +'.sub{color:var(--mu);font-size:14.5px;margin:0 0 18px}'
+  +'label{display:block;text-align:left;font-size:13px;color:var(--mu);margin:0 0 6px}'
+  +'input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);'
+  +'color:var(--tx);font:inherit;font-size:16px}input:focus{outline:2px solid var(--gold);outline-offset:1px}'
+  +'button{width:100%;margin-top:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border-radius:12px;'
+  +'border:1px solid #7d1a38;background:linear-gradient(180deg,#a3294d,#7d1a38);color:#fff;padding:12px 16px;min-height:46px}'
+  +'.note{margin:14px 0 0;font-size:13px;color:var(--mu)}'
+  +'</style></head><body><form class="box" method="post" action="'+action+'">'
+  +'<img src="/icons/hub-192.png" alt="" width="72" height="72">'
+  +'<h1>Zama <i>Work Hub</i></h1><p class="sub">Sirf admin ke liye</p>'
+  +'<label for="pw">Password daalo</label>'
+  +'<input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Password" required autofocus>'
+  +'<button type="submit">Kholo</button>'
+  +'<p class="note">Wahi password jo Zama Core par chalta hai.</p>'
+  +'</form></body></html>';
+}
+
 export default async function middleware(req){
   let path0=new URL(req.url).pathname;
   if(path0.endsWith('/'))path0=path0.slice(0,-1);
+  /* API apna JSON khud deta hai - yahan se kabhi page/HTML nahi jayega.
+     (Matcher bhi api/ chhod deta hai, par ye doosri deewar hai: matcher badle to bhi API na toote.) */
+  if(path0==='/api'||path0.indexOf('/api/')===0)return;
   if(path0==='/privacy'||path0==='/privacy.html'||path0==='/terms'||path0==='/terms.html'||path0==='/contact'||path0==='/contact.html'||path0==='/ui-patterns'||path0==='/ui-patterns.html')return;
   const url=new URL(req.url);
   const t=url.searchParams.get('t');
@@ -49,9 +96,9 @@ export default async function middleware(req){
     }
   }
   if(await valid(cookie(req,COOKIE)))return;
-  const accept=req.headers.get('accept')||'';
-  if(accept.includes('text/html')){
-    return Response.redirect(CORE+'/login?next='+encodeURIComponent(url.origin+url.pathname),302);
+  if(wantsHtml(req)){
+    return new Response(loginPage(url.origin+url.pathname),{status:401,headers:{
+      'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
   }
   return new Response('Login chahiye: '+CORE+'/login',{status:401,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'}});
 }
