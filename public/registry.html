@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registry - har site ka asli version</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0e1216;color:#e8eef5;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:14px 16px 8px;border-bottom:1px solid #1e2730}
+  h1{font-size:17px;margin:0 0 4px}
+  .sub{font-size:12.5px;color:#8b9bab}
+  main{padding:10px 12px 40px}
+  .row{background:#141a21;border:1px solid #1e2730;border-radius:12px;padding:10px 12px;margin:9px 0}
+  .row.mismatch{border-color:#7a3b3b;background:#1b1414}
+  .row.stale{border-left:3px solid #c9a227}
+  .row.unreachable{border-color:#4a4a4a;background:#171a1d}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .name{font-weight:700}
+  .st{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:8px}
+  .st.ok{background:#12341f;color:#63d68b}
+  .st.mismatch{background:#3a1c1c;color:#ff9b9b}
+  .st.unreachable{background:#2a2a2a;color:#c9c9c9}
+  .st.stamp_invalid{background:#3a2d12;color:#f0b429}
+  .big{font-size:15px;font-weight:700;margin:10px 0 2px}
+  .big span{color:#63d68b}
+  .kv{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#a9bccd;word-break:break-all;margin-top:6px}
+  .kv b{color:#e8eef5;font-weight:600}
+  .warn{color:#ffcf70}
+  a{color:#7fb0ff;text-decoration:none}
+  .counts{font-size:12.5px;color:#8b9bab;margin:6px 0 2px}
+  .help{background:#141a21;border:1px solid #1e2730;border-radius:10px;padding:9px 11px;margin:8px 0 10px;font-size:12.5px;color:#a9bccd;line-height:1.55}
+  .help b{color:#e8eef5}
+  .drift{color:#8b9bab}
+</style>
+</head>
+<body>
+<header>
+  <h1>Registry</h1>
+  <div class="sub">Har row us site ke apne version stamp se aayi hai - koi haath se likha number nahi.</div>
+  <div class="big">Sab sites ka aakhri check: <span id="gen">load ho raha hai…</span></div>
+</header>
+<main>
+  <div class="counts" id="counts"></div>
+  <div class="help">
+    <b>Kaise padhein:</b> har line ek site hai aur uska asli live version.<br>
+    Laal/orange line hi dhyan maangti hai - <b>stamp toota</b> ya <b>site nahi mili</b>.<br>
+    "Drive drift" sirf jaankari hai - Drive sheet abhi manual hai, site kharab nahi.
+  </div>
+  <div id="rows"></div>
+</main>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+fetch('/registry.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  document.getElementById('gen').textContent=new Date(d.generated_at).toLocaleString();
+  const c=d.counts||{};
+  document.getElementById('counts').textContent=`${d.rows.length} site · ok ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.drive_stale_rows?` · Drive sheet purani (${d.drive_stale_rows})`:'');
+  document.getElementById('rows').innerHTML=d.rows.map(r=>{
+    const cls=[r.status, r.stale?'stale':''].join(' ').trim();
+    const staleNote=(r.registry_drift_hours!=null)?`<div class="kv drift">Drive drift: ${r.registry_drift_hours} ghante purani value (site kharab nahi)</div>`:'';
+    const reg=r.registry_version?`<div class="kv drift">Drive sheet me: ${esc(r.registry_version)}</div>`:`<div class="kv drift">Drive sheet me row nahi</div>`;
+    return `<div class="row ${cls}">
+      <div class="top"><span class="name">${esc(r.name)}</span><span class="st ${esc(r.status)}">${esc(r.status)}</span></div>
+      <div class="kv">live: <b>${esc(r.live_version||'-')}</b></div>
+      ${r.sha?`<div class="kv">sha: ${esc(r.sha)}</div>`:''}
+      ${reg}${staleNote}
+      ${r.note?`<div class="kv warn">${esc(r.note)}</div>`:''}
+      <div class="kv"><a href="${esc(r.page)}">${esc(r.page)}</a></div>
+    </div>`;
+  }).join('');
+}).catch(e=>{document.getElementById('rows').textContent='load nahi hui: '+e;});
+</script>
+</body>
+</html>

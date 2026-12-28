@@ -17,7 +17,8 @@
    "Kyun: Vercel Hobby ka 100 deployment/din ka cap HAR deployment ginta hai - chahe wo GitHub push se bane ya API/CLI se. 26 Dec ko 24 ghante me 97 deployment bane, jinme 81 push se: zama-work-hub 32, zama-core 24, zamaos 13, zama-shia-book-library 12, zama-archive 6, jarvis 5, zama-studio 4, ustad-e-sheri 1. Isi se cap bhara aur 402 aane laga.",
    "Burst ke asli example: zama-core 17 minute me 9 deployment (08:30-08:47), zama-work-hub 18 minute me 10 (01:05-01:23), zama-archive 2 minute me 5 (05:39-05:40), zamaos ek hi minute me 4 (01:13). Aisa pattern aaj se band.",
    "Agar ek ghante me teesri baar deploy chahiye to agent khud deploy na maange - pehle Main ko bataye kaun, kya, aur kyun. Main decide karega. Deploy ka control hub agent ke paas hai; wo har deploy se pehle 90 second webhook ka build dekhta hai, webhook se ho ya API se, dono ek slot khate hain - guard sirf DO deploy hone se bachata hai.",
-   "27 Dec 2026 - VERSION.TXT KA NIYAM (Main ka order): har live site par /version.txt PUBLIC ho, bina login. Usme teen cheezein hon: site ka naam, build ka time, aur commit sha. 401, 303 aur 404 teeno galat hain. Stamp build ke waqt deployment khud banaye (Vercel: VERCEL_GIT_COMMIT_SHA), commit ki hui file kabhi na. Model: Husaini Library - 'site458 2026-12-27T02:45:13Z b0ec370478f5'. 27 Dec ka haal: Library 200 (sahi), Zama Studio 401, Zama Core 303, Zama Share/Ustad-e-Sheri/Archive/zamaos 404 (file hi nahi). Sabko 2-3 din me lagana hai, ek hi push cycle me nahi (quota 100/din)."
+   "27 Dec 2026 - VERSION.TXT KA NIYAM (Main ka order): har live site par /version.txt PUBLIC ho, bina login. Usme teen cheezein hon: site ka naam, build ka time, aur commit sha. 401, 303 aur 404 teeno galat hain. Stamp build ke waqt deployment khud banaye (Vercel: VERCEL_GIT_COMMIT_SHA), commit ki hui file kabhi na. Model: Husaini Library - 'site458 2026-12-27T02:45:13Z b0ec370478f5'. 27 Dec ka haal: Library 200 (sahi), Zama Studio 401, Zama Core 303, Zama Share/Ustad-e-Sheri/Archive/zamaos 404 (file hi nahi). Sabko 2-3 din me lagana hai, ek hi push cycle me nahi (quota 100/din).",
+   "Street Empire roz badalta hai: hub ki purani value par bharosa mat karo. Har din uske live page (zamacity.vercel.app/street-empire.html), /apk/version.json aur itch page se version khud padho. 27 Dec ko hub par 0.2.26 tha jabki live page 0.2.27 keh raha tha - yahi galti dobara na ho."
   ]
  },
  "projects": [
@@ -182,9 +183,13 @@
    "tag": "Street Empire",
    "name": "Street Empire (new game, Zama City rebuild)",
    "blurb": "Tumhara naya 3D open-world game. Godot me, phase by phase ban raha hai.",
-   "badge": "Chal raha hai, 0.2.26 site aur itch rows par (27 Dec)",
+   "badge": "Chal raha hai, 0.2.27 site aur itch par (28 Dec)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "0.2.27 site aur itch par (28 Dec, 10:38)",
+     "value": "Live page khud kehta hai '0.2.27 . 27 December 2026'. version.json (zamacity.vercel.app/apk/version.json): 0.2.27-armv7, versionCode 35, sha256 4b4d18fbd920..., 160,457,801 B, publishedAt 2026-12-27. APK link: 302 -> 206, content-type application/vnd.android.package-archive, content-range total 160,457,801 - size match. Itch: 'Current build: 0.2.27-armv7 (27 December 2026)'."
+    },
     {
      "label": "0.2.26 live, site aur itch rows (27 Dec)",
      "value": "Site page version.json = 0.2.26-armv7, versionCode 34, 164,704,765 B, sha256 8e5dda14cd5ea22a..., publishedAt 2026-12-27. Page ka ek hi .apk link HF file par jaata hai (206, total 164,704,765 B, application/vnd.android.package-archive). itch download rows: Version 0.2.26-armv7 aur Version 0.2.26-web. Purana 0.2.23 sirf itch description me bacha hai ('Current build: 0.2.23-armv7, 24 December 2026') - rebuild agent ke paas."
@@ -320,7 +325,7 @@
    ],
    "links": [
     {
-     "label": "Canonical page (site, 0.2.26 APK)",
+     "label": "Canonical page (site, 0.2.27 APK)",
      "href": "https://zamacity.vercel.app/street-empire.html"
     },
     {
@@ -375,7 +380,7 @@
    },
    "st": {
     "k": "progress",
-    "label": "Phase 1, 0.2.20 site aur itch par (23 Dec)",
+    "label": "Phase 1, 0.2.27 site aur itch par (28 Dec)",
     "start": "2 Dec 2026",
     "end": "",
     "eta": "",
@@ -383,10 +388,10 @@
     "note": "23 Dec 7:17 PM: site page (zamacity.vercel.app/street-empire.html) v0.2.20 deta hai; version.json 0.2.20-armv7, versionCode 26, sha256 f1f39a12acd17a320d09885928382937f4efc908ff4b83e01f2abbab6400cfa8, 154,693,560 B. 32-bit button GitHub release asset par jaata hai, universal aur arm64 Hugging Face par. Itch page kehti hai 'Current build: 0.2.20 (23 December 2026)' aur teenon 0.2.20 link deti hai. Frame me purana dashboard upload 21654662 chalta hai - page khud likhta hai ki frame purana hai; browser zip download list me hai."
    },
    "release": {
-    "site": "0.2.26 (site page aur itch rows, 27 Dec)",
+    "site": "0.2.27 (site version.json, 28 Dec padha)",
     "siteUrl": "https://zamacity.vercel.app/street-empire.html",
-    "apk": "0.2.26 armv7 (code 34)",
-    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/street-empire-builds/street-empire-0.2.26-armv7.apk",
+    "apk": "0.2.27 armv7 (code 35)",
+    "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/street-empire-builds/street-empire-0.2.27-armv7.apk",
     "state": "match",
     "note": "27 Dec ko served output se padha, repo se nahi: version.json = 0.2.26-armv7, versionCode 34, sha256 8e5dda14cd5ea22a950b763c1e19f7b8ff73503075986476c646c1034986d17d, size 164704765, publishedAt 2026-12-27. street-empire.html ka .apk button HF par isi file par jaata hai (302 -> CDN, phir 206, content-type application/vnd.android.package-archive, total 164,704,765 B - version.json ke size se match). itch ke download rows ab 'Version 0.2.26-armv7' aur 'Version 0.2.26-web' dikhate hain; itch description me abhi bhi 'Current build: 0.2.23-armv7 (24 December 2026)' aur ek 0.2.23 HF link hai - wo page rebuild agent ke paas hai."
    }
@@ -822,9 +827,13 @@
    "tag": "Library",
    "name": "Shia Books library",
    "blurb": "Free kitabon ka ghar. Koi bhi padh aur download kar sakta hai. Upload ke liye login chahiye.",
-   "badge": "Chal raha hai (26 Dec, 4:20 PM: site452, 2,293 kitabein)",
+   "badge": "Chal raha hai (28 Dec: site460, shelf 2,273)",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "Hosts, 28 Dec 10:38",
+     "value": "Dono hosts ek hi build par: site460 2026-12-28T02:18:14Z c281daac20ec. Shelf 2,273 kitabein ('2273 free Shia books'), sitemap 2,297 loc. 27 Dec par site458 / 2,272 / 2,296 tha."
+    },
     {
      "label": "Hosts, 26 Dec 16:20",
      "value": "Dono host ek hi build par: site452 2026-12-26T09:27:23Z 01f0f6cff810 - EdgeOne aur Vercel mirror dono. Shelf 2,293 kitabein aur sitemap 2,318 loc, dono host par barabar. 13:06 par site439 / 2,285 / 2,289 tha, yaani dopahar me library aage badhi aur Vercel mirror bhi saath aaya (pehle Vercel 2,285 par atka tha)."
@@ -1458,7 +1467,7 @@
    },
    "closing": "Library 13 Dec 2026, 12:49 PM tak.",
    "release": {
-    "site": "site452 (dono hosts, EdgeOne canonical)",
+    "site": "site460 (dono hosts, EdgeOne canonical)",
     "siteUrl": "https://zama-shai-book-library.edgeone.app",
     "apk": null,
     "apkUrl": null,
@@ -2977,6 +2986,10 @@
    "linksTitle": "Links",
    "state": [
     {
+     "label": "Registry pull live (28 Dec)",
+     "value": "Hub par /registry.json aur /registry.html: har row us site ke apne version stamp se aati hai (11 site), Drive registry ki purani value se compare hoti hai, aur 24 ghante se purani recorded value par row stale ho jati hai. Ustad ka stamp khud 2018 ka hai - us row ka status stamp_invalid hai, mismatch nahi."
+    },
+    {
      "label": "UI patterns tracker (26 Dec, 2:44 PM)",
      "value": "Owner ke naye rule par 22 UI patterns x 25 surface ka tracker: naya page /ui-patterns.html aur GET /api/ui-patterns (bina password - isme owner ka koi data nahi, sirf pattern aur site ke naam), footer me link. Har pattern ka haal chaar state me: hai (code ya live page me mila, surface ke note me likha kisne dekha), partial (aadha), planned (agent ne kaha karega), nahi (agent ne mana kiya). Abhi 66 jagah live, 7 partial, 42 planned. 6 project agents ka audit andar hai (Core, Work Hub, MZ Player site+app, Zama Share app+site, Husaini Library site+app, Improvement engine zamaos+zama-tools, Jarvis, Ustad-e-Sheri, aur Website APKs agent ke 9 app). Zama Studio site, Street Empire, Zama Edit aur Bio site ka jawab bacha hai. Ye sab repo me hai, live page deploy queue me hai - live abhi cf6617d par hai."
     },
@@ -3091,7 +3104,7 @@
     "note": "Yehi page. Rang, progress aur time wala naya look."
    },
    "release": {
-    "site": "build cf6617d (26 Dec, 10:58 AM deploy)",
+    "site": "build 2026-12-28 (version.txt, registry deploy)",
     "siteUrl": "https://zama-work-hub.vercel.app",
     "apk": "1.0.0",
     "apkUrl": "https://zama-work-hub.vercel.app/apk/workhub-1.0.0.apk",
@@ -4061,7 +4074,7 @@
    "backup": "Backup darj nahi (24 Dec)"
   }
  ],
- "updated": "26 Dec 2026",
+ "updated": "28 Dec 2026",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [

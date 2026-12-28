@@ -46,6 +46,10 @@
  },
  "rewrites": [
   {
+   "source": "/registry.json",
+   "destination": "/api/registry"
+  },
+  {
    "source": "/apk/version.json",
    "destination": "/app/version.json"
   },
