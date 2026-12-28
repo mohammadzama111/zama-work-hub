@@ -428,7 +428,7 @@
    "links": [
     {
      "label": "APK 0.1.6 (universal, arm64 + armv7)",
-     "href": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.6-universal.apk"
+     "href": "https://mohammadzama111.github.io/lightkhel/apk/lightkhel-0.1.12-universal.apk"
     },
     {
      "label": "Game page (GitHub Pages)",
@@ -3436,7 +3436,7 @@
    "links": [
     {
      "label": "Android app page",
-     "href": "https://zama-shai-book-library.edgeone.app/app.html"
+     "href": "https://zama-shai-book-library.edgeone.app/app/"
     },
     {
      "label": "APK 783 KB",
@@ -3843,9 +3843,13 @@
    "tag": "KOSTAP",
    "name": "KOSTAP (card-maker)",
    "blurb": "NFC digital business card: card manage karo, sign in karke. Page khud kehta hai 'Manage Your NFC Card'.",
-   "badge": "Chal raha hai, site live (24 Dec)",
+   "badge": "Owner ki site nahi - galti se juda tha",
    "linksTitle": "Links",
    "state": [
+    {
+     "label": "28 Dec - ownership check",
+     "value": "card-maker.vercel.app par \"KOSTAP - Manage Your NFC Card. Sign In\" chalta hai (Next.js, 13,209 B, description \"Designed by Kos Live Studio\"). Ye domain is account ke 21 project ke domains/aliases me nahi hai. Isliye ise owner ka card maker nahi kaha ja sakta."
+    },
     {
      "label": "Live (24 Dec, 1:45 PM)",
      "value": "https://card-maker.vercel.app 200, 13,209 B. Title KOSTAP, description 'Designed by Kos Live Studio', page par 'Welcome to KOSTAP' aur 'Empowering Connections: Unlock Limitless Possibilities - Manage Your NFC Card. Sign In'. /login route maujood hai."
@@ -3889,7 +3893,7 @@
    },
    "st": {
     "k": "live",
-    "label": "KOSTAP live (24 Dec)",
+    "label": "Owner ki site nahi (28 Dec ko pakda)",
     "start": "",
     "end": "",
     "eta": "",
@@ -3903,7 +3907,8 @@
     "apkUrl": null,
     "state": "site-only",
     "note": "24 Dec 1:45 PM par served page se padha. Is site par koi build stamp nahi mila (version.json aur version.txt dono nahi), isliye page hi sach hai."
-   }
+   },
+   "caution": "28 Dec: ye site is Vercel account ke kisi project se nahi judi. Ye \"Kos Live Studio\" ka NFC business-card product hai. Owner ka apna card maker alag entry me hai: Majlis Card Maker (card-maker-nu.vercel.app)."
   },
   {
    "slug": "ustad-e-sheri",
@@ -3955,6 +3960,47 @@
     "apkUrl": null,
     "state": "site-only",
     "note": "24 Dec 7:22 PM ko d24400c deploy hua; 1,489 lafz live, bank file se verify kiya."
+   }
+  },
+  {
+   "slug": "majlis-card-maker",
+   "tag": "Majlis Card Maker",
+   "name": "Majlis Card Maker (majlis poster, nikah card, aqiqa card)",
+   "blurb": "Urdu Nastaliq me print-ready PDF: majlis poster, nikah card, aqiqa card. A4/A3/A5, template bharke PDF download.",
+   "badge": "Live (25 Dec) - source backup ho gaya (28 Dec)",
+   "linksTitle": "Site aur backup",
+   "links": [
+    {
+     "label": "Site",
+     "url": "https://card-maker-nu.vercel.app/"
+    },
+    {
+     "label": "Source backup (private repo)",
+     "url": "https://github.com/mohammadzama111/majlis-card-maker"
+    }
+   ],
+   "release": {
+    "site": "live (25 Dec)",
+    "siteUrl": "https://card-maker-nu.vercel.app/",
+    "apk": null,
+    "apkUrl": null,
+    "state": "site-only",
+    "note": "28 Dec: Vercel project `card-maker` (domain card-maker-nu.vercel.app) ka poora source deployment se nikal kar private repo me backup kiya - 20 file, 1,473,140 B, har file ka size match, page local browser me render karke dekha."
+   },
+   "state": [
+    {
+     "label": "28 Dec - backup",
+     "value": "Deployment dpl_BvsXPEAWZcyTDJ9i4JhpprnXrFcW (25 Dec) se 20 file nikli, sab size-verified. Repo me 21 Dec wala purana `card-maker` bhi hai par uski har file live se alag hai (icons, og.png, APK usme nahi). Is site par version.txt nahi hai - stamp ka kaam pending hai."
+    }
+   ],
+   "st": {
+    "k": "live",
+    "label": "Live (25 Dec)",
+    "start": "25 Dec 2026",
+    "end": "",
+    "eta": "",
+    "pct": null,
+    "note": "Site live hai (card-maker-nu.vercel.app). Source 28 Dec ko backup ho gaya. Is site par version.txt nahi hai - stamp pending."
    }
   }
  ],
@@ -4074,7 +4120,7 @@
    "backup": "Backup darj nahi (24 Dec)"
   }
  ],
- "updated": "28 Dec 2026",
+ "updated": "28 Dec 2026, 15:46 IST",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [
