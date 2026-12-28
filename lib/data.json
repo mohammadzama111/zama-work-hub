@@ -2987,7 +2987,7 @@
    "state": [
     {
      "label": "Registry pull live (28 Dec)",
-     "value": "Hub par /registry.json aur /registry.html: har row us site ke apne version stamp se aati hai (11 site), Drive registry ki purani value se compare hoti hai, aur 24 ghante se purani recorded value par row stale ho jati hai. Ustad ka stamp khud 2018 ka hai - us row ka status stamp_invalid hai, mismatch nahi."
+     "value": "Hub par /registry.json aur /registry.html: har row us site ke apne version stamp se aati hai (11 site), Drive registry ki purani value se compare hoti hai, aur 24 ghante se purani recorded value par row stale ho jati hai. Ustad ka stamp ab 2026-12-28T06:16:40Z hai aur registry me us row ka status ok hai (28 Dec, 3:20 PM par padha)."
     },
     {
      "label": "UI patterns tracker (26 Dec, 2:44 PM)",
@@ -3106,10 +3106,10 @@
    "release": {
     "site": "build 2026-12-28 (version.txt, registry deploy)",
     "siteUrl": "https://zama-work-hub.vercel.app",
-    "apk": "1.0.0",
-    "apkUrl": "https://zama-work-hub.vercel.app/apk/workhub-1.0.0.apk",
+    "apk": "1.1.1",
+    "apkUrl": "https://zama-work-hub.vercel.app/apk/zama-work-hub-1.1.1.apk",
     "state": "match",
-    "note": "Apna app live hai. Site ka build stamp version.txt se: zama-work-hub 2026-12-17T16:02:26Z 9e66c699605f. APK 1.0.0 site ke apne /apk/ path par hai; app webview me live site kholta hai."
+    "note": "Apna app live hai. APK 1.1.1 site ke apne /apk/ path par hai, 148,341 bytes (28 Dec, download se naapa); app webview me live site kholta hai. Site ka build stamp yahan hardcode nahi - wo har deploy par badalta hai, isliye asli value /version.txt se padhi jati hai (28 Dec 15:20 IST par: zama-work-hub 2026-12-28T08:44:23Z dc1ebeb1c902)."
    }
   },
   {
@@ -3117,12 +3117,12 @@
    "tag": "Gate",
    "name": "Zama Core (gate aur APK)",
    "blurb": "Saari sites ka ek hi darwaza: login, session cookie aur one-tap link. APK bhi yahin se milta hai. Sab kuch password ke peeche.",
-   "badge": "Chal raha hai (26 Dec, 5:35 PM)",
+   "badge": "Chal raha hai (28 Dec, 3:20 PM)",
    "linksTitle": "Links",
    "state": [
     {
-     "label": "Live (26 Dec, 5:35 PM)",
-     "value": "Production par commit 00d6289. Isi deploy ne aaj ki nayi SHELL_KEY live ki. Root / -> 303, /login -> 200."
+     "label": "Live (28 Dec, 3:20 PM)",
+     "value": "Production par commit 389eae6 (28 Dec). Aaj ke deploy ne /app/ par bina login app download page live kiya: /app/, /app/ aur /app/index.html -> 200, title 'Zama Core - APK download', 1,459 B, button /apk/zamacore-latest.apk par. Page shell load hone se pehle return karta hai, isliye gate ke andar ka kuch nahi khulta. Root / -> 303, /login -> 200."
     },
     {
      "label": "Gate (login)",

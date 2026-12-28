@@ -12,4 +12,5 @@ Rule (owner, 28 Dec 2026): jis site par push kiya, uski ek line yahan - kya badl
 | 2026-12-27 16:16 | zama-share.vercel.app | "Aapka network" card (IP/sheher/ISP, ipwho.is) | hub deploy | live, asli IP |
 | 2026-12-27 18:23 | mohammadzama111.github.io | noscript ka doosra h1 -> h2 (ek hi h1) | 2ca675e | 200, h1 count 1 |
 | 2026-12-28 07:07 | mohammadzama111.github.io | instant.page 5.2.0 (3KB local) - hover par zama-tools prefetch | bio repo | prefetch verified in browser |
-| 2026-12-28 14:16 | zama-work-hub.vercel.app | /app/ APK download page gate se bahar (matcher me app/, path0 me /app allow); / aur /data/* gated hi | hub (middleware.js) | deploy ke baad check |
+| 2026-12-28 14:16 | zama-work-hub.vercel.app | /app/ APK download page gate se bahar (matcher me app/, path0 me /app allow); / aur /data/* gated hi | hub (middleware.js) | live: /app/ 200 title 'APK download', / 401, /data/data.json 401, /apk/ 200 148,341 B |
+| 2026-12-28 15:22 | zama-work-hub.vercel.app | data.json ki 3 purani rows theek: apna APK 1.0.0 -> 1.1.1 (148,341 B), core row 26 Dec 00d6289 -> 28 Dec 389eae6 + naya /app/ page, ustad ka purana stamp_invalid jumla hata kar asli 2026-12-28T06:16:40Z likha | hub (lib/data.json) | deploy ke baad live se check |
