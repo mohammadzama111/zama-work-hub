@@ -74,6 +74,15 @@ h2{font-size:18px;margin:26px 0 10px}
   <div id="view" hidden>
     <h1>Master</h1>
     <p class="lead" id="lead"></p>
+    <details class="defs"><summary>Matlab kya hai? (?)</summary>
+      <p><b>Chal raha</b> - koi agent laga hua hai aur aakhri haal 48 ghante se naya hai.<br>
+      <b>Purana haal</b> - agent laga hua hai par 48 ghante se kuch nahi hua; pata nahi kaam chal raha hai ya nahi.<br>
+      <b>Khula</b> - kisi agent ka naam nahi juda aur record me koi intezar bhi nahi.<br>
+      <b>Usne pause kiya</b> - usne khud kaha "abhi rehne do"; uske bulane par chalega.<br>
+      <b>Jawab aana hai</b> - kaam humare paas nahi, uska jawab aana hai.<br>
+      <b>Atka</b> - record me kisi doosre kaam ka intezar likha hai (blocked_by).<br>
+      <b>Ruka</b> - owner ne khud kaha "abhi nahi". <b>Band</b> - owner ne khud band kiya.</p>
+    </details>
     <div class="stats">
       <div class="stat"><b id="s-total">0</b><span>Kul kaam</span></div>
       <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
@@ -151,7 +160,7 @@ function show(){
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
   const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
-  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent (${c.kids} purane kaam Zama City rebuild ke neeche). Har lafz ka ek hi matlab: Chal raha = agent laga hua hai aur aakhri haal 48 ghante se naya hai (${c['chal raha']} me se ${c.chal_purana||0} ka haal purana hai). Khula = kisi agent ka naam nahi juda aur record me koi intezar bhi nahi (${c.khula} kaam). Usne pause kiya = usne khud kaha "abhi rehne do" (${c.paused||0} kaam) - uske bulane par chalega, apne aap nahi. Jawab aana hai = kaam humare paas nahi, uska jawab aana hai (${c.jawab||0} kaam). Atka = record me kisi doosre kaam ka intezar likha hai. Ruka = owner ne khud kaha "abhi nahi". Band = owner ne khud band kiya. Purana haal ka matlab: record purana hai, kaam hua ya nahi ye record se pata nahi chalta.`;
+  $('#lead').textContent=`${c.total} kaam. Chal rahe ${c['chal raha']} (inme ${c.chal_purana||0} ka haal 48 ghante se purana). Khule ${c.khula}. Usne pause kiye ${c.paused||0}. Jawab aana hai ${c.jawab||0}. Ruke ${c.ruka||0}, band ${c.band||0}.`;
   const dl=DATA.delta||{};
   const bits=[];
   if(dl.since){ bits.push('Pichhli baar se ab tak: '+(dl.naye&&dl.naye.length?dl.naye.length+' naya kaam':'koi naya kaam nahi')+(dl.badle&&dl.badle.length?', '+dl.badle.length+' kaam ka haal badla':'')+'.'); }
