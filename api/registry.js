@@ -85,7 +85,13 @@ function core(v) {
   return t;
 }
 
-async function readRegistry() {
+// Drive registry 60 second tak cache me: pehle har request par Apps Script call hoti thi
+// (3.5-4 s), ab ek call ka jawab 60 s tak wahi rehta hai. Live stamps phir bhi har request par
+// apni asli fetch karte hain - sirf Drive ka column cache hota hai.
+const REG_CACHE = { at: 0, val: null };
+const REG_TTL_MS = 60000;
+
+async function readRegistryFresh() {
   try {
     const { status, body } = await fetchText(REGISTRY + '?action=read.tools');
     if (status !== 200) return { ok: false, rows: {} };
@@ -98,6 +104,15 @@ async function readRegistry() {
     // Drive ki error text kabhi response me nahi jaati: row khaali rehti hai, bas.
     return { ok: false, rows: {} };
   }
+}
+
+async function readRegistry() {
+  const now = Date.now();
+  if (REG_CACHE.val && now - REG_CACHE.at < REG_TTL_MS) return REG_CACHE.val;
+  const val = await readRegistryFresh();
+  // sirf kamyab jawab cache karo - fail hua to agla request dobara koshish kare
+  if (val.ok) { REG_CACHE.at = now; REG_CACHE.val = val; }
+  return val;
 }
 
 async function buildRow(site, registry) {

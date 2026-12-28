@@ -100,7 +100,11 @@ export default async function middleware(req){
   }
   if(await valid(cookie(req,COOKIE)))return;
   if(wantsHtml(req)){
-    return new Response(loginPage(url.origin+url.pathname),{status:401,headers:{
+    /* Login page ka status 200 hai: ye page khud koi data nahi deta (sirf form), aur
+       401 se browser/devtools me "error" dikhta tha. Asli rok wahi hai - page kholne ke baad
+       bhi kuch nahi milta jab tak Core ka token na ho. Neeche wala plain-text 401 API ke liye
+       hai, wo waisa hi rehta hai. */
+    return new Response(loginPage(url.origin+url.pathname),{status:200,headers:{
       'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
   }
   return new Response('Login chahiye: '+CORE+'/login',{status:401,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'}});
