@@ -77,17 +77,22 @@ h2{font-size:18px;margin:26px 0 10px}
     <div class="stats">
       <div class="stat"><b id="s-total">0</b><span>Kul kaam</span></div>
       <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
+      <div class="stat"><b id="s-old" style="color:var(--amber)">0</b><span>Purana haal</span></div>
       <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
       <div class="stat"><b id="s-ruka" style="color:var(--amber)">0</b><span>Ruke</span></div>
       <div class="stat"><b id="s-band" style="color:var(--mu)">0</b><span>Band</span></div>
-      <div class="stat"><b id="s-open">0</b><span>Khule</span></div>
+      <div class="stat"><b id="s-open">0</b><span>Khule (taza)</span></div>
+      <div class="stat"><b id="s-chhode" style="color:var(--red)">0</b><span>Chhode hue (17 din+)</span></div>
     </div>
     <div class="toolbar">
       <input id="q" type="search" placeholder="Kaam dhundo... (jaise library, jarvis, apk)">
       <button class="chip on" data-f="all">Sab</button>
       <button class="chip" data-f="chal raha">Chal rahe</button>
+      <button class="chip" data-f="purana_haal">Purana haal</button>
       <button class="chip" data-f="atka">Atke</button>
       <button class="chip" data-f="khula">Khule</button>
+      <button class="chip" data-f="khula_purana">Khule + purana haal</button>
+      <button class="chip" data-f="chhoda">Chhode hue (17 din+)</button>
       <button class="chip" data-f="ruka">Ruke</button>
       <button class="chip" data-f="band">Band</button>
       <button class="chip" data-f="purana">Purane (V1)</button>
@@ -116,6 +121,9 @@ function badge(s){const c=s==='chal raha'?'b-run':(s==='atka'?'b-stuck':((s==='r
 function render(){
   const rows=DATA.works.filter(w=>{
     if(FILTER==='purana'){if(w.group!=='purana')return false;}
+    else if(FILTER==='purana_haal'){if(!w.purana_haal)return false;}
+    else if(FILTER==='khula_purana'){if(!(w.state==='khula'&&w.purana_haal))return false;}
+    else if(FILTER==='chhoda'){if(!w.chhoda)return false;}
     else if(FILTER!=='all'&&w.state!==FILTER)return false;
     if(!Q)return true;
     return (w.title+' '+w.step+' '+w.who).toLowerCase().includes(Q);
@@ -123,7 +131,8 @@ function render(){
   $('#list').innerHTML = rows.length? rows.map(w=>`
     <div class="card">
       <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
-      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">purana</span>':''}</div>
+      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.chhoda?'<span class="chhoda">chhoda hua - '+(w.chhoda_din||0)+' din</span>':''}${w.stale&&!w.chhoda?'<span class="stale">28 din se chhua nahi</span>':''}</div>
+      ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
       ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
       <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
       ${w.kids?`<details class="kids"><summary>${w.kids.length} andar ke kaam (rebuild ke neeche)</summary><ul>${w.kids.map(k=>`<li>${esc(k.title)}</li>`).join('')}</ul></details>`:''}
@@ -133,10 +142,12 @@ function show(){
   $('#login').hidden=true; $('#view').hidden=false;
   const c=DATA.counts;
   $('#s-total').textContent=c.total; $('#s-run').textContent=c['chal raha'];
-  $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
+  const sc=document.getElementById('s-chhode'); if(sc) sc.textContent=c.chhode||0;
+  const so=document.getElementById('s-old'); if(so) so.textContent=c.purana_haal||0;
+  $('#s-stuck').textContent=c.atka; $('#s-open').textContent=(c.khula_taza!=null?c.khula_taza:c.khula);
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
   const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
-  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent (${c.kids} purane kaam Zama City rebuild ke neeche). Chal raha = koi agent laga hua hai. Atka = kisi doosre kaam ka intezar, ya 28 din se koi haath nahi laga.`;
+  $('#lead').textContent=`${c.total} kaam, ${c.agents} agent (${c.kids} purane kaam Zama City rebuild ke neeche). Har lafz ka ek hi matlab: Chal raha = agent laga hua hai aur aakhri haal 48 ghante se naya hai (${c['chal raha']} me se ${c.chal_purana||0} ka haal purana hai). Khula (taza) = kisi agent ka naam nahi juda, record me koi intezar bhi nahi, aur haal 48 ghante se naya. Chhoda hua = khula hai aur 17 din se zyada koi haath nahi laga (${c.chhode||0} kaam) - ye kisi ka intezar nahi kar rahe, humne chhod diye hain. Atka = record me kisi doosre kaam ka intezar likha hai. Ruka = owner ne khud kaha "abhi nahi". Band = owner ne khud band kiya. Purana haal ka matlab: record purana hai, kaam hua ya nahi ye record se pata nahi chalta.`;
   const dl=DATA.delta||{};
   const bits=[];
   if(dl.since){ bits.push('Pichhli baar se ab tak: '+(dl.naye&&dl.naye.length?dl.naye.length+' naya kaam':'koi naya kaam nahi')+(dl.badle&&dl.badle.length?', '+dl.badle.length+' kaam ka haal badla':'')+'.'); }
