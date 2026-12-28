@@ -1,0 +1,14 @@
+# Live changes log (har push par ek line)
+
+Rule (owner, 28 Dec 2026): jis site par push kiya, uski ek line yahan - kya badla, kis site par, kab. Warna baad me pata nahi chalta kya kab live hua.
+
+| date (IST) | site | what changed | commit/where | verified live |
+|---|---|---|---|---|
+| 2026-12-26 22:55 | mohammadzama111.github.io/zama-tools | placeholder contrast 3.69:1 -> 7.69:1, heading h3 -> h2 | zama-tools | 200, title 1,040, impeccable 0 |
+| 2026-12-27 01:40 | zama-tools | Fuse.js fuzzy search (typo par bhi tool) + ui.js cache bump | zama-tools | live test: "capion lambi" -> Caption length fit |
+| 2026-12-27 02:00 | zama-tools | apna 404.html (GitHub default 404 ki jagah) | ef3f7ca | 404 + apna page |
+| 2026-12-27 07:32 | zama-tools | offline cache v14 me fuse.min.js | zama-tools | caches.keys() = zama-v14, 60 files |
+| 2026-12-27 10:57 | zamaos.vercel.app | tool count 1,030 -> 1,040 (6 jagah) + Master card par "Login chahiye" | zamaos (deploy pending) | - |
+| 2026-12-27 16:16 | zama-share.vercel.app | "Aapka network" card (IP/sheher/ISP, ipwho.is) | hub deploy | live, asli IP |
+| 2026-12-27 18:23 | mohammadzama111.github.io | noscript ka doosra h1 -> h2 (ek hi h1) | 2ca675e | 200, h1 count 1 |
+| 2026-12-28 07:07 | mohammadzama111.github.io | instant.page 5.2.0 (3KB local) - hover par zama-tools prefetch | bio repo | prefetch verified in browser |
