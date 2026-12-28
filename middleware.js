@@ -8,7 +8,7 @@ const CORE='https://zama-core.vercel.app';
 const COOKIE='zc_s';
 const MAXAGE=60*60*24*30;
 
-export const config={matcher:'/((?!apk/|api/|icons/|version\.txt|app/version\.json|registry\.json).*)'};
+export const config={matcher:'/((?!_next/static|_next/image|favicon\.ico|app/|apk/|api/|icons/|version\.txt|registry\.json).*)'};
 
 async function hmac(msg,secret){
   if(!secret)throw new Error('gate secret missing - CORE_GATE_SECRET env set karo (code me koi default nahi)');
@@ -81,6 +81,9 @@ export default async function middleware(req){
   /* API apna JSON khud deta hai - yahan se kabhi page/HTML nahi jayega.
      (Matcher bhi api/ chhod deta hai, par ye doosri deewar hai: matcher badle to bhi API na toote.) */
   if(path0==='/api'||path0.indexOf('/api/')===0)return;
+  /* Download page (/app/) sabke liye khula hai - matcher ise chhodta hai, par ye doosri deewar hai:
+     matcher aage badle to bhi app download band na ho. /app/version.json aur /apk/* pehle se public hain. */
+  if(path0==='/app'||path0.indexOf('/app/')===0)return;
   if(path0==='/privacy'||path0==='/privacy.html'||path0==='/terms'||path0==='/terms.html'||path0==='/contact'||path0==='/contact.html'||path0==='/ui-patterns'||path0==='/ui-patterns.html'||path0==='/version.txt'||path0==='/version'||path0==='/registry'||path0==='/registry.json'||path0==='/registry.html')return;
   const url=new URL(req.url);
   const t=url.searchParams.get('t');
