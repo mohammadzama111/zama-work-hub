@@ -165,6 +165,7 @@ function render(){
       <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${waitTxt(w)}${chupTxt(w)}${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">28 din se chhua nahi</span>':''}</div>
       ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
       ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
+      ${w.note?`<div class="kyun"><b>Faisla:</b> ${esc(w.note)}</div>`:''}
       <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
       ${w.kids?`<details class="kids"><summary>${w.kids.length} andar ke kaam (rebuild ke neeche)</summary><ul>${w.kids.map(k=>`<li>${esc(k.title)}</li>`).join('')}</ul></details>`:''}
     </div>`).join('') : '<div class="empty">Is filter me kuch nahi mila.</div>';
