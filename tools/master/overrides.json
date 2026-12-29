@@ -1,0 +1,372 @@
+{
+ "todo-01M77ENSZESKJPTNE12Z1CTESE": {
+  "kyun": "Owner ne 26 Dec 10:51 par band kiya (27 Nov ka order abhi bhi chalta hai, aur 12 Dec ki daily list me ye kaam nahi hai).",
+  "chahiye": "Kuch nahi - owner ne band kiya hai. Wo khud bole to phir khulega.",
+  "state": "band"
+ },
+ "todo-01M7JJYH2GKK7ZH4D6VAQH3Q6V": {
+  "kyun": "27 Nov ke tumhare pause order se ruka (jab tak Android voice assistant poora ho).",
+  "chahiye": "Status site abhi chahiye ya nahi - haan to shuru, nahi to band.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7Q7561N94KE7VWYJM6DT2JX": {
+  "kyun": "27 Nov pause order. Offline launch ka fix adhoora tha.",
+  "chahiye": "Purana APK theek karna hai ya naye rebuild par chhod dena hai - tumhara faisla.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7QFDR7NRJ5JTW6KR2AYX2N1": {
+  "kyun": "Nov27 ke baad koi naya qualified gameplay footage nahi mila, isliye reel nahi ban payi.",
+  "chahiye": "Ek baar naya gameplay record karke reel banani hai - bolo to kar dun.",
+  "group": "purana"
+ },
+ "todo-01M7RK827QMRRS498RGS03PMMN": {
+  "kyun": "Us waqt site Google me index hi nahi hui thi (0 pages). Aakhri update me ise 'completed and retired' likha hai, lekin todo khula pada hai.",
+  "chahiye": "Todo band karna hai. Dobara koshish karni ho to Search Console se ho sakti hai.",
+  "group": "purana"
+ },
+ "todo-01M7RKHBEMFX6W7HHDV9T7AY1J": {
+  "kyun": "27 Nov pause order (Android voice assistant ke baad).",
+  "chahiye": "Naya key wala APK abhi bhi chahiye ya purana hi chalega - batao.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7RM9Z9XEX5SEEERZEHJDJFE": {
+  "kyun": "27 Nov pause order; naye key wale APK ka kaam wahi ruk gaya.",
+  "chahiye": "Upar wale faisle par nirbhar - APK banana hai to ye bhi saath hoga.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7RM9ZETN0CY58T9V9EG74NX": {
+  "kyun": "27 Nov pause order. Wi-Fi LAN multiplayer ka test kabhi poora nahi hua.",
+  "chahiye": "Do phone par test chahiye - tumhara phone aur ek doosra phone, 10 minute ka kaam.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7RM9ZHZ6ABKV99NV895H9JA": {
+  "kyun": "27 Nov pause order; update-download wala hissa APK ke saath hi ruka.",
+  "chahiye": "APK ka faisla hone par ye saath chalega.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7RMDS9X9J27JSANZY0WZC2Q": {
+  "kyun": "Auto-publish instruction mil gaya tha, lekin uske baad naya game update hi nahi aaya - isliye kuch post nahi hua.",
+  "chahiye": "Abhi kuch pending nahi. Naya update aate hi post ho jayega.",
+  "group": "purana"
+ },
+ "todo-01M7SDHD9Y3W8V5PCA5KKYEH4P": {
+  "kyun": "27 Nov pause order (Android voice assistant ke baad).",
+  "chahiye": "Naye rebuild me controls dobara design honge - wahan hi dekhna hai.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7SE2XD552G431RZN0YTBKRP": {
+  "kyun": "24 Nov ke baad koi naya evidence nahi aaya; bache hue objects classify nahi hue.",
+  "chahiye": "Naye rebuild me roads dobara ban rahe hain - purana fix bekaar jayega.",
+  "group": "purana"
+ },
+ "todo-01M7SE73GMV5SE325BZGWJ6HN7": {
+  "kyun": "27 Nov pause order.",
+  "chahiye": "Naye rebuild me shooting dobara likha jayega - wahan hi lagega.",
+  "group": "purana",
+  "pause": true
+ },
+ "todo-01M7SEC8C8W8990FNW1DRDC2TC": {
+  "kyun": "Delta ban gaya tha (gate8) lekin production ya V2 me nahi gaya; aage ka kaam khula.",
+  "chahiye": "Naye rebuild me buildings dobara ban rahi hain - purana delta use nahi hoga.",
+  "group": "purana"
+ },
+ "todo-01M7SFY7BTDAYEW7MWGS348PMC": {
+  "kyun": "22 Nov tak cinema scene ka release taiyar tha, lekin live nahi hua.",
+  "chahiye": "Naya rebuild isi expansion ko naye sire se kar raha hai - purana todo band karna chahiye.",
+  "group": "purana"
+ },
+ "todo-01M7SGANSN1M7BWF790N22RQEZ": {
+  "kyun": "22 Nov ke evidence correction ke baad ruk gaya; race production me nahi gayi.",
+  "chahiye": "Naye rebuild me racing alag track par banegi - wahan dekhna hai.",
+  "group": "purana"
+ },
+ "todo-01M7SGANXQFTC4XJBX5X59HAD7": {
+  "kyun": "Web par 295 release handback hua, lekin co-op/native outcome nahi bana.",
+  "chahiye": "Co-op ke liye multiplayer transport pehle chahiye - wo abhi verify nahi hai.",
+  "group": "purana"
+ },
+ "todo-01M7SGAP1ZPWBGNBZ2FNSVH4YT": {
+  "kyun": "Offline transport verify nahi hua, isliye passenger/dual driving bana hi nahi.",
+  "chahiye": "Pehle Wi-Fi LAN transport ka test - phir ye.",
+  "group": "purana"
+ },
+ "todo-01M7SGAP6K8Q6RKTYJYVRT30HM": {
+  "kyun": "Sirf planning hui, build shuru nahi hua.",
+  "chahiye": "Naye rebuild ka hissa - wahan scope tay hoga.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPAJASAVZZB04S6H961N": {
+  "kyun": "Release reconcile hua lekin live test reviewer par ruka; board games live nahi.",
+  "chahiye": "Naye rebuild me game-centre alag module hoga.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPFB3JEJ88AYK030HE70": {
+  "kyun": "Web par live hai (web287), APK/V2 me nahi gaya.",
+  "chahiye": "APK ka faisla hone par saath jayega.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPKQ6ZZ5H4W8YXH729T5": {
+  "kyun": "Web par live hai (web286), phone par test nahi hua.",
+  "chahiye": "Tumhare phone par 5 minute ka test - bolo to link bhej dun.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPPCH9ZKEK1M1FRP7NCH": {
+  "kyun": "Mall ka delta frozen pada hai; release ke liye version/cache bump aur smoke test baaki.",
+  "chahiye": "Release karna hai ya naye rebuild me daalna hai - faisla.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPS211KVDWABW6Y0PSTN": {
+  "kyun": "Planning stage par ruk gaya, koi build nahi hua.",
+  "chahiye": "Naye rebuild me music/radio ka module - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M7SGAPY7X1VD3NMV722CFQK8": {
+  "kyun": "Planning stage par ruk gaya, koi build nahi hua.",
+  "chahiye": "Naye rebuild me army base - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M7SGAQ312745S23H21CFC26S": {
+  "kyun": "Planning stage par ruk gaya, koi build nahi hua.",
+  "chahiye": "Naye rebuild me robots - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M7SGAQBPCAMY45VRBXFAHYY5": {
+  "kyun": "Planning stage par ruk gaya, koi build nahi hua.",
+  "chahiye": "Naye rebuild me trees/wind - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M7SGH0D5PPRN8Y7FED8TZH82": {
+  "kyun": "Screenshot wali instruction builder ko gayi, lekin implementation ka koi confirm nahi aaya.",
+  "chahiye": "Naye website par fullscreen dobara check karna hai - 2 minute ka kaam.",
+  "group": "purana"
+ },
+ "todo-01M7SHT07R2SND6YBGYM0N3SRD": {
+  "kyun": "Do instruction aapas me ulte the (plate hatao vs circular plate wale reference), isliye reconcile nahi hua.",
+  "chahiye": "Tumhara ek line ka faisla: plate hatao ya plate rakho.",
+  "group": "purana"
+ },
+ "todo-01M7WZTZ2V5KCMK1M7ZKQ125YH": {
+  "kyun": "Poora HD graphics deliver nahi hua - sirf exterior partial hua, ETA kabhi nahi diya.",
+  "chahiye": "Naya rebuild isi ka rasta hai - purana todo usme merge karna chahiye.",
+  "group": "purana"
+ },
+ "todo-01M7YXF9RDGEGQMP5KVEGP4QC7": {
+  "kyun": "Owner ne 26 Dec 10:51 par band kiya - ye owner ka apna kaam hai, agent ka nahi.",
+  "chahiye": "Kuch nahi - owner ne band kiya hai. Wo khud bole to phir khulega.",
+  "state": "band"
+ },
+ "todo-01M80PC9TTYH98MS7FDFQEEN1D": {
+  "kyun": "Web par fix live hai (web301), APK me nahi gaya.",
+  "chahiye": "APK ka faisla hone par saath jayega.",
+  "group": "purana"
+ },
+ "todo-01M80PFS0FP5Q979PRNR5W213H": {
+  "kyun": "Koi update hi nahi - kaam shuru nahi hua.",
+  "chahiye": "Naye rebuild ka hissa banega - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M80PNZD7BY5JRAMN1TTJ37CN": {
+  "kyun": "Koi update hi nahi - kaam shuru nahi hua.",
+  "chahiye": "Naye rebuild me content list - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M80PZZ7FR13NY4D56JC1MYB2": {
+  "kyun": "Web par live hai (web303), APK nahi; kuch models/weapons baaki hain.",
+  "chahiye": "APK ka faisla hone par saath jayega.",
+  "group": "purana"
+ },
+ "todo-01M80Q3ZGJD12E810STRA33Y48": {
+  "kyun": "Screenshots tumhe gaye the; reviewer ne overlay text galat bataya, correction baaki hai.",
+  "chahiye": "Overlay text ka chhota fix - 10 minute ka kaam, bolo to kar dun.",
+  "group": "purana"
+ },
+ "todo-01M80Q4XMW8S36VE52B402FY0C": {
+  "kyun": "Instruction builder ko gayi, implementation ka update nahi aaya.",
+  "chahiye": "Naye rebuild me phone UI - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M80Q9T420WP60FKNPD2SHWQ1": {
+  "kyun": "Text label wali instruction forward hui, delivery confirm nahi hui.",
+  "chahiye": "Naye rebuild me pause menu - abhi kuch nahi.",
+  "group": "purana"
+ },
+ "todo-01M8BRPMC22C7CWBSHDH2XCZMY": {
+  "kyun": "27 Nov ke pause order se ruka.",
+  "chahiye": "Roz ke 5 apps wala kaam dobara shuru karna hai ya band - uska faisla chahiye."
+ },
+ "todo-01M8BS0T94D2H835DSRWH416JQ": {
+  "kyun": "Owner ne 26 Dec 10:51 par band kiya - 27 live agent se zyada load nahi chahiye.",
+  "chahiye": "Kuch nahi - owner ne band kiya hai. Wo khud bole to phir khulega.",
+  "state": "band"
+ },
+ "todo-01MAKKNKQVK1GCRHZ1W12X8K7S": {
+  "kyun": "24 Dec tumne kaha video phone se delete karoge par Google Photos me rahegi - isliye storage abhi kam nahi hui (73.7% par hai).",
+  "chahiye": "85-90% aane par video nikalni hai; tab tumhara faisla chahiye. Abhi kuch karna nahi hai."
+ },
+ "todo-01MAQA08M9AWSR61QNPAFPTP2N": {
+  "kyun": "26 Dec 00:43 tumne kaha 'Made for kids se hata do'. Maine bataya ki Chintu ki kahaniyan bachchon ke liye hain, galat declaration se channel par warning aa sakti hai - isliye tumhare final haan ka intezar hai.",
+  "chahiye": "Tumhara final haan ya na."
+ },
+ "todo-01M7RKD7RAE7FZ83V94Y96KB8T": {
+  "kyun": "Free game platforms ki terms me personal-use scope clear nahi thi, isliye publish nahi kiya.",
+  "chahiye": "Risk lena hai ya nahi - tumhara faisla. Main sirf free platforms hi rakhunga.",
+  "group": "purana"
+ },
+ "todo-01M70VCCTGDHKF58G5R1WC01DE": {
+  "note": "Faisla ho gaya (29 Dec, main ka): format PDF - Hindi lessons (Lesson 1-5) wale layout me. Usse poochhna band. Agent ko diya ja raha hai; record me agent ka likha aate hi ye card khud badal jayega.",
+  "step": "PDF, Hindi lessons wale format me - agent shuru kar raha hai (29 Dec ka faisla)."
+ },
+ "todo-01M79XMB6QAM2E35JJT2FESCM1": {
+  "kyun": "Brief masters agent ko ja chuka hai (9 Dec). Uske baad kaam shuru nahi hua - ye humara ruka hua kaam nahi, uska jawab aana hai.",
+  "chahiye": "Uska jawab/haan chahiye - phir pehla script aur reel us brief par banega."
+ },
+ "todo-01M7SEBCVZNFW6K45GQ8KDTAAW": {
+  "pause": true,
+  "kyun": "27 Nov 17:12 usne khud pause kiya: \"Paused by user Nov27 17:12 until Android voice phone-control project finishes. Preserve current work; no auto-resume.\" (todo ke apne update se)",
+  "chahiye": "Wo khud bole tab - \"no auto-resume\" uska order hai."
+ },
+ "todo-01M8DZG2N6VDZNHB4KNE1M0PZY": {
+  "chahiye": "21 Dec ke baad hub update nahi hua - aaj ke naye kaam (Master page, references) hub me daalne hain."
+ },
+ "todo-01M8ED0JH7A787NTHM3P4HAYFB": {
+  "chahiye": "v150 live hai - agla step: mic se ek command chala kar phone par test."
+ },
+ "todo-01M8EZTV0NB3783WKDXX21MP30": {
+  "chahiye": "Uske 19:06 wale 7 sawaalon ka jawab aane par hi aage badhega."
+ },
+ "todo-01M8TNKWAA957CR3GWTX6NCX4X": {
+  "chahiye": "Ek full Arena cycle ho chuka. Agla site banane par wahi cycle dobara chalega."
+ },
+ "todo-01M8V4ENXNWXVEYR6CZRNS7JWY": {
+  "chahiye": "Shelf 2,099 kitaabon par hai - agla step: naye pages Search Console me submit karna (quota ke hisaab se)."
+ },
+ "todo-01M8X6EDBE52S54KFW1R1WST9H": {
+  "chahiye": "Phase 0 pass, 6 partial, 3 fail - agla kaam un 3 fail wale phase par."
+ },
+ "todo-01M9EV0YBTHGDYN0D3WSKJSEVJ": {
+  "chahiye": "Agla audit subah 09:00. Dhyan: Instagram 19 din se dark hai, do Ahkam films private ho gayi hain."
+ },
+ "todo-01M9GA0DBDACMY0F5ZKQB4NZEX": {
+  "chahiye": "v230 live (auto-backup bug theek). Agla: brief ke baaki items agle version me."
+ },
+ "todo-01M9HVT113R48GQEPPHSX5N3QM": {
+  "chahiye": "Uske 4 purane sawaal jawab ke intezar me hain - jawab aate hi naye ideas."
+ },
+ "todo-01M9J4REEM433KWT54H4FW9PA7": {
+  "chahiye": "19:06 wale message ka jawab chahiye - phir relay par asli test."
+ },
+ "todo-01M9M9P89EH40JX9ZW49YCVMGG": {
+  "chahiye": "Aadhaar par DOB 09-02-2009 hai, yani 9 Feb 2027 ko 18 ke. Uske baad e-PAN (free) - abhi kuch nahi."
+ },
+ "todo-01M9MD6G90JGRN8216VQYG1RFG": {
+  "chahiye": "Aaj ka video Mubahala sample + 17 Dec style par banana hai (look badalna nahi)."
+ },
+ "todo-01M9ND03N57N8W5RVSB827EGAV": {
+  "chahiye": "Batch 2 live (20 tools). Agla: batch 3 ke 10 tools."
+ },
+ "todo-01M9WPMZK3H5N391NPJHFCGRN4": {
+  "chahiye": "Uske 19:06 message ka jawab chahiye, phir bike handling par kaam."
+ },
+ "todo-01MA1WFCQRK48NFN9A0KBFQ4Y3": {
+  "chahiye": "Uska ek tap chahiye (24 Dec se pending) - deeni sawal auto-answer nahi honge."
+ },
+ "todo-01MABPGTQD72CZDF1ZNWCR9EEQ": {
+  "chahiye": "Husaini Library accept hui - agla: baaki sites ki request, quota ke hisaab se."
+ },
+ "todo-01MAEF1G4FHT1EH13SPQREWMP7": {
+  "chahiye": "Bike agent bina kuch banaye expire ho gaya - naya agent chahiye. Ye main ko batana hai."
+ },
+ "todo-01MAEKVXD778ZVXP4DWNG4Y00M": {
+  "chahiye": "9/9 APK 32-bit pass. Agla: har site par download button + app me update check."
+ },
+ "todo-01MAEMBJ285RD24MW3CPR6R486": {
+  "chahiye": "6 me se 1 screenshot usable tha - agla capture kal 20:00."
+ },
+ "todo-01MAERT2ZV8ANA2TF8F3YW9J5A": {
+  "chahiye": "Phase 1 (stability) par kaam chal raha hai - agla wake kal 18:00."
+ },
+ "todo-01MAM2DRJNPCTM9KQ91CDZKENN": {
+  "chahiye": "Uske 19:06 message ka jawab chahiye, phir reel."
+ },
+ "todo-01MAMJZSTY14CYFT4PQSKKPS40": {
+  "chahiye": "Agla: site chalu, 360px ka width bug, Agnes provider connect."
+ },
+ "todo-01MAN8P7T0T35C3595N8A4YMXH": {
+  "chahiye": "Hugging Face token ka vault approval link tap hona baaki hai - uske bina dataset nahi banega."
+ },
+ "todo-01MANA6FESHNH53N0N6G8MH0S4": {
+  "chahiye": "Dono parts uploader ke paas hain - 10 Jan (1 Shaban) aur 24 Jan (15 Shaban) ko live karna hai."
+ },
+ "todo-01MAPQ950Q86TPVJZM3T37VBGS": {
+  "chahiye": "Mitrata PDF uske paas hai - uska verdict chahiye, phir agla lesson."
+ },
+ "todo-01MAQB3Y60QKAC637RT6J669CJ": {
+  "chahiye": "References page live hai. Agla: naye kaam ka reference card add karna."
+ },
+ "todo-01MAQBD273FCJQAAEPMM49JT6X": {
+  "chahiye": "Har 2 ghante list refresh + Work Hub deploy; subah ki report sabse pehle atke kaam par."
+ },
+ "todo-01MAQBJS5VPBWMSV8MCW6ZJJ0X": {
+  "chahiye": "Zama Core agent par hai - pehla dashboard screen aur ek login, phir baaki teen sites usme."
+ },
+ "todo-01MAQCB4ADH1GD29K8RZGAY3AK": {
+  "chahiye": "Zama Core ke baad - tab naya agent banega.",
+  "state": "ruka",
+  "kyun": "Owner ne 26 Dec 1:25 AM par khud kaha: \"Core pehle, Store baad me\". Yani ye rukha hua hai, atka nahi."
+ },
+ "todo-01MAQBMT7ASJBW5922ACCYRQV0": {
+  "chahiye": "Har item verify karke list owner ko bhejni hai - kaun si cheez me uska tap/Allow/check chahiye."
+ },
+ "todo-01MAETD36C0M5PVP0WVACD7T2F": {
+  "chahiye": "Agla check 26 Dec 09:00 - site live hai aur live page ka count repo se match karta hai ya nahi."
+ },
+ "todo-01MANXWTDG9PC1WHSMDH2CRD93": {
+  "chahiye": "Faisla ho gaya: teen fixes (IKT ka apna end card, cream sky patti, zameen ka texture) lag gaye. Agla: inke saath naya sample bana kar bhejna."
+ },
+ "todo-01M9YNJ6QJMD26BVM3TA63BEN6": {
+  "chahiye": "EP9 (cheentiyan) 25 Dec 18:30 ke liye schedule hua tha - production agent se confirm karke slot khaali hone par naya video."
+ },
+ "todo-01MAMP6KE31ED6TABBMD0Q196M": {
+  "chahiye": "Research ho chuki hai - agla: jo tools connect ho sakte hain unhe jodna, baaki se browser se kaam karwana. Abhi owner ke jawab par ruka."
+ },
+ "todo-01MARK8SG32RRAJV5TZ0VQVWEH": {
+  "chahiye": "Do repo (AutoClip, Remotion) chune gaye hain - agla: AutoClip ko ek lambi video par chala kar shorts ka sample banana."
+ },
+ "todo-01MAKZDTV0BYDFSBSX5MG50CD7": {
+  "kyun": "APK 0.2.6 bana hua hai par ab koi live agent nahi laga. Agent limit 25/25 bhar gaya hai, isliye naya agent abhi nahi ban sakta.",
+  "chahiye": "Khula - agent ka intezaar. Slot khulte hi Zama Edit ka agent sabse pehle lagega (uska wake 27 Dec 11:00 hai).",
+  "step": "Khula - agent ka intezaar. Agent limit 25/25 bhari hai; slot khulte hi Zama Edit ka agent sabse pehle lagega (wake 27 Dec 11:00)."
+ },
+ "todo-01M7FBNJ5QSYSHFX8Q7A80S44Y": {
+  "pause": true,
+  "kyun": "12 Dec 10:30 (WhatsApp) usne khud kaha: \"Assistant ko abhi rehne do\" - sirf Jarvis aur Street Empire chalte rahein. (memory: /memory/workstreams/someday/personal-ai-assistant.md)",
+  "chahiye": "Wo khud bole tab shuru - \"abhi rehne do\" uska apna order hai, is liye auto-resume nahi."
+ },
+ "todo-01M7A16XRR3AXW0QJK2ATS88BH": {
+  "pause": true,
+  "kyun": "Dec 3-4: mall release ka sawal naye Zama City rebuild se supersede ho gaya. Uske bache hue kaam (realistic characters, character/car sample) usne 27 Nov 17:12 par khud pause kiye - \"no auto-resume\".",
+  "chahiye": "Wo khud bole tab - uske bache hue kaam paused hain."
+ },
+ "todo-01MAE0VBKD926AS7DBHXH75D6V": {
+  "kyun": "Page live hai (200, 5,316 B) par khelne layak nahi: real Chrome me naapa gaya ready hone ka time 134.2 second hai (50 s ek loading step me, 25 s shader warmup). 134 s me koi khel nahi sakta.",
+  "chahiye": "Ready time theek karo - jab tak 134 s hai, ise \"playable\" nahi kehna. Sirf itna: \"page khul raha hai, par load hone me 2 minute se zyada lagta hai.\""
+ },
+ "todo-01MB026V5VYKPJY3QTSG7MV5E8": {
+  "step": "Aaj 1 baje uske saamne phone par pehla launch (record me 29 Dec 10:29 ka plan). Tab tak live nahi."
+ },
+ "todo-01MAXRYCCTAKNDCKHCDQ0M63Q0": {
+  "step": "Aaj 15:34 ke window me push, phir live site par verify (record me likha)."
+ },
+ "todo-01MATXE5FJHP1HACTHRFES058H": {
+  "step": "Ek-ek din, teen din (29, 30, 31 Dec) - faisla ho gaya, usse poochhna band. Uska rule: har din kuch naya.",
+  "note": "Faisla (29 Dec, main ka): teen shorts ek saath nahi - ek-ek din, teen din.",
+  "rok": "posting schedule - ek-ek din (29, 30, 31 Dec)"
+ }
+}
