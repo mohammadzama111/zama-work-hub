@@ -79,7 +79,7 @@ h2{font-size:18px;margin:26px 0 10px}
       <b>Purana haal</b> - agent laga hua hai par 48 ghante se kuch nahi hua; pata nahi kaam chal raha hai ya nahi.<br>
       <b>Khula</b> - kisi agent ka naam nahi juda aur record me koi intezar bhi nahi.<br>
       <b>Usne pause kiya</b> - usne khud kaha "abhi rehne do"; uske bulane par chalega.<br>
-      <b>Jawab aana hai</b> - kaam humare paas nahi, uska jawab aana hai.<br>
+      <b>Jawab aana hai</b> - card par "sawal kitna purana" likha hai; "aakhri update" ki umar us par jhooth bolti hai, kyunki agent roz note likhta rehta hai.<br>
       <b>Atka</b> - record me kisi doosre kaam ka intezar likha hai (blocked_by).<br>
       <b>Ruka</b> - owner ne khud kaha "abhi nahi". <b>Band</b> - owner ne khud band kiya.</p>
     </details>
@@ -133,6 +133,18 @@ async function load(pw){
 }
 function ago(d){if(d==null)return 'koi update nahi';if(d<=0)return 'aaj update';if(d===1)return 'kal update';return d+' din pehle update'}
 function badge(s){const c=s==='chal raha'?'b-run':((s==='chup'||s==='paused'||s==='ruka'||s==='band')?'b-pause':(s==='uske_paas'?'b-jawab':(s==='atka'?'b-stuck':(s==='jawab'?'b-jawab':'b-open'))));return `<span class="badge ${c}">${esc(s)}</span>`}
+function waitTxt(w){
+  if(w.state!=='jawab') return '';
+  const h = Math.max(w.sawal_ageh||0, w.ageh||0);
+  const t = h>=48 ? Math.round(h/24)+' din' : Math.round(h)+' ghante';
+  return `<span class="stale">sawal ${t} purana</span>`;
+}
+function chupTxt(w){
+  if(w.state!=='chup' && w.state!=='uske_paas' && w.state!=='bahar') return '';
+  if(w.chup_kind==='record'){ const h=w.agent_last_h||0; return `<span class="stale">agent chal raha hai (${h<1?'abhi':Math.round(h)+'h pehle'} kaam kiya) - sirf ye todo update nahi hua</span>`; }
+  if(w.chup_kind==='stall') return `<span class="stale">agent bhi chup (${Math.round(w.agent_last_h||0)}h)</span>`;
+  return '';
+}
 function render(){
   const rows=DATA.works.filter(w=>{
     if(FILTER==='purana'){if(w.group!=='purana')return false;}
@@ -150,7 +162,7 @@ function render(){
   $('#list').innerHTML = rows.length? rows.map(w=>`
     <div class="card">
       <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
-      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">28 din se chhua nahi</span>':''}</div>
+      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${waitTxt(w)}${chupTxt(w)}${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">28 din se chhua nahi</span>':''}</div>
       ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
       ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
       <div class="step"><b>Agla step:</b> ${w.step?esc(w.step):'abhi likha nahi - Master tay karega'}</div>
