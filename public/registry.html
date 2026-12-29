@@ -42,8 +42,7 @@
 <header>
   <h1>Registry</h1>
   <div class="sub">Har row us site ke apne version stamp se aayi hai - koi haath se likha number nahi.</div>
-  <div class="sub" style="margin-top:6px;color:#c98b2b"><b>Jo guard kabhi chala hi nahi, wo guard nahi hai.</b></div>
-  <div class="sub" style="margin-top:4px">CI ka result kisi bhi site par proof nahi hai - GitHub Actions is account par blocked hai (budget $0), is liye workflow run banta hai par koi step chalta hi nahi. Jo agent "CI green hai" kahe, wo galat hai.</div>
+  <div id="notes"></div>
   <div class="big">Sab sites ka aakhri check: <span id="gen">load ho raha hai…</span></div>
 </header>
 <main>
@@ -59,7 +58,19 @@
 </main>
 <script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+// Notes ek hi jagah se aate hain: registry.json ke ci_note / guard_note / push_note.
+// Page par haath se likhna hi wo bimari hai jisse page aur JSON alag-alag sach bolne lagte hain.
+function renderNotes(d){
+  const box=document.getElementById('notes'); if(!box) return;
+  const rows=[];
+  if(d.guard_note) rows.push('<div class="sub" style="margin-top:6px;color:#c98b2b"><b>'+esc(d.guard_note)+'</b></div>');
+  if(d.ci_note) rows.push('<div class="sub" style="margin-top:4px">'+esc(d.ci_note)+'</div>');
+  if(d.push_note) rows.push('<div class="sub" style="margin-top:4px">'+esc(d.push_note)+'</div>');
+  box.innerHTML=rows.join('');
+}
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 fetch('/registry.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  renderNotes(d);
   document.getElementById('gen').textContent=new Date(d.generated_at).toLocaleString();
   const c=d.counts||{};
   document.getElementById('counts').textContent=`${d.rows.length} site · stamp mila ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.stamp_rows?` · record stamp se ${d.stamp_rows}`:'') + (d.drift_rows?` · LAAL (version alag) ${d.drift_rows}`:'') + (d.late_rows?` · PEELA (record purana, version match) ${d.late_rows}`:'') + ((d.sheet_missing_rows!=null?d.sheet_missing_rows:(d.freshness_counts&&d.freshness_counts.no_entry))?` · sheet me row nahi ${d.sheet_missing_rows!=null?d.sheet_missing_rows:d.freshness_counts.no_entry}`:'');
