@@ -169,7 +169,7 @@ function show(){
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
   const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
-  $('#lead').textContent=`${c.total} kaam. Chal rahe ${c['chal raha']} (inme ${c.chal_purana||0} ka haal 48 ghante se purana). Khule ${c.khula}. Usne pause kiye ${c.paused||0}. Jawab aana hai ${c.jawab||0}. Ruke ${c.ruka||0}, band ${c.band||0}.`;
+  $('#lead').textContent=`${c.total} kaam. Chal rahe ${c['chal raha']} (inme ${c.chal_purana||0} ka haal 48 ghante se purana). Agent chup ${c.chup||0} (agent zinda, todo 48 ghante se chup). Uske paas ${c.uske_paas||0}. Bahar ke paas ${c.bahar||0}. Khule ${c.khula}. Usne pause kiye ${c.paused||0}. Jawab aana hai ${c.jawab||0}. Ruke ${c.ruka||0}, band ${c.band||0}.`;
   const dl=DATA.delta||{};
   const bits=[];
   if(dl.since){ bits.push('Pichhli baar se ab tak: '+(dl.naye&&dl.naye.length?dl.naye.length+' naya kaam':'koi naya kaam nahi')+(dl.badle&&dl.badle.length?', '+dl.badle.length+' kaam ka haal badla':'')+'.'); }
