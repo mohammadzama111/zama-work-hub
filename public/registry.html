@@ -14,6 +14,9 @@
   .row{background:#141a21;border:1px solid #1e2730;border-radius:12px;padding:10px 12px;margin:9px 0}
   .row.mismatch{border-color:#7a3b3b;background:#1b1414}
   .row.stale{border-left:3px solid #c9a227}
+  .row.late{border-left:3px solid #c9a227}
+  .row.drift{border-left:3px solid #ff6b6b}
+  .row.stamp{border-left:3px solid #63d68b}
   .row.noentry{border-left:3px solid #555}
   .row.unreachable{border-color:#4a4a4a;background:#171a1d}
   .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -46,8 +49,9 @@
   <div class="help">
     <b>Kaise padhein:</b> har line ek site hai aur uska asli live version.<br>
     Laal/orange line hi dhyan maangti hai - <b>stamp toota</b> ya <b>site nahi mili</b>.<br>
-    <b>Fresh</b> = sheet ka version live se match karta hai. <b>Drift</b> = version alag hai. <b>No entry</b> = sheet me row nahi. Sheet ki tareekh sirf jaankari hai - freshness usse nahi banti.<br>
-    <b>Last deploy</b> site ke apne stamp se aata hai (uska asli waqt), kisi sheet ya file se nahi.
+    <b>Rang ka matlab:</b> <b style="color:#63d68b">HARA</b> = record site ke apne stamp se (build ke waqt likha) - hamesha taaza. <b style="color:#ff9b9b">LAAL</b> = sheet ka version live se ALAG hai - jo chal raha hai wo record me nahi, jaldi dekho. <b style="color:#f0b429">PEELA</b> = version match karta hai par sheet 24 ghante se refresh nahi hui - likhna baaki. <b>Grey</b> = sheet me row nahi.<br>
+    <b>Last deploy</b> site ke apne stamp se aata hai (uska asli waqt), kisi sheet ya file se nahi.<br>
+    <b>Badge wahi kehta hai jo card kehta hai:</b> Stamp se / Fresh / Drift / Record purana / Row nahi / Stamp toota / Nahi mila. Badge kabhi card se ulta nahi hoga.
   </div>
   <div id="rows"></div>
 </main>
@@ -56,14 +60,25 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','
 fetch('/registry.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('gen').textContent=new Date(d.generated_at).toLocaleString();
   const c=d.counts||{};
-  document.getElementById('counts').textContent=`${d.rows.length} site · ok ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.drift_rows?` · drift ${d.drift_rows}`:'') + ((d.freshness_counts&&d.freshness_counts.no_entry)?` · sheet me row nahi ${d.freshness_counts.no_entry}`:'');
+  document.getElementById('counts').textContent=`${d.rows.length} site · stamp mila ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.stamp_rows?` · record stamp se ${d.stamp_rows}`:'') + (d.drift_rows?` · LAAL (version alag) ${d.drift_rows}`:'') + (d.late_rows?` · PEELA (record purana, version match) ${d.late_rows}`:'') + ((d.sheet_missing_rows!=null?d.sheet_missing_rows:(d.freshness_counts&&d.freshness_counts.no_entry))?` · sheet me row nahi ${d.sheet_missing_rows!=null?d.sheet_missing_rows:d.freshness_counts.no_entry}`:'');
   document.getElementById('rows').innerHTML=d.rows.map(r=>{
-    const cls=[r.status, r.freshness==='drift'?'stale':'', r.freshness==='no_entry'?'noentry':''].join(' ').trim();
-    const freshNote=r.freshness==='drift'?`<div class="kv warn">Drift: sheet ka version live se alag hai</div>`:(r.freshness==='no_entry'?`<div class="kv drift">Sheet me row nahi</div>`:'');
-    const sheetNote=(r.sheet_age_hours!=null)?`<div class="kv drift">sheet last touched: ${r.sheet_age_hours} ghante pehle (jaankari)</div>`:'';
-    const reg=r.registry_version?`<div class="kv drift">Drive sheet me: ${esc(r.registry_version)}</div>`:'';
+    const cls=[r.status, r.freshness==='drift'?'drift':'', r.freshness==='late'?'late':'', r.freshness==='stamp'?'stamp':'', r.freshness==='no_entry'?'noentry':''].join(' ').trim();
+    const freshNote=r.freshness==='stamp'?`<div class="kv" style="color:#63d68b">record: site ka apna stamp (build ke waqt) - sheet se compare nahi</div>`:(r.freshness==='drift'?`<div class="kv warn">LAAL: sheet ka version live se alag hai - record peeche hai</div>`:(r.freshness==='late'?`<div class="kv" style="color:#f0b429">PEELA: version match karta hai, par sheet 24 ghante se refresh nahi hui</div>`:(r.freshness==='no_entry'?`<div class="kv drift">Sheet me row nahi</div>`:'')));
+    const sheetNote=(r.sheet_age_hours!=null)?`<div class="kv drift">sheet last touched: ${r.sheet_age_hours} ghante pehle</div>`:'';
+    const reg=r.registry_version?`<div class="kv drift">Drive sheet me: ${esc(r.registry_version)}</div>`:`<div class="kv drift">Sheet me row nahi (tools tab me is site ki row hi nahi) - record site ke apne stamp se</div>`;
+    // NOTE: badge ke rang ke liye CSS classes borrow ki gayi hain - 'Record purana' badge .stamp_invalid
+    // class use karta hai (peela) aur 'Row nahi' badge .unreachable (grey). Rang sahi aate hain, par naam
+    // apna matlab nahi batate: kal koi .stamp_invalid ka rang badlega to peela badge bhi badal jayega.
+    // Permanent fix: .st-peela aur .st-grey class banao aur unhe yahan use karo.
+    const badge = r.status==='unreachable' ? ['Nahi mila','unreachable']
+      : r.status==='stamp_invalid' ? ['Stamp toota','stamp_invalid']
+      : r.freshness==='drift' ? ['Drift','mismatch']
+      : r.freshness==='late' ? ['Record purana','stamp_invalid']
+      : r.freshness==='no_entry' ? ['Row nahi','unreachable']
+      : r.freshness==='stamp' ? ['Stamp se','ok']
+      : ['Fresh','ok'];
     return `<div class="row ${cls}">
-      <div class="top"><span class="name">${esc(r.name)}</span><span class="st ${esc(r.status)}">${esc(r.status)}</span></div>
+      <div class="top"><span class="name">${esc(r.name)}</span><span class="st ${badge[1]}">${badge[0]}</span></div>
       <div class="kv">live: <b>${esc(r.live_version||'-')}</b></div>
       <div class="kv">last deploy: <b>${r.last_deploy_at?esc(r.last_deploy_at):'stamp me waqt nahi'}</b></div>
       ${r.sha?`<div class="kv">sha: ${esc(r.sha)}</div>`:''}

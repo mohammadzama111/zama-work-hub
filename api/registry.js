@@ -159,17 +159,27 @@ async function buildRow(site, registry) {
     }
   }
 
-  // Freshness sirf VERSION se naapi jaati hai, tareekh se nahi. Sheet ki tareekh batati hai
-  // ki kisi ne sheet kab chhui - deploy kab hua, wo nahi. Version match karta hai to site
-  // fresh hai, chahe row 10 din purani ho.
-  //   fresh    = sheet ka version live stamp se match karta hai
-  //   drift    = sheet ka version alag hai (yahi asli khatra hai)
-  //   no_entry = sheet me us site ki row hi nahi
+  // Freshness ka record do jagah se aa sakta hai, aur unka matlab alag hai:
+  //
+  // A) STAMP-BACKED (site ka apna stamp, jisme build ka waqt hai): record deploy ne khud likha hai
+  //    build ke waqt - wahi asli record hai. Sheet se compare hi nahi karte, kyunki sheet koi bharta
+  //    nahi; us se compare karna har roz jhootha laal/peela paida karta hai.
+  //      stamp            = record site ke apne stamp se, hamesha taaza
+  //
+  // B) SHEET-BACKED (jis site ka stamp waqt nahi deta): sheet hi record hai, is liye wahan alarm ka matlab hai:
+  //      drift    (LAAL)  = sheet ka version live stamp se alag hai - jo chal raha hai wo record me nahi
+  //      late     (PEELA) = version match karta hai, par sheet 24 ghante se refresh nahi hui - likhna baaki
+  //      fresh            = version match + sheet 24 ghante ke andar
+  //      no_entry         = sheet me us site ki row hi nahi
+  const stamped = Boolean(live && stampTime(live.version));
   const drift = Boolean(registry_version && live && core(registry_version) !== core(live.version));
   const freshness = !live ? 'unknown'
+    : stamped ? 'stamp'
     : !registry_version ? 'no_entry'
-    : drift ? 'drift' : 'fresh';
-  // purana naam `stale` rakha hai (HTML class isse chalti hai), par ab ye sirf asli drift par true hai.
+    : drift ? 'drift'
+    : (registry_age_h !== null && registry_age_h > 24) ? 'late'
+    : 'fresh';
+  // purana naam `stale` sirf asli masle (drift) par true hai - peeli sustii alarm nahi.
   const stale = freshness === 'drift';
 
   return {
@@ -181,6 +191,7 @@ async function buildRow(site, registry) {
     sha: live ? live.sha : null,
     registry_version,
     freshness,
+    record_source: stamped ? 'stamp' : 'sheet',
     last_deploy_at: live ? stampTime(live.version) : null,
     sheet_age_hours: registry_age_h,
     registry_drift_hours: drift ? registry_age_h : null,
@@ -199,19 +210,27 @@ module.exports = async function handler(req, res) {
   const counts = { ok: 0, stamp_invalid: 0, unreachable: 0 };
   for (const r of rows) counts[r.status] = (counts[r.status] || 0) + 1;
   // Freshness counts (sheet ke muqable): ye status se alag hain.
-  const freshness_counts = { fresh: 0, drift: 0, no_entry: 0, unknown: 0 };
+  const freshness_counts = { stamp: 0, fresh: 0, late: 0, drift: 0, no_entry: 0, unknown: 0 };
   for (const r of rows) freshness_counts[r.freshness] = (freshness_counts[r.freshness] || 0) + 1;
   const drift_rows = rows.filter((r) => r.freshness === 'drift').length;
+  const late_rows = rows.filter((r) => r.freshness === 'late').length;
+  const stamp_rows = rows.filter((r) => r.freshness === 'stamp').length;
+  // Sheet me row hi nahi (chahe row ka apna stamp ho): ye ginti freshness se alag rakhi jaati hai,
+  // warna stamp-backed hone par 'sheet me row nahi' wali jaankari chhup jaati hai.
+  const sheet_missing_rows = rows.filter((r) => !r.registry_version).length;
   const payload = {
     ok: true,
     generated_at: new Date().toISOString(),
     source: 'live pull: har row us site ke apne version stamp se aayi hai',
     registry_source: registry.ok ? 'read.tools' : 'unavailable',
-    freshness_rule: 'freshness version se banti hai, tareekh se nahi: fresh = sheet ka version live stamp se match karta hai; drift = version alag hai; no_entry = sheet me row nahi. Sheet ki tareekh (sheet_age_hours) sirf jaankari hai - decision usse nahi hota. Status sirf live stamp se banta hai (ok / unreachable / stamp_invalid)',
+    freshness_rule: 'Record do jagah se: STAMP-BACKED rows ka record site ka apna stamp hai (build ke waqt likha - waqt + sha), sheet se compare nahi hota kyunki sheet manual hai. SHEET-BACKED rows (jinka stamp waqt nahi deta): LAAL (drift) = sheet ka version live se alag, jaldi dekho; PEELA (late) = version match par sheet 24 ghante se refresh nahi hui, likhna baaki; fresh = match + 24 ghante ke andar; no_entry = sheet me row nahi. Status sirf live stamp se banta hai (ok / unreachable / stamp_invalid)',
     drive_note: 'Drive sheet manual hai. Freshness sheet ke version aur live stamp ke match se banti hai; sheet_age_hours sirf jaankari ke liye hai.',
     counts,
     freshness_counts,
     drift_rows,
+    late_rows,
+    stamp_rows,
+    sheet_missing_rows,
     rows
   };
   res.setHeader('content-type', 'application/json; charset=utf-8');
