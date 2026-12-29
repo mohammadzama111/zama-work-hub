@@ -86,7 +86,9 @@ h2{font-size:18px;margin:26px 0 10px}
     <div class="stats">
       <div class="stat"><b id="s-total">0</b><span>Kul kaam</span></div>
       <div class="stat"><b id="s-run" style="color:var(--green)">0</b><span>Chal rahe</span></div>
-      <div class="stat"><b id="s-chup" style="color:var(--amber)">0</b><span>Agent zinda, todo chup</span></div>
+      <div class="stat"><b id="s-chup" style="color:var(--amber)">0</b><span>Agent chup</span></div>
+      <div class="stat"><b id="s-uske" style="color:var(--blue)">0</b><span>Uske paas</span></div>
+      <div class="stat"><b id="s-bahar">0</b><span>Bahar ke paas</span></div>
       <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
       <div class="stat"><b id="s-ruka" style="color:var(--amber)">0</b><span>Ruke</span></div>
       <div class="stat"><b id="s-band" style="color:var(--mu)">0</b><span>Band</span></div>
@@ -98,7 +100,9 @@ h2{font-size:18px;margin:26px 0 10px}
       <input id="q" type="search" placeholder="Kaam dhundo... (jaise library, jarvis, apk)">
       <button class="chip on" data-f="all">Sab</button>
       <button class="chip" data-f="chal raha">Chal rahe</button>
-      <button class="chip" data-f="chup">Agent zinda, todo chup</button>
+      <button class="chip" data-f="chup">Agent chup</button>
+      <button class="chip" data-f="uske_paas">Uske paas</button>
+      <button class="chip" data-f="bahar">Bahar ke paas</button>
       <button class="chip" data-f="atka">Atke</button>
       <button class="chip" data-f="khula">Khule</button>
       <button class="chip" data-f="khula_purana">Khule + purana haal</button>
@@ -128,11 +132,13 @@ async function load(pw){
   return true;
 }
 function ago(d){if(d==null)return 'koi update nahi';if(d<=0)return 'aaj update';if(d===1)return 'kal update';return d+' din pehle update'}
-function badge(s){const c=s==='chal raha'?'b-run':(s==='chup'?'b-pause':(s==='atka'?'b-stuck':((s==='ruka'||s==='band'||s==='paused')?'b-pause':(s==='jawab'?'b-jawab':'b-open'))));return `<span class="badge ${c}">${esc(s)}</span>`}
+function badge(s){const c=s==='chal raha'?'b-run':((s==='chup'||s==='paused'||s==='ruka'||s==='band')?'b-pause':(s==='uske_paas'?'b-jawab':(s==='atka'?'b-stuck':(s==='jawab'?'b-jawab':'b-open'))));return `<span class="badge ${c}">${esc(s)}</span>`}
 function render(){
   const rows=DATA.works.filter(w=>{
     if(FILTER==='purana'){if(w.group!=='purana')return false;}
     else if(FILTER==='chup'){if(w.state!=='chup')return false;}
+    else if(FILTER==='uske_paas'){if(w.state!=='uske_paas')return false;}
+    else if(FILTER==='bahar'){if(w.state!=='bahar')return false;}
     else if(FILTER==='purana_haal'){if(!w.purana_haal)return false;}
     else if(FILTER==='khula_purana'){if(!(w.state==='khula'&&w.purana_haal))return false;}
     else if(FILTER==='paused'){if(w.state!=='paused')return false;}
@@ -158,6 +164,8 @@ function show(){
   const sp=document.getElementById('s-paused'); if(sp) sp.textContent=c.paused||0;
   const sj=document.getElementById('s-jawab'); if(sj) sj.textContent=c.jawab||0;
   const sc=document.getElementById('s-chup'); if(sc) sc.textContent=c.chup||0;
+  const su=document.getElementById('s-uske'); if(su) su.textContent=c.uske_paas||0;
+  const sb=document.getElementById('s-bahar'); if(sb) sb.textContent=c.bahar||0;
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
   const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
