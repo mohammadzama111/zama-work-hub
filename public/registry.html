@@ -14,6 +14,7 @@
   .row{background:#141a21;border:1px solid #1e2730;border-radius:12px;padding:10px 12px;margin:9px 0}
   .row.mismatch{border-color:#7a3b3b;background:#1b1414}
   .row.stale{border-left:3px solid #c9a227}
+  .row.noentry{border-left:3px solid #555}
   .row.unreachable{border-color:#4a4a4a;background:#171a1d}
   .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .name{font-weight:700}
@@ -45,7 +46,8 @@
   <div class="help">
     <b>Kaise padhein:</b> har line ek site hai aur uska asli live version.<br>
     Laal/orange line hi dhyan maangti hai - <b>stamp toota</b> ya <b>site nahi mili</b>.<br>
-    "Drive drift" sirf jaankari hai - Drive sheet abhi manual hai, site kharab nahi.
+    <b>Fresh</b> = sheet ka version live se match karta hai. <b>Drift</b> = version alag hai. <b>No entry</b> = sheet me row nahi. Sheet ki tareekh sirf jaankari hai - freshness usse nahi banti.<br>
+    <b>Last deploy</b> site ke apne stamp se aata hai (uska asli waqt), kisi sheet ya file se nahi.
   </div>
   <div id="rows"></div>
 </main>
@@ -54,16 +56,18 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','
 fetch('/registry.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('gen').textContent=new Date(d.generated_at).toLocaleString();
   const c=d.counts||{};
-  document.getElementById('counts').textContent=`${d.rows.length} site · ok ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.drive_stale_rows?` · Drive sheet purani (${d.drive_stale_rows})`:'');
+  document.getElementById('counts').textContent=`${d.rows.length} site · ok ${c.ok||0} · stamp toota ${c.stamp_invalid||0} · site nahi mili ${c.unreachable||0}` + (d.drift_rows?` · drift ${d.drift_rows}`:'') + ((d.freshness_counts&&d.freshness_counts.no_entry)?` · sheet me row nahi ${d.freshness_counts.no_entry}`:'');
   document.getElementById('rows').innerHTML=d.rows.map(r=>{
-    const cls=[r.status, r.stale?'stale':''].join(' ').trim();
-    const staleNote=(r.registry_drift_hours!=null)?`<div class="kv drift">Drive drift: ${r.registry_drift_hours} ghante purani value (site kharab nahi)</div>`:'';
-    const reg=r.registry_version?`<div class="kv drift">Drive sheet me: ${esc(r.registry_version)}</div>`:`<div class="kv drift">Drive sheet me row nahi</div>`;
+    const cls=[r.status, r.freshness==='drift'?'stale':'', r.freshness==='no_entry'?'noentry':''].join(' ').trim();
+    const freshNote=r.freshness==='drift'?`<div class="kv warn">Drift: sheet ka version live se alag hai</div>`:(r.freshness==='no_entry'?`<div class="kv drift">Sheet me row nahi</div>`:'');
+    const sheetNote=(r.sheet_age_hours!=null)?`<div class="kv drift">sheet last touched: ${r.sheet_age_hours} ghante pehle (jaankari)</div>`:'';
+    const reg=r.registry_version?`<div class="kv drift">Drive sheet me: ${esc(r.registry_version)}</div>`:'';
     return `<div class="row ${cls}">
       <div class="top"><span class="name">${esc(r.name)}</span><span class="st ${esc(r.status)}">${esc(r.status)}</span></div>
       <div class="kv">live: <b>${esc(r.live_version||'-')}</b></div>
+      <div class="kv">last deploy: <b>${r.last_deploy_at?esc(r.last_deploy_at):'stamp me waqt nahi'}</b></div>
       ${r.sha?`<div class="kv">sha: ${esc(r.sha)}</div>`:''}
-      ${reg}${staleNote}
+      ${reg}${freshNote}${sheetNote}
       ${r.note?`<div class="kv warn">${esc(r.note)}</div>`:''}
       <div class="kv"><a href="${esc(r.page)}">${esc(r.page)}</a></div>
     </div>`;

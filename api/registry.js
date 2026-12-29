@@ -4,13 +4,13 @@
 // with a cache-buster, right now. If a site cannot be read, the row says "unreachable" -
 // it never guesses a version.
 //
-// The Drive registry (read.tools) is read as a second column, only to compare: a row whose
-// recorded value differs from the live stamp is "mismatch", and a recorded value older than
-// 24 hours is "stale". The Drive sheet is not the source of any version here.
+// The Drive registry (read.tools) is read as a second column, only to compare VERSIONS: a row
+// whose recorded value differs from the live stamp is "drift"; a row whose recorded value matches
+// is "fresh" (sheet ki tareekh se koi farq nahi padta); a site with no recorded row is "no_entry".
+// The Drive sheet is not the source of any version here, and its timestamp is only information.
 
 const REGISTRY = 'https://script.google.com/macros/s/AKfycbw6qxVhh1eaN4LApj27nGMR0X3cuTfsvM_nU0G8itSSqz4T_t20_30nWxT04kB7qZ2hlA/exec';
 const TIMEOUT_MS = 6000;
-const STALE_HOURS = 24;
 
 const SITES = [
   { id: 'jarvis',         name: 'Jarvis',           site: 'https://jarvis-sigma-lac.vercel.app',            url: 'https://jarvis-sigma-lac.vercel.app/version.txt',  kind: 'text' },
@@ -68,6 +68,12 @@ function parseJson(body) {
 
 // Ek stamp jo apne andar saal-purana date likhta hai, wo "mismatch" nahi - wo toota hua stamp hai.
 const MAX_STAMP_AGE_DAYS = 365;
+// Stamp apne andar deploy ka poora waqt likhta hai ("... 2026-12-28T10:02:02Z abc1234").
+// Wahi deploy ka asli record hai - kisi sheet ya file ki zaroorat nahi.
+function stampTime(v) {
+  const m = String(v || '').match(/(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)/);
+  return m ? m[1] : null;
+}
 function stampDate(v) {
   const m = String(v || '').match(/(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}:\d{2}/);
   if (!m) return null;
@@ -153,12 +159,18 @@ async function buildRow(site, registry) {
     }
   }
 
-  // stale = the recorded registry value has not been refreshed for a day. A row with no
-  // recorded value cannot be stale; it is simply new.
-  const stale = registry_age_h !== null && registry_age_h > STALE_HOURS;
-
-  const drift = (registry_version && live && core(registry_version) !== core(live.version))
-    ? registry_age_h : null;
+  // Freshness sirf VERSION se naapi jaati hai, tareekh se nahi. Sheet ki tareekh batati hai
+  // ki kisi ne sheet kab chhui - deploy kab hua, wo nahi. Version match karta hai to site
+  // fresh hai, chahe row 10 din purani ho.
+  //   fresh    = sheet ka version live stamp se match karta hai
+  //   drift    = sheet ka version alag hai (yahi asli khatra hai)
+  //   no_entry = sheet me us site ki row hi nahi
+  const drift = Boolean(registry_version && live && core(registry_version) !== core(live.version));
+  const freshness = !live ? 'unknown'
+    : !registry_version ? 'no_entry'
+    : drift ? 'drift' : 'fresh';
+  // purana naam `stale` rakha hai (HTML class isse chalti hai), par ab ye sirf asli drift par true hai.
+  const stale = freshness === 'drift';
 
   return {
     site: site.id,
@@ -168,7 +180,10 @@ async function buildRow(site, registry) {
     live_version: live ? live.version : null,
     sha: live ? live.sha : null,
     registry_version,
-    registry_drift_hours: drift,
+    freshness,
+    last_deploy_at: live ? stampTime(live.version) : null,
+    sheet_age_hours: registry_age_h,
+    registry_drift_hours: drift ? registry_age_h : null,
     status,
     stale,
     checked_at,
@@ -183,16 +198,20 @@ module.exports = async function handler(req, res) {
   // Drive ki purani value (stale / drift) jaankari hai, alarm nahi - is liye counts me nahi.
   const counts = { ok: 0, stamp_invalid: 0, unreachable: 0 };
   for (const r of rows) counts[r.status] = (counts[r.status] || 0) + 1;
-  const drive_stale_rows = rows.filter((r) => r.stale).length;
+  // Freshness counts (sheet ke muqable): ye status se alag hain.
+  const freshness_counts = { fresh: 0, drift: 0, no_entry: 0, unknown: 0 };
+  for (const r of rows) freshness_counts[r.freshness] = (freshness_counts[r.freshness] || 0) + 1;
+  const drift_rows = rows.filter((r) => r.freshness === 'drift').length;
   const payload = {
     ok: true,
     generated_at: new Date().toISOString(),
     source: 'live pull: har row us site ke apne version stamp se aayi hai',
     registry_source: registry.ok ? 'read.tools' : 'unavailable',
-    stale_rule: 'stale = Drive registry me likhi value ' + STALE_HOURS + ' ghante se purani hai; status sirf live stamp se banta hai (ok / unreachable / stamp_invalid)',
-    drive_note: 'Drive sheet abhi manual hai - registry_drift_hours sirf jaankari ke liye hai, site kharab nahi',
+    freshness_rule: 'freshness version se banti hai, tareekh se nahi: fresh = sheet ka version live stamp se match karta hai; drift = version alag hai; no_entry = sheet me row nahi. Sheet ki tareekh (sheet_age_hours) sirf jaankari hai - decision usse nahi hota. Status sirf live stamp se banta hai (ok / unreachable / stamp_invalid)',
+    drive_note: 'Drive sheet manual hai. Freshness sheet ke version aur live stamp ke match se banti hai; sheet_age_hours sirf jaankari ke liye hai.',
     counts,
-    drive_stale_rows,
+    freshness_counts,
+    drift_rows,
     rows
   };
   res.setHeader('content-type', 'application/json; charset=utf-8');
