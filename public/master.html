@@ -89,6 +89,7 @@ h2{font-size:18px;margin:26px 0 10px}
       <div class="stat"><b id="s-chup" style="color:var(--amber)">0</b><span>Agent chup</span></div>
       <div class="stat"><b id="s-uske" style="color:var(--blue)">0</b><span>Uske paas</span></div>
       <div class="stat"><b id="s-bahar">0</b><span>Bahar ke paas</span></div>
+      <div class="stat"><b id="s-ready" style="color:var(--green)">0</b><span>Taiyar, live nahi</span></div>
       <div class="stat"><b id="s-stuck" style="color:var(--red)">0</b><span>Atke</span></div>
       <div class="stat"><b id="s-ruka" style="color:var(--amber)">0</b><span>Ruke</span></div>
       <div class="stat"><b id="s-band" style="color:var(--mu)">0</b><span>Band</span></div>
@@ -103,6 +104,7 @@ h2{font-size:18px;margin:26px 0 10px}
       <button class="chip" data-f="chup">Agent chup</button>
       <button class="chip" data-f="uske_paas">Uske paas</button>
       <button class="chip" data-f="bahar">Bahar ke paas</button>
+      <button class="chip" data-f="ready_nl">Taiyar, live nahi</button>
       <button class="chip" data-f="atka">Atke</button>
       <button class="chip" data-f="khula">Khule</button>
       <button class="chip" data-f="khula_purana">Khule + purana haal</button>
@@ -151,6 +153,7 @@ function render(){
     else if(FILTER==='chup'){if(w.state!=='chup')return false;}
     else if(FILTER==='uske_paas'){if(w.state!=='uske_paas')return false;}
     else if(FILTER==='bahar'){if(w.state!=='bahar')return false;}
+    else if(FILTER==='ready_nl'){if(!w.ready_nl)return false;}
     else if(FILTER==='purana_haal'){if(!w.purana_haal)return false;}
     else if(FILTER==='khula_purana'){if(!(w.state==='khula'&&w.purana_haal))return false;}
     else if(FILTER==='paused'){if(w.state!=='paused')return false;}
@@ -162,7 +165,7 @@ function render(){
   $('#list').innerHTML = rows.length? rows.map(w=>`
     <div class="card">
       <div class="row1"><div class="title">${esc(w.title)}</div>${badge(w.state)}</div>
-      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${waitTxt(w)}${chupTxt(w)}${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">28 din se chhua nahi</span>':''}</div>
+      <div class="meta"><span>Kaun: ${esc(w.who)}</span><span>${ago(w.age)}</span>${waitTxt(w)}${chupTxt(w)}${w.ready_nl?'<span class="stale">ban chuka, live nahi</span>':''}${w.purana_haal?'<span class="stale">purana haal</span>':''}${w.group==='purana'?'<span class="grp">purana kaam - rebuild me</span>':''}${w.stale?'<span class="stale">28 din se chhua nahi</span>':''}</div>
       ${w.haal?`<div class="haal">Aakhri haal: ${esc(w.haal)}</div>`:''}
       ${w.kyun?`<div class="kyun"><b>Kyun atka:</b> ${esc(w.kyun)}</div>`:''}
       ${w.note?`<div class="kyun"><b>Faisla:</b> ${esc(w.note)}</div>`:''}
@@ -179,6 +182,7 @@ function show(){
   const sc=document.getElementById('s-chup'); if(sc) sc.textContent=c.chup||0;
   const su=document.getElementById('s-uske'); if(su) su.textContent=c.uske_paas||0;
   const sb=document.getElementById('s-bahar'); if(sb) sb.textContent=c.bahar||0;
+  const sr=document.getElementById('s-ready'); if(sr) sr.textContent=c.ready_nl||0;
   $('#s-stuck').textContent=c.atka; $('#s-open').textContent=c.khula;
   const rk=document.getElementById('s-ruka'); if(rk) rk.textContent=c.ruka||0;
   const bd=document.getElementById('s-band'); if(bd) bd.textContent=c.band||0;
