@@ -89,11 +89,17 @@ export default async function middleware(req){
   const t=url.searchParams.get('t');
   if(t){
     if(await valid(t)){
+      /* Core ka token sirf 2 minute ka hota hai. Use hi cookie me daalne se login har 2 minute baad
+         toot jata tha (30-din wali cookie ke andar 2-minute ki umar). Isliye Core ka token sirf EK BAAR
+         verify hota hai, phir hub apna 30-din ka signed token banata hai - wahi cookie me jata hai.
+         Token ka shape wahi hai jo valid() padhta hai: <exp>.<hmac(SITE|exp)>. */
+      const exp=String(Date.now()+MAXAGE*1000);
+      const own=exp+'.'+await hmac(SITE+'|'+exp,SECRETS[0]);
       url.searchParams.delete('t');
       // Response.redirect() ke headers immutable hote hain - Set-Cookie append karne par 500 aata tha.
       return new Response(null,{status:302,headers:{
         'location':url.toString(),
-        'set-cookie':COOKIE+'='+encodeURIComponent(t)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+MAXAGE,
+        'set-cookie':COOKIE+'='+encodeURIComponent(own)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+MAXAGE,
         'cache-control':'no-store'
       }});
     }

@@ -3107,7 +3107,7 @@
     "site": "build 2026-12-28 (version.txt, registry deploy)",
     "siteUrl": "https://zama-work-hub.vercel.app",
     "apk": "1.1.1",
-    "apkUrl": "https://zama-work-hub.vercel.app/apk/zama-work-hub-1.1.1.apk",
+    "apkUrl": "https://zama-work-hub.vercel.app/app/zama-work-hub-1.1.1.apk",
     "state": "match",
     "note": "Apna app live hai. APK 1.1.1 site ke apne /apk/ path par hai, 148,341 bytes (28 Dec, download se naapa); app webview me live site kholta hai. Site ka build stamp yahan hardcode nahi - wo har deploy par badalta hai, isliye asli value /version.txt se padhi jati hai (28 Dec 15:20 IST par: zama-work-hub 2026-12-28T08:44:23Z dc1ebeb1c902)."
    }
