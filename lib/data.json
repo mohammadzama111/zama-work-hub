@@ -3157,9 +3157,9 @@
     "site": "live (26 Dec, 5:35 PM)",
     "siteUrl": null,
     "apk": "1.0.0 (armv7), 70,517 bytes",
-    "apkUrl": null,
+    "apkUrl": "https://zama-core.vercel.app/apk/zamacore-latest.apk",
     "state": "match",
-    "note": "Gate, one-tap link aur APK - teenon ek hi deploy se. Koi link yahan nahi rakha, sirf status."
+    "note": "Gate, one-tap link aur APK - teenon ek hi deploy se. Link ab yahan bhi hai (30 Dec): pehle null tha, is liye hub se dekhte hue lagta tha Core ka koi download nahi. Asli page /app/ par button hai, aur /app/version.json ka size/sha build par asli APK ke bytes se banta hai."
    }
   },
   {
