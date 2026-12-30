@@ -4156,7 +4156,7 @@
  },
  "today": {
   "date": "30 Dec 2026",
-  "label": "Aaj kya hua",
+  "label": "Haath se likhe notes - kya badla aur kyun",
   "sections": [
    {
     "title": "30 Dec subah - do site ka login toota hua tha, dono theek",
@@ -4173,7 +4173,7 @@
  "days": [
   {
    "date": "30 Dec 2026",
-   "label": "Aaj kya hua",
+   "label": "Haath se likhe notes - kya badla aur kyun",
    "sections": [
     {
      "title": "30 Dec subah - do site ka login toota hua tha, dono theek",
@@ -4189,7 +4189,7 @@
   },
   {
    "date": "25 Dec 2026",
-   "label": "Pehle",
+   "label": "Pehle ke notes",
    "sections": [
     {
      "title": "25 Dec subah - mirror patch, stamp ka sach, ek canonical URL",

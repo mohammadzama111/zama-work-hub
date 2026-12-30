@@ -80,7 +80,11 @@ function meta(s){const r=[];if(s.start)r.push(`Started: <b>${esc(s.start)}</b>`)
 function rel(p,c){const r=p.release;if(!r)return '';const cls=r.state==='mismatch'?' bad':(r.state==='none'?' dim':'');const site=r.site?esc(r.site):'koi site nahi';const apk=r.apk?esc(r.apk):'koi app nahi';const dl=r.apkUrl?`<a href="${esc(r.apkUrl)}" target="_blank" rel="noopener noreferrer">link kholo</a>`:'-';if(c)return `<span class="rel1${cls}">Site ${site} · APK ${apk}</span>`;return `<div class="rel${cls}"><div><small>Site</small><b>${site}</b></div><div><small>APK</small><b>${apk}</b></div><div><small>Download</small>${dl}</div></div>`}
 function card(p){const s=st(p);return `<a class="card" style="--c:${col(s.k)}" href="#/${p.slug}">${pill(p)}<span class="name">${esc(p.name)}</span><span class="bl">${esc(p.blurb)}</span>${rel(p,1)}${bar(s)}${meta(s)}</a>`}
 function match(p){const s=st(p);if(FILT!=='all'&&grp(s.k)!==FILT)return false;if(Q){const t=(p.name+' '+p.blurb+' '+p.tag).toLowerCase();if(!t.includes(Q))return false}return true}
-function fresh(){const iso=D.updated_at;let h=null;if(iso){const t=Date.parse(iso);if(!isNaN(t))h=(Date.now()-t)/36e5}
+function fresh(){const R=D.registry_today;
+if(R&&R.ok&&R.items&&R.items.length){const n=R.items[0];const h=n.age_h;const cls=h<6?'ok':(h<24?'warn':'bad');const lab=h<1?'abhi':(h<24?Math.round(h)+' ghante pehle':Math.round(h/24)+' din pehle');
+return '<span class="fresh '+cls+'">&#9679;</span> Aakhri deploy: <b>'+esc(n.name)+'</b> ('+lab+(n.sha?', '+esc(String(n.sha).slice(0,7)):'')+')'+(D.updated?' &middot; haath se likha: <b>'+esc(D.updated)+'</b>':'')+'. '}
+if(R&&!R.ok)return '<span class="fresh warn">&#9679;</span> Registry se list nahi aayi ('+esc(R.error||'unknown')+') - page ka data <b>'+esc(D.updated||'?')+'</b> ka hai. ';
+const iso=D.updated_at;let h=null;if(iso){const t=Date.parse(iso);if(!isNaN(t))h=(Date.now()-t)/36e5}
 if(h==null)return D.updated?'Aakhri baar update: <b>'+esc(D.updated)+'</b>. ':'';
 const cls=h<6?'ok':(h<24?'warn':'bad');
 const lab=h<1?'abhi':(h<24?Math.round(h)+' ghante pehle':Math.round(h/24)+' din pehle');
@@ -89,13 +93,20 @@ function daysSec(){const A=(D.days&&D.days.length)?D.days:(D.today?[D.today]:[])
 return A.map((d,i)=>{const body=d.sections?d.sections.map(x=>'<div class="tg">'+esc(x.title)+'</div><ul>'+x.items.map(it=>'<li>'+esc(it)+'</li>').join('')+'</ul>').join(''):esc(d.text||'');
 const lab=(d.label||(i?'Pehle':'Aaj kya hua'))+(d.date?' ('+esc(d.date)+')':'');
 return '<div class="today"'+(i?' style="opacity:.94"':'')+'><b>'+esc(lab)+'</b>'+body+'</div>'}).join('')}
+function regSec(){const R=D.registry_today;
+if(!R)return '';
+if(!R.ok)return '<div class="today" style="border-left:4px solid var(--prog)"><b>Registry se list</b><div class="note">Nahi aayi ('+esc(R.error||'unknown')+'). Jo neeche haath se likha hai wahi sach hai.</div></div>';
+const it=(R.items&&R.items.length)?R.items.map(x=>{const cls=x.age_h<=6?'ok':(x.age_h<=24?'warn':'bad');return '<li><span class="fresh '+cls+'">&#9679;</span> <b>'+esc(x.name)+'</b> - '+(x.age_h<1?'abhi':Math.round(x.age_h)+' ghante pehle')+(x.sha?' &middot; '+esc(String(x.sha).slice(0,7)):'')+(x.page?' &middot; <a href="'+esc(x.page)+'" target="_blank" rel="noopener noreferrer">site kholo</a>':'')+'</li>'}).join(''):'<li>Pichhle 24 ghante me koi naya stamp nahi aaya.</li>';
+const rows=(R.sites||[]).map(x=>{const a=x.age_h;const cls=a===null?'':(a<=24?'ok':(a<=168?'warn':'bad'));const lab=a===null?'stamp nahi mila':(a<1?'abhi':(a<24?Math.round(a)+' ghante':Math.round(a/24)+' din'));return '<tr><td><b>'+esc(x.name)+'</b></td><td><span class="fresh '+cls+'">&#9679;</span> '+lab+'</td><td>'+esc((x.sha||'').slice(0,7)||'-')+'</td><td>'+esc(x.status||'-')+'</td></tr>'}).join('');
+return '<div class="today" style="border-left:4px solid var(--live)"><b>Registry se - pichhle '+esc(String(R.window_hours||24))+' ghante me kya live hua</b><ul>'+it+'</ul></div>'
++'<h2 class="sec">Har site ka stamp - kitna purana hai</h2><div class="row"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr><th align="left">site</th><th align="left">stamp ki umar</th><th align="left">sha</th><th align="left">status</th></tr></thead><tbody>'+rows+'</tbody></table><div class="note">Umar site ke apne stamp se - kisi sheet ya yaad se nahi. 24 ghante tak hara, 7 din tak amber, us se purana laal. Ye list har page load par registry se aati hai.</div></div>'}
 function home(){const P=D.projects;const cnt={};P.forEach(p=>{const g=grp(st(p).k);cnt[g]=(cnt[g]||0)+1});
 const L=P.filter(match);
 const tiles=`<div class="tiles"><button class="tile ${FILT==='all'?'on':''}" onclick="setF('all')"><b>${P.length}</b><span>Saare projects</span></button>${GROUPS.map(([g,n])=>`<button class="tile ${FILT===g?'on':''}" style="border-top:4px solid ${g==='red'?'var(--red)':'var(--'+(g==='progress'?'prog':g)+')'}" onclick="setF('${g}')"><b>${cnt[g]||0}</b><span>${n}</span></button>`).join('')}</div>`;
 const running=P.filter(p=>st(p).k==='progress');
 const sec=(g,n)=>{const a=L.filter(p=>grp(st(p).k)===g);return a.length?`<h2 class="sec">${n} (${a.length})</h2><div class="grid">${a.map(card).join('')}</div>`:''};
 return `<div class="wrap"><div class="hero"><h1>Aapka saara kaam, ek jagah</h1><p>${fresh()}Rang: <span style="color:var(--live)">hara = live</span>, <span style="color:var(--prog)">cream/amber = kaam chal raha hai</span>, <span style="color:var(--red)">laal = nahi hua ya problem</span>, <span style="color:var(--up)">neela = aage aane wala hai</span>.</p></div>
-${daysSec()}
+${daysSec()}${regSec()}
 ${D.rules?`<div class="today" style="border-left:4px solid var(--red)"><b>${esc(D.rules.title)}</b><ul>${D.rules.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}
 ${tiles}
 ${recentSec()}
