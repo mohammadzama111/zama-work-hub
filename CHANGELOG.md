@@ -4,6 +4,10 @@ Rule (owner, 28 Dec 2026): jis site par push kiya, uski ek line yahan - kya badl
 
 | date (IST) | site | what changed | commit/where | verified live |
 |---|---|---|---|---|
+| 2026-12-30 09:47 | zama-studio.vercel.app | panel ab gate ka signed cookie maanta hai - ek password, ek hi baar | d93f9a9 | live: panel seedha khula |
+| 2026-12-30 09:48 | zama-studio.vercel.app | gate apna 30-din ka token banata hai (Core ka 2-minute token cookie me nahi) | 312d8c1 | login ke 3 min baad reload - khula |
+| 2026-12-30 10:00 | zama-work-hub.vercel.app | gate apna 30-din ka token + APK ka ek hi raasta + build par apk-guard | 275f136 | 4 min baad reload khula; APK sha version.json se match |
+| 2026-12-30 10:20 | zama-work-hub.vercel.app | hub data: aaj ka kaam andar, aur data purana ho to laal dikhta hai | is push me | - |
 | 2026-12-26 22:55 | mohammadzama111.github.io/zama-tools | placeholder contrast 3.69:1 -> 7.69:1, heading h3 -> h2 | zama-tools | 200, title 1,040, impeccable 0 |
 | 2026-12-27 01:40 | zama-tools | Fuse.js fuzzy search (typo par bhi tool) + ui.js cache bump | zama-tools | live test: "capion lambi" -> Caption length fit |
 | 2026-12-27 02:00 | zama-tools | apna 404.html (GitHub default 404 ki jagah) | ef3f7ca | 404 + apna page |

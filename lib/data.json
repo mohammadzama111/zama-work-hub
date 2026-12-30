@@ -4120,7 +4120,7 @@
    "backup": "Backup darj nahi (24 Dec)"
   }
  ],
- "updated": "28 Dec 2026, 15:46 IST",
+ "updated": "30 Dec 2026, 10:10 IST",
  "copies": {
   "title": "Two copies: everything safe in two places",
   "items": [
@@ -4155,66 +4155,102 @@
   ]
  },
  "today": {
-  "date": "25 Dec 2026",
+  "date": "30 Dec 2026",
+  "label": "Aaj kya hua",
   "sections": [
    {
-    "title": "25 Dec subah - mirror patch, stamp ka sach, ek canonical URL",
+    "title": "30 Dec subah - do site ka login toota hua tha, dono theek",
     "items": [
-     "Library mirror: 24 Dec raat ka push Vercel ne block kiya (commit author agent@localhost ka seat nahi). Aaj 8:30 AM par commit 1ee9760 se CLI deploy kiya; served index.html 315,059 bytes, sha256 ed37c5b9..., clean local build se byte-for-byte match. Ab migration pending bucket me upload karti hai aur row status pending se jaati hai.",
-     "Agnes image page live hai Studio par (build 00:40) aur registry me apni tile ban gayi: zama-studio-agnes, /agnes.html, password ke peeche (bina password /api/agnes 401).",
-     "Version stamp ka sach: sirf jarvis ka stamp deployment khud banata hai (har request par VERCEL_GIT_COMMIT_SHA se). Hub aur Studio build ke waqt banate hain. Assistant, zamacity aur library ka version.txt haath se likha jaata hai, is liye wo freshness ka proof nahi. street-empire-site me stamp hai hi nahi. Saat registry rows par ye baat likhi gayi.",
-     "Street Empire do jagah live tha: canonical zamacity.vercel.app/street-empire.html (0.2.23, itch bhi yahi kholta hai) aur street-empire-game.vercel.app jo 0.2.17 par ruka tha. Aaj 0dfb4b7 ne har path canonical page par 308 redirect kar diya - ab purana page kisi ko nahi milta.",
-     "Hub rules me do naye niyam: stamp sirf deployment khud banaye, aur har project ka ek canonical URL (branch ke saath) row me likha ho. Purana niyam jo library ke stamp ko asli kehta tha, wo bhi theek kiya.",
-     "Registry: 27 rows, 26 live aur 1 paused (purana duplicate row). Panel me ek hi drift warning hai aur wo usi duplicate par hai, kisi asli project par nahi."
-    ]
-   },
-   {
-    "title": "24 Dec raat - teen deploy, ek gap",
-    "items": [
-     "Zama Assistant: pause 11:23 PM par khud hataya; 11:57 PM ka build live - owner check fix (FNV-1a precision), header 320/360 par theek, Agnes AI fallback, image button key aane tak dormant. 360px par sign-in karke dekha: Owner chip, koi limit nahi, asli jawab.",
-     "Ustad d24400c 7:22 PM par live: 1,489 lafz (pehle 1,486), generatedAt 2026-12-24T13:19:24.953Z, bank ka sha256 31664e4e package se byte-for-byte wahi. Teen naye lafz source_verified true ke saath.",
-     "Khums-zakat 7:29 PM par deploy: calculator zinda, aur live page par chala kar dekha - 40,000 / 2.5 g / 75 kg.",
-     "Street Empire: itch par 0.2.23 live hai, site page abhi bhi 0.2.20 - ye asli gap hai, site update hone tak dono number saath likhe hain.",
-     "Jarvis: live stamp 44ab9c98ebe0 (/version.txt), registry row bhi wahi kehti hai; 323bbcb0ab5e wo commit tha jisme voice fix aaya.",
-     "Registry: 26 rows, sab live/paused states sach ke saath; duplicate work-hub row panel se chhupi hai (registry me delete action nahi hai)."
-    ]
-   },
-   {
-    "title": "Deploy budget (shared) - 23 Dec 7:19 PM par naapa",
-    "items": [
-     "1:00 PM par: Pichhle 24 ghante me 59 deployment records bane: 53 READY, 6 BLOCKED. Project ke hisaab se: library 15, hub 12, jarvis 11, zamacity 10, studio 3, share 2, archive 2, street-empire-game 2, ustad 1, zamaos 1.",
-     "Ginti ka tarika: Vercel API se pichhle 24 ghante ke saare deployment records, BLOCKED sameth. 11:12 AM wala 40 kisi sankre tarike se gina gaya tha, isliye 40 aur 59 ko jodna mat - ab se har naap isi ek tarike se hoga.",
-     "Aaj ke deploys: studio data refresh (run 31, guard ne pehle hi poll par pakad liya), zamacity ka fix (commit f9b8087, tree 1772ef0 ke barabar, links ab 200), aur hub par chaar note deploys. Game agent ka ed0caf0 06:12 par sahi email se gaya aur READY hua.",
-     "1:00 PM par cap nahi chhua tha: 100 me se 59. Window shared hai - is window me deploy karne se pehle mujhse clear karo.",
-     "7:19 PM par API route se deploy refuse hua: payment_required, message 'more than 100, code: api-deployments-free-per-day', remaining 0, reset 1798120158472 = 24 Dec 7:19 PM IST. Ye sirf API route ka sach hai (v13/deployments, aur wahi token/CLI): usi waqt git push se builds chalte rahe - library ka site410 build 2026-12-23T13:28:59Z par bana, jo refusal ke kareeb 10 minute baad hai. Matlab token route band hai, git route nahi.",
-     "Aaj ke aakhri do deploys: zamacity production CLI se (commit 38124a6, 7:16 PM, READY) - usne aakhri slot liya; uske teen minute baad jarvis ka deploy usi limit se refuse hua. Refuse hone par retry nahi kiya."
-    ]
-   },
-   {
-    "title": "Deploy wall",
-    "items": [
-     "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
-     "22 Dec 3:05 PM par naapa: street-empire-game 64 deployments. 23 Dec 11:12 AM par wahi project 24 ghante me sirf 2 par hai; ab sabse zyada library 14 aur jarvis 9. Purani deployments Vercel ne storage bharne par hata di, isliye 64 dobara gin nahi sakta - wo 22 Dec ka naapa hua aankda hai, aaj ka nahi.",
-     "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87.",
-     "23 Dec 7:19 PM: API route par remaining 0 aur us par bana deploy refuse hua; git push se builds band nahi hue - library ne 13:28:59Z par site410 build kiya, refusal ke ~10 minute baad. 24 Dec ka tarika: pehle git push, token sirf tab jab push ignore ho jaye."
-    ]
-   },
-   {
-    "title": "Hub",
-    "items": [
-     "Hub ka naya endpoint /api/app taiyar hai (POST only, wahi password, JSON data, galat password par 401, 8/min ke baad 429).",
-     "Hub ab GitHub repo se juda hai, production branch main. Push karne par deploy hota hai - lekin pehle commit ka author verify nahi hua tha, wo theek kar diya.",
-     "Live version ka sach /version.txt hai - 23 Dec 11:14 AM par wahan 2026-12-23T05:44:37Z 244c6d5ae816 tha. Har deploy par badalta hai, isliye yahan number likh kar purana nahi karte; taaza stamp wahi file batati hai.",
-     "7:27 PM par live stamp wahi hai: zama-work-hub 2026-12-23T07:31:42Z afe09e71fb83 (/version.txt se, cache-buster ke saath). Aaj ka staged card abhi live nahi hua; push 24 Dec shaam ke queue me hai."
-    ]
-   },
-   {
-    "title": "Library",
-    "items": [
-     "Dono hosts site424 par: 2026-12-24T07:38:16Z 723f6d850983 (24 Dec 2026 4:16 PM par cache-buster ke saath padha).",
-     "Shelf 2,165 (books.html par 'All Shia books (2,165)'), sitemap 2,189."
+     "Zama Studio: do alag taale the - gate Core ka master password maangta tha, panel apna alag STUDIO_PW_HASH. Master password sahi hone par bhi panel lock par ruk jata tha. Ab /api/panel gate ka signed cookie (zc_s) khud verify karta hai: ek password, ek hi baar. Commit d93f9a9, live.",
+     "Zama Studio: gate Core ka token (umar sirf 2 minute) hi 30-din wali cookie me daal deta tha, is liye har 2 minute baad phir login maangta tha. Ab Core ka token ek baar verify hota hai, phir studio apna 30-din ka token banata hai. Commit 312d8c1, live. Test: login ke 3 minute baad reload - khula raha.",
+     "Zama Work Hub: wahi 2-minute wala bug yahan bhi tha. Ab hub apna 30-din token banata hai. Commit 275f136, live. Test: login ke 4 minute baad reload - khula raha, bina cookie par login page.",
+     "Zama Work Hub APK: feed (/app/version.json), lib/data.json aur login page - teeno alag-alag raaste bata rahe the. Ab sab /app/zama-work-hub-1.1.1.apk. Build par guard lag gaya: ek hi version ki do copies ka sha alag ho to build ruk jayega. Live APK sha256 0a7c6817... teeno jagah ek hi.",
+     "Registry: version stamp me milliseconds aur timezone offset bhi padha jata hai (jarvis ka .747Z pehle chhoot raha tha). Commit 003dca6, live."
     ]
    }
   ]
- }
+ },
+ "days": [
+  {
+   "date": "30 Dec 2026",
+   "label": "Aaj kya hua",
+   "sections": [
+    {
+     "title": "30 Dec subah - do site ka login toota hua tha, dono theek",
+     "items": [
+      "Zama Studio: do alag taale the - gate Core ka master password maangta tha, panel apna alag STUDIO_PW_HASH. Master password sahi hone par bhi panel lock par ruk jata tha. Ab /api/panel gate ka signed cookie (zc_s) khud verify karta hai: ek password, ek hi baar. Commit d93f9a9, live.",
+      "Zama Studio: gate Core ka token (umar sirf 2 minute) hi 30-din wali cookie me daal deta tha, is liye har 2 minute baad phir login maangta tha. Ab Core ka token ek baar verify hota hai, phir studio apna 30-din ka token banata hai. Commit 312d8c1, live. Test: login ke 3 minute baad reload - khula raha.",
+      "Zama Work Hub: wahi 2-minute wala bug yahan bhi tha. Ab hub apna 30-din token banata hai. Commit 275f136, live. Test: login ke 4 minute baad reload - khula raha, bina cookie par login page.",
+      "Zama Work Hub APK: feed (/app/version.json), lib/data.json aur login page - teeno alag-alag raaste bata rahe the. Ab sab /app/zama-work-hub-1.1.1.apk. Build par guard lag gaya: ek hi version ki do copies ka sha alag ho to build ruk jayega. Live APK sha256 0a7c6817... teeno jagah ek hi.",
+      "Registry: version stamp me milliseconds aur timezone offset bhi padha jata hai (jarvis ka .747Z pehle chhoot raha tha). Commit 003dca6, live."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "25 Dec 2026",
+   "label": "Pehle",
+   "sections": [
+    {
+     "title": "25 Dec subah - mirror patch, stamp ka sach, ek canonical URL",
+     "items": [
+      "Library mirror: 24 Dec raat ka push Vercel ne block kiya (commit author agent@localhost ka seat nahi). Aaj 8:30 AM par commit 1ee9760 se CLI deploy kiya; served index.html 315,059 bytes, sha256 ed37c5b9..., clean local build se byte-for-byte match. Ab migration pending bucket me upload karti hai aur row status pending se jaati hai.",
+      "Agnes image page live hai Studio par (build 00:40) aur registry me apni tile ban gayi: zama-studio-agnes, /agnes.html, password ke peeche (bina password /api/agnes 401).",
+      "Version stamp ka sach: sirf jarvis ka stamp deployment khud banata hai (har request par VERCEL_GIT_COMMIT_SHA se). Hub aur Studio build ke waqt banate hain. Assistant, zamacity aur library ka version.txt haath se likha jaata hai, is liye wo freshness ka proof nahi. street-empire-site me stamp hai hi nahi. Saat registry rows par ye baat likhi gayi.",
+      "Street Empire do jagah live tha: canonical zamacity.vercel.app/street-empire.html (0.2.23, itch bhi yahi kholta hai) aur street-empire-game.vercel.app jo 0.2.17 par ruka tha. Aaj 0dfb4b7 ne har path canonical page par 308 redirect kar diya - ab purana page kisi ko nahi milta.",
+      "Hub rules me do naye niyam: stamp sirf deployment khud banaye, aur har project ka ek canonical URL (branch ke saath) row me likha ho. Purana niyam jo library ke stamp ko asli kehta tha, wo bhi theek kiya.",
+      "Registry: 27 rows, 26 live aur 1 paused (purana duplicate row). Panel me ek hi drift warning hai aur wo usi duplicate par hai, kisi asli project par nahi."
+     ]
+    },
+    {
+     "title": "24 Dec raat - teen deploy, ek gap",
+     "items": [
+      "Zama Assistant: pause 11:23 PM par khud hataya; 11:57 PM ka build live - owner check fix (FNV-1a precision), header 320/360 par theek, Agnes AI fallback, image button key aane tak dormant. 360px par sign-in karke dekha: Owner chip, koi limit nahi, asli jawab.",
+      "Ustad d24400c 7:22 PM par live: 1,489 lafz (pehle 1,486), generatedAt 2026-12-24T13:19:24.953Z, bank ka sha256 31664e4e package se byte-for-byte wahi. Teen naye lafz source_verified true ke saath.",
+      "Khums-zakat 7:29 PM par deploy: calculator zinda, aur live page par chala kar dekha - 40,000 / 2.5 g / 75 kg.",
+      "Street Empire: itch par 0.2.23 live hai, site page abhi bhi 0.2.20 - ye asli gap hai, site update hone tak dono number saath likhe hain.",
+      "Jarvis: live stamp 44ab9c98ebe0 (/version.txt), registry row bhi wahi kehti hai; 323bbcb0ab5e wo commit tha jisme voice fix aaya.",
+      "Registry: 26 rows, sab live/paused states sach ke saath; duplicate work-hub row panel se chhupi hai (registry me delete action nahi hai)."
+     ]
+    },
+    {
+     "title": "Deploy budget (shared) - 23 Dec 7:19 PM par naapa",
+     "items": [
+      "1:00 PM par: Pichhle 24 ghante me 59 deployment records bane: 53 READY, 6 BLOCKED. Project ke hisaab se: library 15, hub 12, jarvis 11, zamacity 10, studio 3, share 2, archive 2, street-empire-game 2, ustad 1, zamaos 1.",
+      "Ginti ka tarika: Vercel API se pichhle 24 ghante ke saare deployment records, BLOCKED sameth. 11:12 AM wala 40 kisi sankre tarike se gina gaya tha, isliye 40 aur 59 ko jodna mat - ab se har naap isi ek tarike se hoga.",
+      "Aaj ke deploys: studio data refresh (run 31, guard ne pehle hi poll par pakad liya), zamacity ka fix (commit f9b8087, tree 1772ef0 ke barabar, links ab 200), aur hub par chaar note deploys. Game agent ka ed0caf0 06:12 par sahi email se gaya aur READY hua.",
+      "1:00 PM par cap nahi chhua tha: 100 me se 59. Window shared hai - is window me deploy karne se pehle mujhse clear karo.",
+      "7:19 PM par API route se deploy refuse hua: payment_required, message 'more than 100, code: api-deployments-free-per-day', remaining 0, reset 1798120158472 = 24 Dec 7:19 PM IST. Ye sirf API route ka sach hai (v13/deployments, aur wahi token/CLI): usi waqt git push se builds chalte rahe - library ka site410 build 2026-12-23T13:28:59Z par bana, jo refusal ke kareeb 10 minute baad hai. Matlab token route band hai, git route nahi.",
+      "Aaj ke aakhri do deploys: zamacity production CLI se (commit 38124a6, 7:16 PM, READY) - usne aakhri slot liya; uske teen minute baad jarvis ka deploy usi limit se refuse hua. Refuse hone par retry nahi kiya."
+     ]
+    },
+    {
+     "title": "Deploy wall",
+     "items": [
+      "Poore account ne pichhle 24 ghante me 105 deployments banaye - Hobby ka cap 100 hai, isliye dopahar me koi build nahi ho raha tha. 3:05 PM par naapa.",
+      "22 Dec 3:05 PM par naapa: street-empire-game 64 deployments. 23 Dec 11:12 AM par wahi project 24 ghante me sirf 2 par hai; ab sabse zyada library 14 aur jarvis 9. Purani deployments Vercel ne storage bharne par hata di, isliye 64 dobara gin nahi sakta - wo 22 Dec ka naapa hua aankda hai, aaj ka nahi.",
+      "Slot wapas aate hain: 22 Dec 4:51 PM par pehla, 8:05 PM tak 9, 23 Dec 11:05 AM par 87.",
+      "23 Dec 7:19 PM: API route par remaining 0 aur us par bana deploy refuse hua; git push se builds band nahi hue - library ne 13:28:59Z par site410 build kiya, refusal ke ~10 minute baad. 24 Dec ka tarika: pehle git push, token sirf tab jab push ignore ho jaye."
+     ]
+    },
+    {
+     "title": "Hub",
+     "items": [
+      "Hub ka naya endpoint /api/app taiyar hai (POST only, wahi password, JSON data, galat password par 401, 8/min ke baad 429).",
+      "Hub ab GitHub repo se juda hai, production branch main. Push karne par deploy hota hai - lekin pehle commit ka author verify nahi hua tha, wo theek kar diya.",
+      "Live version ka sach /version.txt hai - 23 Dec 11:14 AM par wahan 2026-12-23T05:44:37Z 244c6d5ae816 tha. Har deploy par badalta hai, isliye yahan number likh kar purana nahi karte; taaza stamp wahi file batati hai.",
+      "7:27 PM par live stamp wahi hai: zama-work-hub 2026-12-23T07:31:42Z afe09e71fb83 (/version.txt se, cache-buster ke saath). Aaj ka staged card abhi live nahi hua; push 24 Dec shaam ke queue me hai."
+     ]
+    },
+    {
+     "title": "Library",
+     "items": [
+      "Dono hosts site424 par: 2026-12-24T07:38:16Z 723f6d850983 (24 Dec 2026 4:16 PM par cache-buster ke saath padha).",
+      "Shelf 2,165 (books.html par 'All Shia books (2,165)'), sitemap 2,189."
+     ]
+    }
+   ]
+  }
+ ],
+ "updated_at": "2026-12-30T10:10:00+05:30"
 }
