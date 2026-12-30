@@ -71,7 +71,7 @@ const MAX_STAMP_AGE_DAYS = 365;
 // Stamp apne andar deploy ka poora waqt likhta hai ("... 2026-12-28T10:02:02Z abc1234").
 // Wahi deploy ka asli record hai - kisi sheet ya file ki zaroorat nahi.
 function stampTime(v) {
-  const m = String(v || '').match(/(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)/);
+  const m = String(v || '').match(/(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))/);
   return m ? m[1] : null;
 }
 function stampDate(v) {
@@ -240,3 +240,6 @@ module.exports = async function handler(req, res) {
   res.setHeader('cache-control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=120');
   res.status(200).send(JSON.stringify(payload, null, 1));
 };
+
+// Test hook: scripts/test-stamp-parse.mjs inhi functions par asli stamp strings chalata hai.
+module.exports.__test = { parseText, parseJson, stampTime, stampDate, core };
