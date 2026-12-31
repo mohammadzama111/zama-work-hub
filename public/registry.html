@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Registry - har site ka asli version</title>
+<meta name="description" content="Har site ka asli version: kaun si site apna build-time stamp deti hai (ok) aur kaun si sheet se padhi jaati hai (late).">
 <style>
   :root{color-scheme:dark}
   body{margin:0;background:#0e1216;color:#e8eef5;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -37,11 +38,21 @@
   .help b{color:#e8eef5}
   .drift{color:#8b9bab}
 </style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zama Work Hub">
+<meta property="og:title" content="Registry - har site ka asli version">
+<meta property="og:description" content="Har site ka asli version: kaun si site apna build-time stamp deti hai (ok) aur kaun si sheet se padhi jaati hai (late).">
+<meta property="og:url" content="https://zama-work-hub.vercel.app/registry.html">
+<meta property="og:image" content="https://zama-work-hub.vercel.app/icons/hub-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header>
   <h1>Registry</h1>
-  <div class="sub">Har row us site ke apne version stamp se aayi hai - koi haath se likha number nahi.</div>
+  <div class="sub"><b>ok</b> = site apna build-time stamp khud de rahi hai (naam + waqt + sha), wahi number dikhaya gaya hai. <b>late</b> = site apna stamp nahi deti, is row ka number us ki sheet se padha gaya hai - is liye purana ho sakta hai. <b>drift</b> = sheet ka number live se alag hai. <b>unreachable</b> = site ne jawab nahi diya.</div>
   <div id="notes"></div>
   <div class="big">Sab sites ka aakhri check: <span id="gen">load ho raha hai…</span></div>
 </header>
