@@ -236,7 +236,9 @@ const LIVE_ONLY = [
   { id: 'zama-core', name: 'Zama Core', url: 'https://zama-core.vercel.app', kind: 'app', note: 'gated; the dashboard home' },
   { id: 'zama-archive-app', name: 'Zama Archive app', url: 'https://zama-archive-app.vercel.app', kind: 'app', note: 'separate project from zama-archive' },
   { id: 'zama-ai', name: 'Zama AI', url: 'https://mohammadzama111.github.io/zama-ai/', kind: 'site', note: 'GitHub Pages folder' },
-  { id: 'zama-store', name: 'Zama Store', url: 'https://mohammadzama111.github.io/store/', kind: 'site', note: 'GitHub Pages folder' }
+  { id: 'zama-store', name: 'Zama Store', url: 'https://mohammadzama111.github.io/store/', kind: 'site', note: 'GitHub Pages folder' },
+  { id: 'zama-pc', name: 'Zama PC', url: 'https://zama-pc-web.onrender.com/', kind: 'site', note: 'Render par hosted - registry me kabhi nahi tha' },
+  { id: 'mz-player', name: 'MZ Player', url: 'https://zama-direct-dl.onrender.com/', kind: 'app', note: 'Render par hosted (zama-direct-dl) - registry me kabhi nahi tha' }
 ];
 
 // Exists but serves nothing. Shown, never hidden.
