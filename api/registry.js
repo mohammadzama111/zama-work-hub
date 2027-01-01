@@ -202,8 +202,109 @@ async function buildRow(site, registry) {
   };
 }
 
+
+// ---------------------------------------------------------------------------
+// Connection layer (?view=connections): one merged list of every work, so a dashboard or Jarvis
+// reads this instead of keeping its own hand-written list.
+//  - Registry rows are canonical; duplicate ids become aliases, never deleted.
+//  - A live site the registry never had is still listed (source: "live").
+//  - A project that exists but serves nothing is listed as "broken", never hidden.
+//  - Games are out: they have their own status and update cycle, and the owner said the
+//    dashboard is for websites, apps, tools and systems only.
+const GAMES = {
+  'street-empire': 'game',
+  'zamacity': 'game',
+  'ibs3d': 'game',
+  'rickshaw-run': 'game',
+  'lightkhel': 'game'
+};
+
+const CONNECTION_ALIASES = {
+  'work-hub': 'zama-work-hub',
+  'sudhaar': 'zama-sudhaar',
+  'street-empire-game': 'street-empire',
+  'zama-studio-agnes': 'zama-studio'
+};
+
+const CONNECTION_OVERRIDES = {
+  'ustad-e-sheri': { url: 'https://ustad-e-shayari.vercel.app', note: 'registry row still carries the old domain; the 301 target is canonical' }
+};
+
+// Live and user-facing, but no registry row exists for them.
+const LIVE_ONLY = [
+  { id: 'zama-core', name: 'Zama Core', url: 'https://zama-core.vercel.app', kind: 'app', note: 'gated; the dashboard home' },
+  { id: 'zama-archive-app', name: 'Zama Archive app', url: 'https://zama-archive-app.vercel.app', kind: 'app', note: 'separate project from zama-archive' },
+  { id: 'zama-ai', name: 'Zama AI', url: 'https://mohammadzama111.github.io/zama-ai/', kind: 'site', note: 'GitHub Pages folder' },
+  { id: 'zama-store', name: 'Zama Store', url: 'https://mohammadzama111.github.io/store/', kind: 'site', note: 'GitHub Pages folder' }
+];
+
+// Exists but serves nothing. Shown, never hidden.
+const KNOWN_DEAD = [
+  { id: 'masail-search', name: 'Masail Search', url: 'https://masail-search.vercel.app', kind: 'app', note: 'Vercel project exists, the domain answers 404 - no deployment behind it' }
+];
+
+function mergeConnections(registryRows) {
+  const byId = new Map();
+  for (const r of Object.values(registryRows || {})) {
+    const raw = String((r && r.tool_id) || '').trim();
+    if (!raw) continue;
+    const cid = CONNECTION_ALIASES[raw] || raw;
+    if (GAMES[cid]) continue;
+    const ov = CONNECTION_OVERRIDES[cid] || {};
+    if (!byId.has(cid)) {
+      byId.set(cid, {
+        id: cid, name: r.name || cid, url: ov.url || r.url || '',
+        version: r.version || '', state: ov.state || r.state || '',
+        kind: ov.kind || 'work', source: 'registry',
+        registry_ids: [raw], note: ov.note || '', updated_at: r.updated_at || ''
+      });
+    } else {
+      const cur = byId.get(cid);
+      cur.registry_ids.push(raw);
+      if (!cur.version && r.version) cur.version = r.version;
+    }
+  }
+  for (const e of KNOWN_DEAD) {
+    if (byId.has(e.id) || GAMES[e.id]) continue;
+    byId.set(e.id, { id: e.id, name: e.name, url: e.url, version: '', state: 'broken', kind: e.kind || 'app', source: 'dead', registry_ids: [], note: e.note || '', updated_at: '' });
+  }
+  for (const e of LIVE_ONLY) {
+    if (byId.has(e.id) || GAMES[e.id]) continue;
+    byId.set(e.id, { id: e.id, name: e.name, url: e.url, version: '', state: 'live', kind: e.kind || 'site', source: 'live', registry_ids: [], note: e.note || '', updated_at: '' });
+  }
+  const tools = [...byId.values()].map((t) => ({ ...t, aliases: t.registry_ids.filter((x) => x !== t.id) }));
+  tools.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return tools;
+}
+
+function connectionsPayload(registry) {
+  const tools = mergeConnections(registry.ok ? registry.rows : {});
+  const games = Object.keys(GAMES);
+  return {
+    ok: true,
+    generated_at: new Date().toISOString(),
+    registry_ok: registry.ok,
+    note: 'Ek jagah par har kaam: registry rows + live-only + dead. Duplicate ids aliases hain, delete nahi kiye. Games jaan bujh kar bahar rakhe gaye hain.',
+    games_excluded: games,
+    counts: {
+      total: tools.length,
+      registry: tools.filter((t) => t.source === 'registry').length,
+      live_only: tools.filter((t) => t.source === 'live').length,
+      dead: tools.filter((t) => t.source === 'dead').length,
+      games_excluded: games.length
+    },
+    tools
+  };
+}
+
 module.exports = async function handler(req, res) {
   const registry = await readRegistry();
+  if (String((req.query && req.query.view) || '') === 'connections') {
+    res.setHeader('content-type', 'application/json; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.status(200).send(JSON.stringify(connectionsPayload(await readRegistry()), null, 1));
+    return;
+  }
   const rows = await Promise.all(SITES.map((s) => buildRow(s, registry)));
   // Sirf teen status gine jaate hain: ok / stamp_invalid / unreachable.
   // Drive ki purani value (stale / drift) jaankari hai, alarm nahi - is liye counts me nahi.
@@ -242,4 +343,4 @@ module.exports = async function handler(req, res) {
 };
 
 // Test hook: scripts/test-stamp-parse.mjs inhi functions par asli stamp strings chalata hai.
-module.exports.__test = { parseText, parseJson, stampTime, stampDate, core };
+module.exports.__test = { parseText, parseJson, stampTime, stampDate, core, mergeConnections, connectionsPayload };
