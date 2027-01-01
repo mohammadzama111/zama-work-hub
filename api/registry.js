@@ -263,7 +263,16 @@ function mergeConnections(registryRows, deployRows) {
     } else {
       const cur = byId.get(cid);
       cur.registry_ids.push(raw);
-      if (!cur.version && r.version) cur.version = r.version;
+      // Asli row (raw === cid) hi sach hai. Alias row (work-hub, sudhaar) apna version
+      // le kar aata hai ("retired 25 Dec") - usse canonical card par mat chadhao.
+      if (raw === cid) {
+        if (r.version) cur.version = r.version;
+        if (r.name) cur.name = r.name;
+        if (r.state) cur.state = CONNECTION_OVERRIDES[cid] && CONNECTION_OVERRIDES[cid].state ? CONNECTION_OVERRIDES[cid].state : r.state;
+        if (r.url && !(CONNECTION_OVERRIDES[cid] && CONNECTION_OVERRIDES[cid].url)) cur.url = r.url;
+      } else if (!cur.version && r.version) {
+        cur.version = r.version;
+      }
     }
   }
   for (const e of KNOWN_DEAD) {
