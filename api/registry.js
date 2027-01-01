@@ -292,7 +292,7 @@ function mergeConnections(registryRows, deployRows) {
     // version string pehle se waqt + sha rakhta hai, is liye wahan kuch jodna nahi padta;
     // jinke paas stamp nahi (sheet-backed), unke liye sach likha jaata hai - "pata nahi".
     const hasStamp = /\b[0-9a-f]{12}\b/.test(String(t.version || ''));
-    let version = t.version || (d && d.live_version) || '';
+    let version = (d && d.live_version) || t.version || '';   // live stamp pehle, sheet ki purani value baad me
     if (d && d.last_deploy_at && !hasStamp) version = (version ? version + ' · ' : '') + 'deploy ' + d.last_deploy_at + (d.sha ? ' ' + d.sha : '');
     if (d && !d.last_deploy_at && !hasStamp) version = (version ? version + ' · ' : '') + (d.sha ? 'deploy ' + d.sha + ' (waqt pata nahi)' : 'deploy ka waqt pata nahi (site apna stamp nahi deti)');
     return {
