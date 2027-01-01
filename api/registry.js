@@ -232,6 +232,7 @@ const CONNECTION_OVERRIDES = {
 
 // Live and user-facing, but no registry row exists for them.
 const LIVE_ONLY = [
+  { id: 'masail-search', name: 'Masail Search', url: 'https://mohammadzama111.github.io/masail-search-site/', kind: 'site', note: 'live site GitHub Pages par hai; Vercel project masail-search khali duplicate hai (404) aur use nahi hota' },
   { id: 'zama-core', name: 'Zama Core', url: 'https://zama-core.vercel.app', kind: 'app', note: 'gated; the dashboard home' },
   { id: 'zama-archive-app', name: 'Zama Archive app', url: 'https://zama-archive-app.vercel.app', kind: 'app', note: 'separate project from zama-archive' },
   { id: 'zama-ai', name: 'Zama AI', url: 'https://mohammadzama111.github.io/zama-ai/', kind: 'site', note: 'GitHub Pages folder' },
@@ -240,10 +241,11 @@ const LIVE_ONLY = [
 
 // Exists but serves nothing. Shown, never hidden.
 const KNOWN_DEAD = [
-  { id: 'masail-search', name: 'Masail Search', url: 'https://masail-search.vercel.app', kind: 'app', note: 'Vercel project exists, the domain answers 404 - no deployment behind it' }
+  // Khali jagah: agar koi project mar chuka hai to yahan rakho - page use "band" dikhata hai,
+  // "broken" nahi. Abhi koi nahi.
 ];
 
-function mergeConnections(registryRows) {
+function mergeConnections(registryRows, deployRows) {
   const byId = new Map();
   for (const r of Object.values(registryRows || {})) {
     const raw = String((r && r.tool_id) || '').trim();
@@ -272,13 +274,31 @@ function mergeConnections(registryRows) {
     if (byId.has(e.id) || GAMES[e.id]) continue;
     byId.set(e.id, { id: e.id, name: e.name, url: e.url, version: '', state: 'live', kind: e.kind || 'site', source: 'live', registry_ids: [], note: e.note || '', updated_at: '' });
   }
-  const tools = [...byId.values()].map((t) => ({ ...t, aliases: t.registry_ids.filter((x) => x !== t.id) }));
+  // Har card par aakhri deploy: kab aur kaunsa commit. Wahi live rows se jo /registry.json banati hain.
+  const bySite = {};
+  for (const r of (deployRows || [])) if (r && r.site) bySite[r.site] = r;
+  const tools = [...byId.values()].map((t) => {
+    const d = bySite[t.id];
+    // Card par aakhri deploy dikhna chahiye: kab aur kaunsa commit. Stamp-backed sites ka
+    // version string pehle se waqt + sha rakhta hai, is liye wahan kuch jodna nahi padta;
+    // jinke paas stamp nahi (sheet-backed), unke liye sach likha jaata hai - "pata nahi".
+    const hasStamp = /\b[0-9a-f]{12}\b/.test(String(t.version || ''));
+    let version = t.version || (d && d.live_version) || '';
+    if (d && d.last_deploy_at && !hasStamp) version = (version ? version + ' · ' : '') + 'deploy ' + d.last_deploy_at + (d.sha ? ' ' + d.sha : '');
+    if (d && !d.last_deploy_at && !hasStamp) version = (version ? version + ' · ' : '') + (d.sha ? 'deploy ' + d.sha + ' (waqt pata nahi)' : 'deploy ka waqt pata nahi (site apna stamp nahi deti)');
+    return {
+      ...t,
+      version,
+      aliases: t.registry_ids.filter((x) => x !== t.id),
+      deploy: d ? { at: d.last_deploy_at || null, sha: d.sha || null } : null
+    };
+  });
   tools.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return tools;
 }
 
-function connectionsPayload(registry) {
-  const tools = mergeConnections(registry.ok ? registry.rows : {});
+function connectionsPayload(registry, deployRows) {
+  const tools = mergeConnections(registry.ok ? registry.rows : {}, deployRows);
   const games = Object.keys(GAMES);
   return {
     ok: true,
@@ -302,7 +322,9 @@ module.exports = async function handler(req, res) {
   if (String((req.query && req.query.view) || '') === 'connections') {
     res.setHeader('content-type', 'application/json; charset=utf-8');
     res.setHeader('cache-control', 'no-store');
-    res.status(200).send(JSON.stringify(connectionsPayload(await readRegistry()), null, 1));
+    const registry = await readRegistry();
+    const rows = await Promise.all(SITES.map((s) => buildRow(s, registry)));
+    res.status(200).send(JSON.stringify(connectionsPayload(registry, rows), null, 1));
     return;
   }
   const rows = await Promise.all(SITES.map((s) => buildRow(s, registry)));
